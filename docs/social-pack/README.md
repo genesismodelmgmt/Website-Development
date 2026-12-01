@@ -84,8 +84,9 @@ No image in this pack names one.
 
 ## 2. The open letter
 
-Post as the letter carousel (`letter-01` to `letter-05`), and as plain text on
-LinkedIn and the website.
+Post as the letter carousel (`letter-01` to `letter-03`: the cover and two
+full letter pages, set in Times, with a letterhead, the date, and Steven's
+signature above his name), and as plain text on LinkedIn and the website.
 
 > To the models, bookers, clients and everyone who has been part of Genesis,
 >
@@ -144,6 +145,8 @@ LinkedIn and the website.
 > what we built out of the hardest year.
 >
 > Thank you, for all of it, and for holding us to account.
+>
+> With gratitude,
 >
 > Steven Michael-O'Hara
 > Founder and CEO, Genesis Model Management
@@ -348,7 +351,7 @@ where they are from. Post separately, a day after the letter.
 
 | File | Size | Use |
 | --- | --- | --- |
-| `letter-01.png` to `letter-05.png` | 1080 x 1350 | The open letter, as an Instagram carousel |
+| `letter-01.png` to `letter-03.png` | 1080 x 1350 | The open letter, as an Instagram carousel |
 | `changes-01.png` to `changes-09.png` | 1080 x 1350 | "Putting it right", as an Instagram carousel, with the First Option slide |
 | `story-01.png` to `story-04.png` | 1080 x 1920 | Instagram and TikTok stories |
 | `landscape-1600x900.png` | 1600 x 900 | X, LinkedIn and the website |
@@ -357,7 +360,11 @@ The First Option logo is cut from the First Option social image in the
 Genesis Drive (`og-firstoption.png`). If there is a master logo file (SVG or a
 large PNG), send it and the slides will use that instead.
 
-All images are saved at 2x. The app screens in them were taken with the card
+All images are saved at 3x (3240 x 4050 for the carousels) so text stays
+sharp after Instagram's compression. Everything is set in Times: the images
+use Liberation Serif, which has identical letter widths to Times New Roman
+(the Microsoft font could not be installed on the build machine). The
+signature is `client/src/assets/signature-steven.png`. The app screens in them were taken with the card
 issuer hidden (`CARD_ISSUER_NAME=` empty), so no bank is named. Regenerate
 with `node scripts/marketing/social.cjs <screens-dir> <out-dir> node_modules`
 after changing the promises at the top of that script (payment window,

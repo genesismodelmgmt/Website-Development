@@ -59,7 +59,7 @@ const DATE_LINE = 'December 2026';
 const SIGNATURE = "Steven Michael-O'Hara";
 const ROLE = 'Founder and CEO, Genesis Model Management';
 const COMPENSATION = '25&nbsp;per&nbsp;cent';
-const LIVE_DATE = 'Monday 4 January';
+const LIVE_DATE = 'Monday&nbsp;4&nbsp;January';
 const CARD_AMOUNT = '&pound;1,000';
 
 const LOGO = 'file://' + path.resolve(RAW, 'logo.png');
@@ -68,6 +68,8 @@ const FO_WHITE = 'file://' + path.join(ASSETS, 'firstoption-logo-white.png');
 const FO_DARK = 'file://' + path.join(ASSETS, 'firstoption-logo.png');
 const FO_MARK_WHITE = 'file://' + path.join(ASSETS, 'firstoption-wordmark-white.png');
 const FO_MARK_DARK = 'file://' + path.join(ASSETS, 'firstoption-wordmark.png');
+const SIGNATURE_IMG = 'file://' + path.join(ASSETS, 'signature-steven.png');
+const LETTER_DATE = '1 December 2026';
 
 function poweredBy(dark, height = 26) {
   const c = dark ? 'rgba(244,243,240,.5)' : '#9a9a96';
@@ -76,15 +78,21 @@ function poweredBy(dark, height = 26) {
 const BONE = '#f4f3f0', INK = '#0d0d0d';
 
 const social = `
+.slide, .slide p, .slide span, .slide div, .slide b{font-family:'Times New Roman','Liberation Serif',Times,serif !important}
+.serif{font-weight:400 !important;letter-spacing:-0.01em !important}
+.label{letter-spacing:4px !important}
 .slide{position:relative;overflow:hidden}
 .serif{font-family:Cormorant;font-weight:500;letter-spacing:-0.012em;font-variant-numeric:lining-nums}
 .label{font-size:17px;letter-spacing:5px;text-transform:uppercase;font-weight:500}
 .logo-dark{filter:none}.logo-light{filter:invert(1)}
-.letter p{font-family:Cormorant;font-weight:500;font-size:35.5px;line-height:1.38;color:#161616;margin:0 0 24px;text-align:left;hyphens:none}
-.letter .salute{margin-bottom:34px}
-.letter .sig{font-size:54px;line-height:1.1;margin:44px 0 6px}
-.letter .role{font-family:InterV;font-size:20px;letter-spacing:.4px;color:#6b6b68;margin:0}
-.letter b{font-weight:600;font-family:Cormorant}
+.letter p{font-size:25px;line-height:1.46;color:#111;margin:0 0 15px;text-align:justify;text-justify:inter-word;hyphens:none}
+.letter b{font-weight:700}
+.letter .date{text-align:right;margin-bottom:30px;color:#333}
+.letter .salute{text-align:left;margin-bottom:20px}
+.letter .close{text-align:left;margin:18px 0 0}
+.letter .sigimg{display:block;width:270px;margin:2px 0 0 -8px}
+.letter .name{text-align:left;font-size:27px;margin:0}
+.letter .role{text-align:left;font-size:21px;color:#555;margin:2px 0 0}
 .foot{position:absolute;left:96px;right:96px;bottom:64px;display:flex;justify-content:space-between;align-items:center;font-size:16px;letter-spacing:4px;text-transform:uppercase}
 `;
 
@@ -93,26 +101,29 @@ function frame(w, h, bg, inner) {
 }
 
 let FOOT_LABEL = 'An open letter';
-function foot(n, total, dark) {
-  const c = dark ? 'rgba(255,255,255,.45)' : '#9a9a96';
-  return `<div class="foot" style="color:${c}"><span>${FOOT_LABEL}</span><span>${n} / ${total}</span></div>`;
+// No footers on any slide.
+function foot() {
+  return '';
 }
 
 // The letter. Each entry is one slide; the text is centred on the page.
 const letterPages = [
-  `<p class="salute">To the models, bookers, clients and everyone who has been part of Genesis,</p>
+  `<p class="date">${LETTER_DATE}</p>
+   <p class="salute">To the models, bookers, clients and everyone who has been part of Genesis,</p>
    <p>I started Genesis in 2020, at twenty-three, in the middle of a pandemic, when the industry had all but stopped. There were no shows, no castings and very few reasons to believe a new agency could survive. I built it anyway, with models who trusted a new name, bookers who gave it everything and clients who took a chance on us. For six years it has been the work of my life.</p>
-   <p>It has also taken most of my twenties. I have carried a great deal of pressure and responsibility for a long time, and the past year tested me more than any other. There were five break-ins and robberies, at the office and at home, and in the end we had to leave our office to keep our team and our belongings safe.</p>`,
-  `<p>In the months that followed, I was not present when I should have been, and the consequences were real. Messages went unanswered. Payments arrived late, and some of you waited for money you had earned with no explanation. Some of you tried to reach me and could not. To everyone I let down in that time, I apologise. You deserved better from me.</p>
+   <p>It has also taken most of my twenties. I have carried a great deal of pressure and responsibility for a long time, and the past year tested me more than any other. There were five break-ins and robberies, at the office and at home, and in the end we had to leave our office to keep our team and our belongings safe.</p>
+   <p>In the months that followed, I was not present when I should have been, and the consequences were real. Messages went unanswered. Payments arrived late, and some of you waited for money you had earned with no explanation. Some of you tried to reach me and could not. To everyone I let down in that time, I apologise. You deserved better from me.</p>
    <p>I have read and heard what has been said, including in public. Much of it is fair, and some of it has been hard to hear from people whose journeys I have been proud to be part of. Words, once public, are not easily taken back. Late payments and broken promises can be put right, and they will be.</p>
    <p>I did not want to answer criticism with words alone. So we took the hardest things that were said about us, and built the answer to them.</p>`,
   `<p><b>First Option.</b> Genesis now runs on First Option, the agency operating system we have built ourselves. Every booking, every fee and every payment lives there, live, and it connects directly to the people it matters to most.</p>
    <p><b>The Genesis bookings portal, live on ${LIVE_DATE}.</b> Powered by First Option, and built over the past weeks with our developers and engineers. Every booking, option and call time in one place. Your fee in your balance within 24 hours of a job being signed off, ready to withdraw whenever you choose. Your documents straight to your agent, and your earnings and statements there, live, whenever you want them. You should never again have to email anyone to ask what you are owed.</p>
-   <p><b>Every late payment, in full, with ${COMPENSATION} on top.</b> Every outstanding payment is being settled, with an additional ${COMPENSATION} as compensation for the delay. If Genesis owes you money, we will contact you directly within ${PAYMENT_DAYS} with the amount and the date it will land.</p>`,
-  `<p><b>${CARD_AMOUNT} from day one.</b> Every model on the Genesis board, and every model who joins from now on, will have an expenses card loaded with ${CARD_AMOUNT}, which you can add to Apple Pay, with a weekly allowance on top.</p>
+   <p><b>Every late payment, in full, with ${COMPENSATION} on top.</b> Every outstanding payment is being settled, with an additional ${COMPENSATION} as compensation for the delay. If Genesis owes you money, we will contact you directly within ${PAYMENT_DAYS} with the amount and the date it will land.</p>
+   <p><b>${CARD_AMOUNT} from day one.</b> Every model on the Genesis board, and every model who joins from now on, will have an expenses card loaded with ${CARD_AMOUNT}, which you can add to Apple Pay, with a weekly allowance on top.</p>
    <p>I hope the last few months will not be what defines me, or what defines Genesis. I would like us to be remembered for the six years before them, for the agency we built from nothing and the careers that began here, and for what we built out of the hardest year.</p>
    <p>Thank you, for all of it, and for holding us to account.</p>
-   <p class="sig">${SIGNATURE}</p>
+   <p class="close">With gratitude,</p>
+   <img class="sigimg" src="${SIGNATURE_IMG}"/>
+   <p class="name">${SIGNATURE}</p>
    <p class="role">${ROLE}</p>`,
 ];
 
@@ -128,8 +139,11 @@ function letterCover() {
 
 function letterPage(html) {
   return frame(1080, 1350, BONE, `
-    <img src="${LOGO}" style="position:absolute;left:50%;transform:translateX(-50%);top:72px;width:132px"/>
-    <div class="letter" id="text" style="position:absolute;left:104px;right:104px;top:170px;bottom:96px;display:flex;flex-direction:column;justify-content:center">${html}</div>`);
+    <div style="position:absolute;left:96px;right:96px;top:64px;display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid #cfcdc7">
+      <img src="${LOGO}" style="width:150px"/>
+      <span style="font-size:17px;color:#6b6b68;letter-spacing:.3px">genesismodelmgmt.co.uk</span>
+    </div>
+    <div class="letter" id="text" style="position:absolute;left:96px;right:96px;top:168px;bottom:56px;display:flex;flex-direction:column;justify-content:flex-start">${html}</div>`);
 }
 
 // "What changes" carousel
@@ -231,7 +245,7 @@ const landscape = frame(1600, 900, BONE, `
 
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({ deviceScaleFactor: 2, viewport: { width: 1080, height: 1350 } });
+  const p = await b.newPage({ deviceScaleFactor: 3, viewport: { width: 1080, height: 1350 } });
   const render = async (html, file, size) => {
     await p.setViewportSize(size);
     const f = path.join(OUT, '_tmp.html');
