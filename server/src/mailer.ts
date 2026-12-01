@@ -21,6 +21,9 @@ export async function deliver(message: OutboundEmail): Promise<void> {
     console.info(`[mail] queued to=${message.to} subject="${message.subject}" (no transport configured)`);
     return;
   }
+  // The test suite reads codes from the API instead. Printing multi-line mail
+  // into the test runner's stream intermittently corrupts its reporter.
+  if (process.env.NODE_ENV === 'test') return;
   // eslint-disable-next-line no-console
   console.info(
     ['', '─── outbound email ───', `to:      ${message.to}`, `subject: ${message.subject}`, '', message.body, '──────────────────────', ''].join(

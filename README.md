@@ -5,6 +5,17 @@ already holds for their company — bookings, correspondence, invoices — is th
 waiting for them. Someone enquiring for the first time gets an account too, and
 their history starts collecting from that moment.
 
+## Model app
+
+The same codebase also runs the **Genesis Model App** at `/app`: bookings, a
+balance that clears within 24 hours of each job, instant withdrawals to the
+bank, the Genesis card (£1,000 loaded, £50 a week, Apple Wallet) and document
+uploads to the model's agent. Payments run through Stripe, in sandbox mode
+until the live adapter is connected.
+
+Test account: `test.model@genesismodelmgmt.co.uk` / `Model-Test-2026`.
+Full write-up, user journey and go-live steps: [docs/model-app.md](docs/model-app.md).
+
 ## The part that matters: recognising a returning client
 
 Registration runs in three steps, and the order is deliberate.
@@ -53,6 +64,7 @@ the API half of that off; in production it is off regardless.
 | --- | --- |
 | Existing client user | `hugo.reyes@northbankstudios.com` / `Portal-Demo-2026` |
 | Genesis staff | `ops@genesismodelmgmt.co.uk` / `Portal-Demo-2026` |
+| Model app test account | `test.model@genesismodelmgmt.co.uk` / `Model-Test-2026` (open `/app`) |
 
 And to watch a history link itself up, **register** (do not sign in) as:
 
@@ -74,7 +86,7 @@ server/            Express + SQLite API
   src/matching.ts  How a returning client is recognised
   src/auth.ts      Passwords, sessions, verification codes, the tenant gate
   src/routes/      auth (register + sign in), portal (client data), admin (queue)
-  test/            16 tests, including the isolation cases
+  test/            26 tests, including the isolation cases
 client/            React + Vite + Tailwind portal
   src/pages/       Sign in, register, dashboard, bookings, correspondence, invoices, account
 ```

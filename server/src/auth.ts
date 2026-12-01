@@ -12,7 +12,7 @@ export interface SessionUser {
   id: string;
   email: string;
   fullName: string;
-  role: 'client' | 'agency_admin';
+  role: 'client' | 'agency_admin' | 'model';
   clientId: string | null;
   linkStatus: 'linked' | 'pending_review' | 'unlinked';
 }
@@ -117,6 +117,10 @@ export function resolveClientScope(req: Request, res: Response): string | null {
   const user = req.user;
   if (!user) {
     res.status(401).json({ error: 'Please sign in to continue.' });
+    return null;
+  }
+  if (user.role === 'model') {
+    res.status(403).json({ error: 'The client portal is for Genesis clients.', code: 'not_linked' });
     return null;
   }
   if (user.linkStatus === 'pending_review') {

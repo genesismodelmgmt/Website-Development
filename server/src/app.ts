@@ -8,6 +8,7 @@ import { attachUser } from './auth.js';
 import { env } from './env.js';
 import { adminRouter } from './routes/admin.js';
 import { authRouter } from './routes/auth.js';
+import { agencyModelRouter, modelRouter } from './routes/model.js';
 import { portalRouter } from './routes/portal.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -24,6 +25,8 @@ export function createApp() {
   app.get('/api/health', (_req, res) => res.json({ ok: true }));
   app.use('/api/auth', authRouter);
   app.use('/api/portal', portalRouter);
+  app.use('/api/model', modelRouter);
+  app.use('/api/admin/models', agencyModelRouter);
   app.use('/api/admin', adminRouter);
 
   app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found.' }));

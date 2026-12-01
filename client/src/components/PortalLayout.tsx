@@ -62,6 +62,20 @@ export function PortalLayout() {
             {isAgency ? (
               <li>
                 <NavLink
+                  to="/agency/models"
+                  className={({ isActive }) =>
+                    `inline-block border-b-2 pb-3 text-[0.78rem] font-semibold uppercase tracking-[0.14em] transition ${
+                      isActive ? 'border-brass text-brass' : 'border-transparent text-brass/70 hover:text-brass'
+                    }`
+                  }
+                >
+                  Model desk
+                </NavLink>
+              </li>
+            ) : null}
+            {isAgency ? (
+              <li>
+                <NavLink
                   to="/agency/link-requests"
                   className={({ isActive }) =>
                     `inline-block border-b-2 pb-3 text-[0.78rem] font-semibold uppercase tracking-[0.14em] transition ${

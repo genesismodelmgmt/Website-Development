@@ -30,6 +30,16 @@ export const api = {
   get: <T>(path: string) => request<T>(path),
   post: <T>(path: string, body?: unknown) =>
     request<T>(path, { method: 'POST', body: JSON.stringify(body ?? {}) }),
+  /** Sends a file as the raw request body, with its details in headers. */
+  upload: <T>(path: string, file: File, meta: Record<string, string>) =>
+    request<T>(path, {
+      method: 'POST',
+      body: file,
+      headers: {
+        'content-type': file.type || 'application/octet-stream',
+        ...Object.fromEntries(Object.entries(meta).map(([k, v]) => [k, encodeURIComponent(v)])),
+      },
+    }),
 };
 
 // --- shared shapes ----------------------------------------------------------
@@ -40,7 +50,7 @@ export interface SessionUser {
   id: string;
   email: string;
   fullName: string;
-  role: 'client' | 'agency_admin';
+  role: 'client' | 'agency_admin' | 'model';
   clientId: string | null;
   linkStatus: LinkStatus;
 }

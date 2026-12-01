@@ -57,3 +57,30 @@ export function relativeTime(value: string): string {
 
 export const titleCase = (value: string): string =>
   value.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+
+/** "Tue 3 Dec", for booking lists. */
+export function dayLabel(value: string | null | undefined): string {
+  if (!value) return '';
+  return new Date(value).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+}
+
+/** "tomorrow at 13:56" style, for when money lands. */
+export function whenLabel(value: string): string {
+  const target = new Date(value);
+  const now = new Date();
+  const startOf = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const days = Math.round((startOf(target) - startOf(now)) / 86_400_000);
+  const time = target.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  if (days === 0) return `today at ${time}`;
+  if (days === 1) return `tomorrow at ${time}`;
+  if (days === -1) return `yesterday at ${time}`;
+  return `on ${dayLabel(value)} at ${time}`;
+}
+
+export const pence = (value: number): string => money(value, true);
+
+export function fileSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+}

@@ -21,6 +21,7 @@ import { existsSync, rmSync } from 'node:fs';
 import bcrypt from 'bcryptjs';
 import { openDatabase, newId, nowIso, resolveDatabasePath, type Db } from './db.js';
 import { env } from './env.js';
+import { seedTestModel, TEST_MODEL_EMAIL, TEST_MODEL_PASSWORD } from './seedModel.js';
 
 const DEMO_PASSWORD = 'Portal-Demo-2026';
 
@@ -37,16 +38,31 @@ if (process.argv.includes('--reset') && databasePath !== ':memory:') {
     if (existsSync(path)) rmSync(path);
   }
   console.info(`Removed ${databasePath}`);
+  const uploads = resolveDatabasePath(env.uploadDir);
+  if (existsSync(uploads)) rmSync(uploads, { recursive: true, force: true });
 }
 
 const db = openDatabase();
 seed(db);
 
+if (await seedTestModel(db)) {
+  console.info(
+    [
+      'Model app test account loaded (fictional model, clients and figures).',
+      '',
+      `  Model app (open /app)              : ${TEST_MODEL_EMAIL} / ${TEST_MODEL_PASSWORD}`,
+      '',
+    ].join('\n'),
+  );
+} else {
+  console.info(`Model app test account already present: ${TEST_MODEL_EMAIL}`);
+}
+
 function seed(db: Db): void {
   const already = db.prepare(`SELECT COUNT(*) AS n FROM clients`).get() as { n: number };
   if (already.n > 0) {
     console.info('Database already has clients — run `npm run db:reset` to rebuild from scratch.');
-    process.exit(0);
+    return;
   }
 
   const passwordHash = bcrypt.hashSync(DEMO_PASSWORD, 12);

@@ -45,4 +45,24 @@ export const env = {
   /** Per-IP caps over a 15 minute window. Raised by the test suite, which is all one IP. */
   codeRequestLimit: Number(process.env.CODE_REQUEST_LIMIT ?? 6),
   loginAttemptLimit: Number(process.env.LOGIN_ATTEMPT_LIMIT ?? 10),
+
+  // --- model app ------------------------------------------------------------
+
+  /**
+   * Which payment provider moves the money. "sandbox" simulates Stripe end to
+   * end with no network calls and no real funds; "stripe" requires a key and
+   * the live adapter (see payments/provider.ts).
+   */
+  paymentProvider: (process.env.PAYMENT_PROVIDER ?? 'sandbox') as 'sandbox' | 'stripe',
+  stripeSecretKey: process.env.STRIPE_SECRET_KEY ?? '',
+  /** How long a completed job's earnings take to become withdrawable. */
+  earningsClearingHours: Number(process.env.EARNINGS_CLEARING_HOURS ?? 24),
+  cardOpeningBalancePence: Number(process.env.CARD_OPENING_BALANCE_PENCE ?? 100_000),
+  cardWeeklyTopupPence: Number(process.env.CARD_WEEKLY_TOPUP_PENCE ?? 5_000),
+  uploadDir: process.env.UPLOAD_DIR ?? 'data/uploads',
+  maxUploadMb: Number(process.env.MAX_UPLOAD_MB ?? 15),
 };
+
+if (isProduction && env.paymentProvider === 'sandbox' && process.env.ALLOW_SANDBOX_PAYMENTS !== 'true') {
+  throw new Error('PAYMENT_PROVIDER=sandbox is refused in production. Set PAYMENT_PROVIDER=stripe.');
+}
