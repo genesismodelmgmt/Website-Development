@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ApiError } from '../api';
+import foWhite from '../assets/firstoption-wordmark-white.png';
 import logoWhite from '../assets/genesis-logo-white.png';
 import { useAuth } from '../auth';
 
@@ -79,7 +80,20 @@ export function ModelSignIn() {
         <p className="mt-6 text-center text-[0.8rem] leading-relaxed text-white/45">
           New to the app? Your agent will set up your access.
         </p>
+        <PoweredBy src={foWhite} tone="light" />
       </div>
+    </div>
+  );
+}
+
+/** "Powered by First Option", the agency operating system behind the app. */
+export function PoweredBy({ src, tone = 'dark' }: { src: string; tone?: 'dark' | 'light' }) {
+  return (
+    <div className="mt-8 flex items-center justify-center gap-2.5">
+      <span className={`text-[0.6rem] font-medium uppercase tracking-[0.24em] ${tone === 'light' ? 'text-white/40' : 'text-gm-mute'}`}>
+        Powered by
+      </span>
+      <img src={src} alt="First Option" className="h-[15px] w-auto" draggable={false} />
     </div>
   );
 }

@@ -7,6 +7,8 @@ import { Icon, SeeAll, Section } from './ModelLayout';
 import { Amount, EntryRow, StatusDot, jobState } from './parts';
 import { useLiveStatus, useLiveUpdates } from './live';
 import type { ModelOverview } from './types';
+import foDark from '../assets/firstoption-wordmark.png';
+import { PoweredBy } from './ModelSignIn';
 
 export function useModelData<T>(path: string) {
   const [data, setData] = useState<T | null>(null);
@@ -168,6 +170,10 @@ export function ModelHome() {
           </ul>
         )}
       </Section>
+
+      <div className="mt-10">
+        <PoweredBy src={foDark} />
+      </div>
     </>
   );
 }
