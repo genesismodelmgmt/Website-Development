@@ -1,7 +1,7 @@
 {
-  "name": "Genesis Model App",
+  "name": "Genesis Bookings",
   "short_name": "Genesis",
-  "description": "Bookings, earnings, withdrawals and the Genesis card.",
+  "description": "Your bookings, earnings, documents and expenses card, live.",
   "start_url": "/app",
   "scope": "/",
   "display": "standalone",

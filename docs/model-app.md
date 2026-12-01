@@ -5,7 +5,7 @@ A Genesis branded app for models. A model signs in on their phone and sees:
 - **Bookings.** Options, confirmations, call times, locations, notes from their agent, and the fee for each job after commission.
 - **Balance.** When the agency signs a job off, the model's fee after commission is credited at once and clears into their available balance within 24 hours.
 - **Instant withdrawals.** Any amount up to the available balance, straight to their own UK bank account by Faster Payments, any day of the week.
-- **The expenses card.** A Lloyds Bank Visa expenses card carrying the Genesis logo, loaded with £500 on issue, with a £50 weekly allowance. It can be added to Apple Wallet and frozen from the app, and it has a monthly statement with a running balance.
+- **The expenses card.** A Lloyds Bank Visa expenses card carrying the Genesis logo, loaded with £1,000 on issue, with a £50 weekly allowance. It can be added to Apple Wallet and frozen from the app, and it has a monthly statement with a running balance.
 - **Live.** Balances, card payments, top-ups, the diary and documents update on screen the moment they change, with no refresh.
 - **Documents.** Passport, right to work, UTR letter, signed contracts or receipts go straight to their agent, who marks each one checked or asks for more.
 
@@ -34,7 +34,7 @@ The test account is set up relative to the day you seed it, so it always shows:
 | Clearing | £1,440.00 from yesterday's job, available roughly 24 hours after sign-off |
 | Awaiting sign-off | Today's Maison Verre fitting. Sign it off on the model desk to watch the 24 hour clock start |
 | Upcoming | A confirmed campaign in three days, an option in nine, a show in seventeen |
-| Expenses card | Lloyds Bank, issued 36 days ago: £500 + 5 weekly allowances of £50, less seven card payments of £167.60, so £582.40 |
+| Expenses card | Lloyds Bank, issued 36 days ago: £1,000 + 5 weekly allowances of £50, less seven card payments of £167.60, so £1,082.40 |
 | Bank account | Account ending 4821 (sandbox) |
 | Documents | A checked passport and a UTR letter waiting with the agent |
 
@@ -99,7 +99,7 @@ The app, the ledger and the whole journey are built and tested. Real money needs
 3. **The live Stripe adapter.** `server/src/payments/provider.ts` lists the exact Stripe call behind each step. The live adapter deliberately refuses to run until it is written and tested against Stripe's test keys, so the app can never pretend money moved. Production refuses sandbox mode.
 4. **Apple Wallet.** Adding a card to Apple Wallet from inside an app ("push provisioning") needs a native iOS app with Apple's in-app provisioning entitlement and push provisioning approval from the card issuer. In the web app the button records the step in test mode. Until the iOS app ships, a live card can be added to Apple Wallet by hand from its card details.
 5. **Funding.** Model balances and card top-ups are paid from the Genesis Stripe balance, which must be funded ahead of each payout run.
-6. **A decision for accounts and legal.** The £500 card load and £50 weekly allowance need to be classed: a payment to the model, an advance against future fees, or a business expense card. That choice changes the tax treatment and whether top-ups are recovered from earnings. The app treats the card as separate from earnings today. Changing that is one setting in the ledger, not a rebuild.
+6. **A decision for accounts and legal.** The £1,000 card load and £50 weekly allowance need to be classed: a payment to the model, an advance against future fees, or a business expense card. That choice changes the tax treatment and whether top-ups are recovered from earnings. The app treats the card as separate from earnings today. Changing that is one setting in the ledger, not a rebuild.
 7. **Feeding bookings in.** `model_jobs` is filled by the seed today. In production it comes from the agency system (First Option or MediaSlide), the same open item as for the client portal.
 
 ## Where the code is

@@ -1,6 +1,7 @@
 # Open letter and social pack
 
-From Steven Michael-O'Hara, Founder and CEO, Genesis Model Management.
+From Steven Michael-O'Hara, Founder of Genesis Model Management, on stepping
+away from Genesis and putting right what went wrong during the handover.
 
 Everything here is a draft for you to approve. Read section 1 before anything
 is posted.
@@ -9,70 +10,85 @@ is posted.
 
 ## 1. Before anything goes out
 
-**Five things must be true on the day this is posted.** Each one is a public
-promise, made to people who are already angry about promises not kept. If any
-of them is not ready, change the wording or hold the post.
+**Every promise below is public, and it is made to people who are already
+angry about promises not kept.** You are also leaving, so you will not be
+there to answer for any that slip. Each one has to be true, funded and owned
+by someone who stays.
 
-1. **Payments.** The letter says everyone owed money hears from Genesis
-   directly within 14 days, with the amount and the date it lands. Have the
-   list of who is owed what ready before posting, and pay to that date. If 14
-   days is not achievable, change the number in the letter and the images.
-2. **Reaching you.** The letter says email to contact@genesismodelmgmt.co.uk
-   with "For Steven" in the subject comes to you and gets a reply within two
-   working days. Set up that rule on the inbox and keep the promise. If you
-   would rather give a direct address, change it everywhere.
-3. **The app.** The letter says the Genesis Model App is built. The app, the
-   24 hour balance and the statements are. **Instant withdrawals and the card
-   need the payment provider and the card programme to be live first** (see
-   `docs/model-app.md`, Going live). The letter says "being rolled out to every
-   Genesis model"; keep that phrasing until it is in every model's hands.
-4. **The £500 card and weekly allowance.** Decide with your accountant, before
-   posting, what these are: a payment, an advance against future fees, or a
-   business expense allowance. Regular weekly payments to self-employed models
-   can affect their employment status and tax, and an advance must say so up
-   front. The wording here says "expenses card" and "weekly allowance", which
-   fits an expense allowance best. Add the weekly amount once it is fixed; the
-   app screenshots show £50.
-5. **Who gets it.** You asked for every model who joins. The letter says
-   **every model on the Genesis board, and every model who joins from now
-   on**, because the people who are angry are your current models. Offering
-   the card only to new joiners will read as a recruitment drive, not a
-   repair. If you do mean new joiners only, change slide 7, story 4 and the
-   letter paragraph "Support from day one".
+1. **Payments, in full, plus 25 per cent.** Have the list of everyone owed,
+   the amounts and the 25 per cent on each, and the money to pay it, before
+   posting. Decide exactly what counts as late (for example, any payment made
+   after its due date in 2026) and apply it to everyone the same way. The
+   letter says people hear from Genesis within 14 days.
+2. **The new Chief Executive.** The letter says one is being appointed and
+   will be introduced directly. Ideally name them in the letter, or post their
+   introduction within days. Nobody should be left asking who is in charge.
+   Your resignation as director, and their appointment, should be filed at
+   Companies House to match what the letter says.
+3. **Reaching you until the handover.** The letter says email
+   contact@genesismodelmgmt.co.uk with "For Steven" in the subject gets a reply
+   from you within two working days. Keep that up until the handover is
+   complete, and then say publicly who takes over that line.
+4. **The bookings portal, live Monday 4 January 2027.** What can genuinely be
+   live that day: the portal itself, bookings, documents, balances and
+   statements, once it is deployed on genesismodelmgmt.co.uk and fed from the
+   agency's bookings system. What needs third parties first: **withdrawals**
+   (Stripe Connect, with every model's identity checks done) and **the card**
+   (a card programme with a bank or issuer). If those cannot be ready on 4
+   January, the letter still holds, because it promises the card "from day
+   one" without a date, but the portal paragraph says fees are "ready to
+   withdraw whenever you choose". Change that line if withdrawals will follow
+   later.
+5. **The £1,000 card and Apple Pay.** A card from an issuer that supports
+   Apple Pay can be added to Apple Wallet by the model straight away. Adding it
+   *from the portal* with one tap needs a native iPhone app and approval from
+   Apple and the issuer, which is weeks of work, so the letter says "which you
+   can add to Apple Pay" rather than "from the portal". Agree with your
+   accountant what the £1,000 and the weekly allowance are (expenses,
+   payment, or advance) and who funds them after you leave.
+6. **Who gets the card.** The letter says every model on the board and every
+   model who joins. Changing it to new joiners only would read as recruitment
+   rather than repair.
 
-**Do not name Lloyds Bank** anywhere public until Lloyds has approved it in
-writing. Every image in this pack shows the card without an issuer name.
+**Do not name Lloyds Bank**, or any bank, until it has approved it in writing.
+No image in this pack names one.
 
 ### Order of release
 
-1. **Pay or schedule what is owed first**, and message every model and booker
-   affected directly (section 4) before anything is public. Nobody should
-   learn about this from Instagram.
-2. **Message Brandon privately** (section 5). Before the post, not after.
-3. **Post the letter** (the letter carousel) on Instagram, with the LinkedIn,
-   X and Threads versions within the same hour.
-4. **Post the founder video** (section 7) the same day if you can. The
-   criticism is that you were absent; your face and voice answer that better
-   than any graphic.
-5. **Post the "What changes" carousel** two or three days later, once the
-   letter has been read, so the app and the card do not look like the point.
-6. **Stories** on the day of each post.
-7. **Reply to comments yourself** for the first 48 hours (section 8).
+1. **Pay or schedule what is owed**, with the 25 per cent, and message every
+   model and booker affected directly (section 4) before anything is public.
+2. **Message Brandon privately** (section 5), before the post.
+3. **Tell clients** (section 6) the same morning.
+4. **Post the letter** (letter carousel) on Instagram, with LinkedIn, X and
+   Threads within the hour.
+5. **Post the founder video** (section 7) the same day if you can.
+6. **Post the "Putting it right" carousel** two or three days later, once
+   the letter has been read.
+7. **Introduce the new Chief Executive** as soon as they are appointed, from
+   the Genesis account, ideally in their own words.
+8. **Reply to comments yourself** for the first 48 hours (section 8).
 
-### Things to leave out
+### What the letter deliberately leaves out
 
-- **Who said what, and when.** Do not name Brandon, any booker or any model
-  in public, and do not correct anyone's version of events in public, even
-  where it is wrong. It turns an apology into an argument.
-- **The employee.** Do not mention any member of staff, their role or their
-  nationality. The letter takes responsibility at the top, which is where the
-  criticism landed. If staff have been abused or targeted, that is a separate
-  short statement, and it is worth doing (section 9).
-- **"I built their careers."** It may feel true, but it is the line most
-  likely to be screenshotted against you. Thank people instead.
-- **Reasons for the absence**, unless you want to share them. If there is a
-  personal reason you are comfortable giving (health, family), one honest
-  sentence can help. Never use it as an excuse for the money.
+- **Your ex-partner.** The break-in is folded into "five break-ins and
+  robberies, at the office and at home". Naming a former partner, even
+  without a name, invites questions you cannot control and may have legal
+  consequences, especially if anything is still with the police.
+- **That the public response has been unfair.** The letter makes the point
+  without the word: "Words, once public, are not easily taken back. Late
+  payments and broken promises can be put right, and before I go, they will
+  be." Calling the response unfair would become the headline and undo the
+  apology.
+- **That people you launched turned on you.** It says "some of it has been
+  hard to hear from people whose journeys I have been proud to be part of",
+  and leaves it there.
+- **Television Centre and the British Fashion Council**, as you asked.
+- **The people you left in charge.** The letter says the transition was not
+  smooth and takes it onto you. Any more reads as blame.
+- **Legal position.** It says you decided some time ago to step away and that
+  the handover was not smooth. That is true and does not raise who was legally
+  responsible in the gap. Check with your solicitor if any payment dispute
+  could go further.
 
 ---
 
@@ -84,98 +100,76 @@ LinkedIn and the website.
 > To the models, bookers, clients and everyone who has been part of Genesis,
 >
 > I started Genesis in 2020, at twenty-three, in the middle of a pandemic,
-> when the industry had all but stopped. There were no shows, no castings, and
-> very few reasons to believe a new agency could survive. What we had was a
-> belief that models deserved an agency that would see them early, back them
-> properly and look after them.
+> when the industry had all but stopped. There were no shows, no castings and
+> very few reasons to believe a new agency could survive. I built it anyway,
+> with models who trusted a new name, bookers who gave it everything and
+> clients who took a chance on us. For six years it has been the work of my
+> life.
 >
-> Six years on, Genesis has a home at Television Centre, has been a patron of
-> the British Fashion Council since 2022, and has been the starting point for
-> careers I am immensely proud of. None of it was built by me alone. It was
-> built by the models who trusted a new name, the bookers who gave it
-> everything, and the clients who took a chance on us.
+> It has also taken most of my twenties. I have carried a great deal of
+> pressure and responsibility for a long time, and the past year tested me
+> more than any other. There were five break-ins and robberies, at the office
+> and at home, and in the end we had to leave our office to keep our team and
+> our belongings safe.
 >
-> Which is why I owe you the truth about the last few months.
->
-> I stepped back from Genesis. I became absorbed in other business ventures,
-> and I stepped away from the day-to-day running of the agency without saying
-> so publicly. I left it in the hands of people I trusted, and in places that
-> trust was not met. But it was my decision to step away, and my decision not
-> to tell you, so the responsibility is mine and no one else's.
+> Some time ago, I decided it was time for me to step away from Genesis and
+> hand it to new leadership. That decision was right. The way it was carried
+> out was not. The transition has not been smooth, and in the weeks and months
+> it has taken, I was absent when I should have been present.
 >
 > The consequences were real. Messages went unanswered. Payments arrived late,
 > and some of you waited for money you had earned with no explanation. Some of
-> you tried to reach me and could not. Obligations that should have been met
-> on time were not. For an agency built on looking after people, that is a
-> failure I take personally, and I am sorry.
+> you tried to reach me and could not. To everyone I let down in that time, I
+> apologise. You deserved better from me.
 >
-> I have seen and heard what has been said, including in public, and including
-> from people I have worked alongside for years and whose careers I have been
-> proud to be part of. It has been hard to hear. But they have earned the
-> right to say it, and much of it is fair. I would rather answer it with action
-> than with argument.
+> I have read and heard what has been said, including in public. Much of it is
+> fair, and some of it has been hard to hear from people whose journeys I have
+> been proud to be part of. Words, once public, are not easily taken back.
+> Late payments and broken promises can be put right, and before I go, they
+> will be.
 >
-> So I have come back to run Genesis myself, and this is what changes.
+> This is what I am leaving in place.
 >
-> **Money owed, first.** Every outstanding payment is being settled. If
-> Genesis owes you money, we will contact you directly within 14 days, with
-> the amount and the date it will land. If you have not heard from us by then,
-> write to me.
+> **Every late payment, in full, with 25 per cent on top.** Every outstanding
+> payment is being settled, with an additional 25 per cent as compensation for
+> the delay. If Genesis owes you money, we will contact you directly within 14
+> days with the amount and the date it will land.
 >
-> **You can reach me.** Email contact@genesismodelmgmt.co.uk with "For Steven"
-> in the subject line. It comes to me, I read it myself, and I will reply
-> within two working days.
+> **A new Chief Executive.** I am appointing a new Chief Executive to lead
+> Genesis, who will be introduced to you directly. Until the handover is
+> complete, you can reach me: email contact@genesismodelmgmt.co.uk with "For
+> Steven" in the subject line, and I will reply within two working days.
 >
-> **No more waiting to find out where you stand.** We have built the Genesis
-> Model App, and we are rolling it out to every Genesis model. Every booking,
-> option and call time in one place. When a job is signed off, your fee is in
-> your balance within 24 hours, and you can withdraw it whenever you choose.
-> Your documents go straight to your agent, and your earnings and statements
-> are there, live, whenever you want them. You should never again have to
-> email us to ask what you are owed.
+> **The Genesis bookings portal, live on Monday 4 January.** Over the past few
+> days I have worked with developers and engineers to build it. Every booking,
+> option and call time in one place. Your fee in your balance within 24 hours
+> of a job being signed off, ready to withdraw whenever you choose. Your
+> documents straight to your agent, and your earnings and statements there,
+> live, whenever you want them. You should never again have to email anyone to
+> ask what you are owed.
 >
-> **Support from day one.** Every model on the Genesis board, and every model
-> who joins from now on, will have an expenses card loaded with £500, with a
-> weekly allowance on top. Getting to castings, tests and fittings should not
-> come out of your own pocket while you wait to be paid.
+> **£1,000 from day one.** Every model on the Genesis board, and every model
+> who joins from now on, will have an expenses card loaded with £1,000, which
+> you can add to Apple Pay, with a weekly allowance on top.
 >
-> I know trust is not rebuilt with an app or a card. It is rebuilt by turning
-> up, week after week, and doing what we said we would. That is what I intend
-> to do, and I am asking you to judge me on it.
+> After six years, it is time for me to move on. I hope the last few months
+> will not be what defines me, or what defines Genesis. I would like to be
+> remembered for the six years before them: for the agency we built from
+> nothing, and for the careers that began here.
 >
-> To everyone who has been part of Genesis, and especially to those we let
-> down: thank you for holding me to account. The next chapter of this agency
-> will be worthy of the people who built it.
+> Genesis was always bigger than one person. I am leaving it in good hands,
+> and with everything put right.
+>
+> Thank you, for all of it.
 >
 > Steven Michael-O'Hara
-> Founder and CEO, Genesis Model Management
+> Founder, Genesis Model Management
 
-### Why it is worded this way
+When the new Chief Executive is confirmed, the "A new Chief Executive"
+paragraph can name them: "Genesis will be led by [name], who joins as Chief
+Executive on [date]." Send the name and it goes into the images too.
 
-- **"I stepped back", not "I resigned".** If you are still a director at
-  Companies House, saying you resigned invites the question of who was legally
-  in charge while payments went unpaid, and whether you are in charge now.
-  "Stepped back from the day-to-day running" is true and does not open that
-  door. Check the wording with your solicitor if any payment dispute could go
-  further.
-- **"In places that trust was not met"** is as far as the letter goes about
-  the people you left in charge. Any further and it reads as blame, and the
-  first reply will be "so it was someone else's fault". The next sentence
-  takes it straight back onto you.
-- **The people who turned on you.** The letter acknowledges that some of the
-  criticism came from people whose careers you were part of, and that it was
-  hard to hear, then says they earned the right to say it. That lets readers
-  see what it cost you without sounding wounded. Saying you built their
-  careers, or that no one else has built as many, would be read as "they owe
-  me" and would hand critics their headline. Let others say it about you.
-- **The achievements are ones the website already states**: founded in 2020,
-  Television Centre, British Fashion Council patron since 2022. If you want
-  one more specific (a campaign, a cover, a number of models launched), send
-  it and it goes into the second paragraph; it must be something you can
-  evidence.
-- **"I have come back to run Genesis myself"** must be true on the day. If
-  you are returning part time, or alongside a new managing director, say so
-  instead.
+---
 
 ## 3. Captions
 
@@ -183,92 +177,87 @@ LinkedIn and the website.
 
 > An open letter from our founder, Steven Michael-O'Hara.
 >
-> Over the last few months our founder stepped back from Genesis, and the
-> people who rely on us paid for it.
-> This is what we are changing, starting with money owed.
+> After six years, Steven is stepping away from Genesis. The handover has not
+> been smooth, and the people who rely on us paid for it. This is what is
+> being put right before he goes, starting with money owed: every late
+> payment in full, with 25 per cent on top.
 >
 > If Genesis owes you money, you will hear from us directly within 14 days.
-> If you need Steven, email contact@genesismodelmgmt.co.uk with "For Steven"
-> in the subject line.
 
-Comments: leave on. Pin no comment of your own.
+Comments: leave on.
 
-### Instagram: what changes (changes carousel, two or three days later)
+### Instagram: putting it right (carousel, two or three days later)
 
-> What changes at Genesis, starting now.
+> What is being put right at Genesis.
 >
-> Every outstanding payment settled. A direct line to our founder. And the
-> Genesis Model App: every booking, your balance within 24 hours of a job,
-> withdrawals when you choose, documents straight to your agent, statements
-> live. Every Genesis model gets an expenses card loaded with £500 from day
-> one, plus a weekly allowance.
->
-> Trust is rebuilt by turning up. Judge us on it.
+> Every late payment in full, plus 25 per cent. A new Chief Executive. The
+> Genesis bookings portal, live on Monday 4 January: every booking, your
+> balance within 24 hours of a job, statements and documents, live. And an
+> expenses card loaded with £1,000 for every Genesis model, from day one.
 
 ### LinkedIn (from Steven's own profile, then shared by the company page)
 
 > I started Genesis Model Management in 2020, at 23, in the middle of a
-> pandemic. Over the last few months I stepped back from it to work on other
-> ventures, without saying so publicly, and the people who rely on Genesis
-> paid for it: messages unanswered, payments late, and no way to reach me.
-> That is my responsibility.
+> pandemic. After six years, I am stepping away and handing it to a new Chief
+> Executive.
 >
-> I have written an open letter to our models, bookers and clients. It sets
-> out what changes: every outstanding payment settled, a direct line to me,
-> and a new app that gives every Genesis model their bookings, earnings,
-> documents and statements live, with fees in their balance within 24 hours of
-> a job and an expenses card from day one.
+> That decision was made some time ago. The handover has not been smooth, and
+> in recent months I was absent when the people who rely on Genesis needed me:
+> messages went unanswered and payments were late. I apologise to everyone I
+> let down.
 >
-> I am not asking anyone to take my word for it. I am asking to be judged on
-> what we do next.
+> Before I go, every late payment is being settled in full, with 25 per cent
+> on top as compensation. On Monday 4 January Genesis launches a bookings
+> portal that gives every model their bookings, earnings, documents and
+> statements live, and every Genesis model will have a £1,000 expenses card
+> from day one.
 >
-> [Paste the full letter below, or link to it on the website.]
+> I hope the last few months will not define the six years before them.
+> Genesis was always bigger than one person.
+>
+> [Full letter below, or a link to it on the website.]
 
 ### X and Threads
 
-> An open letter from me to everyone who works with Genesis. For three months
-> I was absent, and people paid for it. That is on me. Every outstanding
-> payment is being settled, and you can reach me directly. Full letter below.
-
-Thread follow-up, as a reply with the letter images attached:
-
-> What changes: money owed settled first. A direct line to me. An app with
-> every booking, your balance within 24 hours of a job, and statements live.
-> A £500 expenses card for every Genesis model from day one.
+> An open letter. After six years I am stepping away from Genesis. The
+> handover was not smooth and people were let down. I apologise. Before I go,
+> every late payment is being paid in full with 25 per cent on top. Full
+> letter below.
 
 ### Stories
 
-1. "An open letter from our founder." (sticker: link to the post)
-2. "If Genesis owes you money, you will hear from us within 14 days."
-3. "The Genesis Model App. Your bookings, balance and documents, live."
-4. "£500 on your expenses card from day one. Questions: For Steven."
+1. "An open letter from our founder." (link sticker to the post)
+2. "Every late payment, in full, plus 25 per cent."
+3. "The Genesis bookings portal. Live Monday 4 January."
+4. "£1,000 on your card from day one."
 
 ---
 
 ## 4. Direct message to current models and bookers
 
-Send **before** the public post, by email and WhatsApp, from Steven. Personal,
-one at a time where you can, not a mail-merge.
+Send **before** the public post, by email and WhatsApp, from Steven, one at a
+time where you can.
 
 > Hi [first name],
 >
-> Before anything goes public, I wanted you to hear this from me directly.
+> Before anything goes public, I wanted you to hear this from me.
 >
-> I have not been there for the last three months, and you have felt it:
-> slow replies, late payments, and not being able to reach me. I am sorry.
-> That is on me, not on you and not on the team.
+> After six years I am stepping away from Genesis, and a new Chief Executive
+> is taking over. I decided this some time ago, but the handover has not been
+> smooth, and you have felt it: slow replies, late payments, and not being
+> able to reach me. I am sorry.
 >
-> [If owed money:] Genesis owes you [amount] for [jobs]. It will be in your
-> account on [date]. If anything about that figure looks wrong, reply to this
-> and I will look at it myself.
+> [If owed money:] Genesis owes you [amount] for [jobs]. With 25 per cent on
+> top for the delay, that is [total], and it will be in your account on
+> [date]. If anything about that figure looks wrong, reply to this and I will
+> look at it myself.
 >
-> We are rolling out an app that shows your bookings, your balance, your
-> documents and your statements live, so you never have to chase us again.
-> Every Genesis model will also get an expenses card loaded with £500, with a
-> weekly allowance on top. I will send you your invitation personally.
+> On Monday 4 January we launch a bookings portal with your bookings, balance,
+> documents and statements, live, and you will have an expenses card loaded
+> with £1,000. You will get your invitation directly.
 >
-> Tomorrow I am posting an open letter about all of this. You can reach me on
-> this number any time.
+> Tomorrow I am posting an open letter about all of this. Until the handover
+> is done, you can reach me on this number.
 >
 > Steven
 
@@ -276,21 +265,20 @@ one at a time where you can, not a mail-merge.
 
 ## 5. Private message to Brandon Andre
 
-Send before the public post. Do not reference the video's content point by
-point and do not ask him to take it down.
+Send before the public post. Do not go through the video point by point and do
+not ask him to take it down.
 
 > Brandon,
 >
-> I have watched your video. I am not writing to argue with it. You and others
-> said things that needed saying, and I should have been there to hear them
-> directly instead of on a screen.
+> I have watched your video. I am not writing to argue with it. Some of what
+> was said needed saying, and I should have been there to hear it directly.
 >
-> Tomorrow I am posting an open letter to everyone who works with Genesis,
-> setting out what is changing, starting with money owed. I wanted you to see
-> it from me first.
+> Tomorrow I am posting an open letter. I am stepping away from Genesis, and
+> before I go every late payment is being settled in full, with 25 per cent on
+> top. I wanted you to see it from me first.
 >
-> If you are open to it, I would like to sit down with you, privately or on
-> the record, whichever you prefer.
+> If you are open to it, I would be glad to sit down with you, privately or
+> on the record, whichever you prefer.
 >
 > Steven
 
@@ -298,74 +286,72 @@ point and do not ask him to take it down.
 
 ## 6. Email to clients
 
-Short, factual, from Steven. Clients care whether bookings will run.
-
 > Subject: A note from Steven Michael-O'Hara
 >
 > Dear [name],
 >
-> You may have seen comments recently about Genesis. I want you to hear from
-> me directly that I have not been as present as I should have been over the
-> last three months, and that this has affected our models and bookers.
+> I wanted you to hear from me directly that, after six years, I am stepping
+> away from Genesis, and a new Chief Executive is taking over.
 >
-> I have published an open letter setting out what changes: every outstanding
-> payment settled, a direct line to me, and new systems that give our models
-> their bookings, earnings and documents live. Your bookings and your contacts
-> at Genesis are unchanged.
+> You may have seen comments about Genesis recently. The handover has not
+> been as smooth as it should have been, and our models and bookers have felt
+> that. I have published an open letter setting out what is being put right,
+> including every late payment settled in full with compensation, and a new
+> bookings portal from 4 January.
 >
-> If there is anything you need from me, reply to this email.
+> Your bookings and your contacts at Genesis are unchanged. You will be
+> introduced to the new Chief Executive directly.
+>
+> With thanks for your support,
 >
 > Steven Michael-O'Hara
-> Founder and CEO
+> Founder
 
 ---
 
 ## 7. Founder video script (60 to 90 seconds)
 
-To camera, in the office, no music, no graphics, one take is fine. Film on a
-phone, vertical, for Reels, TikTok and Stories; crop square for LinkedIn.
+To camera, no music, one take is fine. Vertical for Reels, TikTok and Stories;
+square for LinkedIn.
 
-> I'm Steven. I started Genesis in 2020, when I was twenty-three.
+> I'm Steven. I started Genesis in 2020, when I was twenty-three, in the
+> middle of a pandemic.
 >
-> Over the last few months I stepped back from it to work on other things,
-> and I didn't tell you. I left it with people I trusted, and it didn't work.
-> People who work with us couldn't reach me. Payments were late. Some people
-> waited for money they'd earned, with no explanation. That's on me, and
-> I'm sorry.
+> After six years, I'm stepping away and handing Genesis to a new Chief
+> Executive. I made that decision a while ago. But the handover hasn't been
+> smooth, and in the last few months I wasn't there when people needed me.
+> Messages went unanswered. Payments were late. To everyone I let down, I'm
+> sorry.
 >
-> I've seen what's been said about us, and I'm not going to argue with it.
-> A lot of it is fair.
+> Before I go, every late payment is being paid in full, with twenty-five per
+> cent on top. If Genesis owes you money, you'll hear from us in the next
+> fourteen days.
 >
-> So here's what's changing. If Genesis owes you money, you'll hear from us
-> directly in the next fourteen days, with the amount and the date it lands.
-> If you need me, email us with "For Steven" in the subject. It comes to me.
+> On the fourth of January we launch a bookings portal. Your bookings, your
+> balance, your documents, your statements, live. And every Genesis model gets
+> an expenses card with a thousand pounds on it from day one.
 >
-> We've built an app for every Genesis model. Your bookings, your balance,
-> your documents, your statements, live. Your fee is in your balance within
-> a day of the job, and you take it out when you want. And every Genesis model
-> gets an expenses card with five hundred pounds on it from day one.
->
-> I know none of that rebuilds trust on its own. Turning up does. Judge me on
-> what happens next.
+> I hope the last few months won't be what people remember. Genesis was always
+> bigger than one person. Thank you, for six years.
 
 ---
 
 ## 8. Replying to comments
 
-For the first 48 hours, Steven replies himself, from the Genesis account and
-his own. Short, calm, never defensive.
+For the first 48 hours, Steven replies himself. Short, calm, never defensive.
 
 | They say | Reply |
 | --- | --- |
-| "You still owe me money" | "I'm sorry. Please email contact@genesismodelmgmt.co.uk with For Steven in the subject, or DM us your details. I'll look at it myself today." Then do. |
-| "This is just PR" | "Fair to say. Judge us on whether the payments land and whether you can reach me. That's the test." |
-| "Why should anyone trust you" | "You shouldn't have to take my word for it. Watch what we do." |
-| Abuse, threats, or attacks on staff | Do not reply. Hide or report. Never argue in public. |
-| "What happened to you?" | Either one honest sentence you are comfortable with, or: "That's a fair question. What matters is fixing it, and that's what I'm doing." |
+| "You still owe me money" | "I'm sorry. Email contact@genesismodelmgmt.co.uk with For Steven in the subject, or DM us your details. I'll look at it myself today." Then do. |
+| "You're just running away" | "I decided to step away some time ago, and I handled the handover badly. I'm not leaving until what's owed is paid." |
+| "This is just PR" | "Fair to say. Judge it on whether the payments land." |
+| "Who's in charge now?" | "A new Chief Executive is being appointed and will be introduced to everyone directly." Then make sure they are. |
+| Abuse, threats, or attacks on staff | Do not reply. Hide or report. |
+| Anything about the robberies or your private life | "I'd rather not go into it. What matters is putting things right." |
 | Anything about a specific person or dispute | "I'd rather talk to you directly. Email me, For Steven in the subject." |
 
-Never delete critical comments that are not abusive. Never reply with
-legal language.
+Never delete critical comments that are not abusive. Never reply with legal
+language.
 
 ---
 
@@ -374,10 +360,9 @@ legal language.
 Only if members of the team have been abused or singled out, including over
 where they are from. Post separately, a day after the letter.
 
-> One more thing. The failures of the last three months were mine. Our team
-> has been on the receiving end of a great deal of anger that belonged with
-> me, and some of it has been personal. Please direct anything about Genesis
-> to me.
+> One more thing. The failures of the last few months were mine. Our team has
+> been on the receiving end of anger that belonged with me, and some of it has
+> been personal. Please direct anything about Genesis to me.
 
 ---
 
@@ -386,12 +371,12 @@ where they are from. Post separately, a day after the letter.
 | File | Size | Use |
 | --- | --- | --- |
 | `letter-01.png` to `letter-05.png` | 1080 x 1350 | The open letter, as an Instagram carousel |
-| `changes-01.png` to `changes-09.png` | 1080 x 1350 | What changes, as an Instagram carousel |
+| `changes-01.png` to `changes-09.png` | 1080 x 1350 | "Putting it right", as an Instagram carousel |
 | `story-01.png` to `story-04.png` | 1080 x 1920 | Instagram and TikTok stories |
 | `landscape-1600x900.png` | 1600 x 900 | X, LinkedIn and the website |
 
-All images are saved at 2x for sharpness. The app screens in them were taken
-with the card issuer hidden (`CARD_ISSUER_NAME=` empty), so no bank is named.
-Regenerate with `node scripts/marketing/social.cjs <screens-dir> <out-dir>
-node_modules` after changing the promises at the top of that script (the 14
-days, the reply time and the contact line live there).
+All images are saved at 2x. The app screens in them were taken with the card
+issuer hidden (`CARD_ISSUER_NAME=` empty), so no bank is named. Regenerate
+with `node scripts/marketing/social.cjs <screens-dir> <out-dir> node_modules`
+after changing the promises at the top of that script (payment window,
+compensation, go-live date, card amount, contact line).
