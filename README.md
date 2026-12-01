@@ -9,8 +9,8 @@ their history starts collecting from that moment.
 
 The same codebase also runs the **Genesis Model App** at `/app`: bookings, a
 balance that clears within 24 hours of each job, instant withdrawals to the
-bank, a Lloyds Bank expenses card with the Genesis logo (£1,000 loaded, £50 a
-week, Apple Wallet, monthly statement), document uploads to the model's
+bank, a Lloyds Bank expenses card with the Genesis logo (£500 loaded, £50 a
+week allowance, Apple Wallet, monthly statement), document uploads to the model's
 agent, all updating live. Payouts run through Stripe, in sandbox mode until
 the live adapter is connected.
 

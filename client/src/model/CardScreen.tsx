@@ -85,7 +85,7 @@ export function ModelCard() {
     return (
       <>
         <ScreenTitle title="Expenses card">
-          A {data.issuer} Visa card loaded with {pence(100_000)}, and {pence(5_000)} more every week.
+          A Genesis Visa expenses card, loaded from day one, with a weekly allowance on top.
         </ScreenTitle>
         {actionError ? <Notice tone="error">{actionError}</Notice> : null}
         <button
@@ -169,12 +169,14 @@ export function ModelCard() {
         <SettingRow label="Freeze card" hint={card.status === 'frozen' ? 'Payments are declined' : 'Pause payments instantly'}>
           <Toggle on={card.status === 'frozen'} onChange={toggleFreeze} label="Freeze card" busy={busy === 'freeze'} />
         </SettingRow>
-        <SettingRow label="Weekly top-up">
+        <SettingRow label="Weekly allowance">
           <span className="text-[0.92rem] tabular-nums text-gm-soft">{pence(card.weeklyTopupPence)}</span>
         </SettingRow>
-        <SettingRow label="Issued by" hint="Genesis business expenses programme">
-          <span className="text-[0.92rem] text-gm-soft">{data.issuer}</span>
-        </SettingRow>
+        {data.issuer ? (
+          <SettingRow label="Issued by" hint="Genesis business expenses programme">
+            <span className="text-[0.92rem] text-gm-soft">{data.issuer}</span>
+          </SettingRow>
+        ) : null}
         <SettingRow label="Loaded on issue" hint={longDate(card.issuedAt)}>
           <span className="text-[0.92rem] tabular-nums text-gm-soft">{pence(card.openingBalancePence)}</span>
         </SettingRow>

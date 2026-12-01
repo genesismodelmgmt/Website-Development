@@ -149,7 +149,7 @@ export function ModelHome() {
             <div className="min-w-0 flex-1">
               <Amount value={balances.cardPence} className="block text-[1.6rem] leading-none" />
               <p className="mt-1 text-[0.8rem] text-gm-mute">
-                {card.issuer} · +{pence(card.weeklyTopupPence)} on {dayLabel(card.nextTopupAt)}
+                +{pence(card.weeklyTopupPence)} allowance on {dayLabel(card.nextTopupAt)}
               </p>
             </div>
             <span className="text-gm-mute">{Icon.chevronRight}</span>

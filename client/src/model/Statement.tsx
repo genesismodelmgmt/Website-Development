@@ -14,7 +14,7 @@ interface StatementData {
 
 const KIND_LABEL: Record<string, string> = {
   card_opening: 'Card loaded',
-  card_topup: 'Weekly top-up',
+  card_topup: 'Weekly allowance',
   card_spend: 'Card payment',
 };
 
@@ -53,7 +53,7 @@ export function ModelStatement() {
 
       <header className="mb-5 mt-4">
         <div className="flex items-center justify-between">
-          <p className="gm-label">{data.issuer} · Expenses</p>
+          <p className="gm-label">{data.issuer ? `${data.issuer} · ` : ''}Expenses card</p>
           <span className="print:hidden">
             <LiveMark tone="light" />
           </span>
@@ -134,7 +134,7 @@ export function ModelStatement() {
       )}
 
       <p className="mt-6 px-1 text-[0.75rem] leading-relaxed text-gm-mute">
-        Genesis business expenses card issued by {data.issuer}. Balances and payments update as they happen.
+        Genesis business expenses card{data.issuer ? ` issued by ${data.issuer}` : ''}. Balances and payments update as they happen.
       </p>
     </>
   );

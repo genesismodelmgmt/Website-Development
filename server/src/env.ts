@@ -59,7 +59,7 @@ export const env = {
   earningsClearingHours: Number(process.env.EARNINGS_CLEARING_HOURS ?? 24),
   /** Who issues the expenses card, as shown to the model. */
   cardIssuerName: process.env.CARD_ISSUER_NAME ?? 'Lloyds Bank',
-  cardOpeningBalancePence: Number(process.env.CARD_OPENING_BALANCE_PENCE ?? 100_000),
+  cardOpeningBalancePence: Number(process.env.CARD_OPENING_BALANCE_PENCE ?? 50_000),
   cardWeeklyTopupPence: Number(process.env.CARD_WEEKLY_TOPUP_PENCE ?? 5_000),
   uploadDir: process.env.UPLOAD_DIR ?? 'data/uploads',
   maxUploadMb: Number(process.env.MAX_UPLOAD_MB ?? 15),

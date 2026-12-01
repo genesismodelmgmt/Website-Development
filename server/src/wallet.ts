@@ -158,7 +158,7 @@ export async function settle(db: Db, modelId: string): Promise<void> {
         key: `card_topup:${card.id}:${week}`,
         kind: 'card_topup',
         amount: card.weekly_topup_pence,
-        description: `Weekly top-up, week ${week}`,
+        description: `Weekly allowance, week ${week}`,
         at: new Date(issued + week * WEEK_MS).toISOString(),
       });
     }

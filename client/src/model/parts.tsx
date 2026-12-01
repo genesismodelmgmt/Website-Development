@@ -26,7 +26,7 @@ export function GenesisCardFace({ card, name, compact = false }: { card: Card; n
         frozen ? 'saturate-0' : ''
       }`}
       style={{ background: 'linear-gradient(145deg, #262626 0%, #0b0b0b 55%, #000 100%)' }}
-      aria-label={`Genesis expenses card from ${card.issuer}, ending ${card.last4}${frozen ? ', frozen' : ''}`}
+      aria-label={`Genesis expenses card${card.issuer ? ` from ${card.issuer}` : ''}, ending ${card.last4}${frozen ? ', frozen' : ''}`}
     >
       <div
         className="pointer-events-none absolute inset-0"
@@ -37,9 +37,11 @@ export function GenesisCardFace({ card, name, compact = false }: { card: Card; n
         <div className="flex items-start justify-between">
           <img src={logoWhite} alt="Genesis Model Management" className={compact ? 'h-7' : 'h-10'} draggable={false} />
           <div className="text-right">
-            <p className={`font-semibold tracking-[0.01em] text-white ${compact ? 'text-[0.62rem]' : 'text-[0.82rem]'}`}>
-              {card.issuer}
-            </p>
+            {card.issuer ? (
+              <p className={`font-semibold tracking-[0.01em] text-white ${compact ? 'text-[0.62rem]' : 'text-[0.82rem]'}`}>
+                {card.issuer}
+              </p>
+            ) : null}
             <p className={`mt-0.5 uppercase tracking-[0.22em] text-white/50 ${compact ? 'text-[0.4rem]' : 'text-[0.5rem]'}`}>
               Expenses
             </p>
@@ -88,7 +90,7 @@ const ENTRY_LABEL: Record<Entry['kind'], string> = {
   job_credit: 'Job fee',
   withdrawal: 'To your bank',
   card_opening: 'Card loaded',
-  card_topup: 'Weekly top-up',
+  card_topup: 'Weekly allowance',
   card_spend: 'Card payment',
 };
 
