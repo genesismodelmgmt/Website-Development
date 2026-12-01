@@ -52,13 +52,15 @@ the day it posts.
    contact@genesismodelmgmt.co.uk with "Payments" in the subject is answered
    within two working days. Set up an inbox rule, name the person who owns
    it, and keep to it. This is the promise people will test first.
-7. **The cyber attack.** Once it is in the letter, people will ask whether
-   their data was affected. If the attack touched any personal information
-   (model details, passports, bank details, contact lists), UK GDPR requires
-   a report to the ICO within 72 hours of finding out and, where the risk is
-   high, telling the people affected. Make sure that has been done before the
-   letter mentions it, and have a one-line answer ready: either "No personal
-   data was affected" or what was affected and what you have done.
+7. **The fraud.** Once it is in the letter, people will ask whether their
+   money was part of it, especially those who were paid late. Before posting:
+   make sure it has been reported (Action Fraud, or the police, and your
+   bank), keep the crime reference to hand, and have a one-line answer ready,
+   for example: "It has been reported and is being dealt with. It does not
+   change what anyone is owed, and everyone has been paid." Do not give
+   details or name anyone while it is under investigation. If any personal
+   data was exposed in the fraud, UK GDPR may also require a report to the
+   ICO within 72 hours and telling the people affected.
 
 **Do not name Lloyds Bank**, or any bank, until it has approved it in writing.
 No image in this pack names one.
@@ -84,7 +86,7 @@ No image in this pack names one.
   be its own post, after the payments have landed.
 - **Your ex-partner, and the detail of what happened.** The letter says
   "severe personal circumstances and unexpected events, including a robbery
-  at our office and a cyber attack". That is enough for readers to
+  at our office and becoming the victims of fraud". That is enough for readers to
   understand the year without inviting questions about your private life.
 - **That the public response has been unfair.** Saying so, even subtly,
   would be read as a dig at the people who spoke out and would become the
@@ -119,7 +121,8 @@ website.
 >
 > Over the past few months, I let that standard slip. After a year of severe
 > personal circumstances and unexpected events, including a robbery at our
-> office and a cyber attack, I stepped back to start other ventures, and
+> office and becoming the victims of fraud, I stepped back to start other
+> ventures, and
 > Genesis paid for my absence. Messages and emails went unanswered. Payments
 > arrived late. Changes that affected you were not explained to you. That is
 > on me, and I am sorry.
@@ -178,7 +181,7 @@ letter says so. It does it in a way that should hold up:
   reversed, it would read as self-pity.
 
 The reason for the absence is given plainly: you stepped back to start other
-ventures. The personal circumstances, the robbery and the cyber attack are
+ventures. The personal circumstances, the robbery and the fraud are
 context in the same sentence, not the excuse.
 "Changes that affected you were not explained to you" covers changes not
 being communicated to models, in plain terms.
@@ -370,7 +373,7 @@ For the first 48 hours, Steven replies himself. Short, calm, never defensive.
 | "This is just PR" | "Fair to say. Judge it on whether the payments land." |
 | "An app doesn't fix anything" | "You're right that it doesn't on its own. Paying what's owed comes first, and that's happening now. The portal is so nobody has to chase us again." |
 | Abuse, threats, or attacks on staff | Do not reply. Hide or report. |
-| Anything about the robbery, the cyber attack or your private life | "I'd rather not go into it. What matters is putting things right." |
+| Anything about the robbery, the fraud or your private life | "I'd rather not go into it. What matters is putting things right." |
 | Anything about a specific person or dispute | "I'd rather talk to you directly. Email contact@genesismodelmgmt.co.uk, Payments in the subject." |
 
 Never delete critical comments that are not abusive. Never reply with legal
