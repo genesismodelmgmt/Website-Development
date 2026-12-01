@@ -78,31 +78,48 @@ writing. Every image in this pack shows the card without an issuer name.
 
 ## 2. The open letter
 
-Post as the letter carousel (`letter-01` to `letter-07`), and as plain text on
+Post as the letter carousel (`letter-01` to `letter-05`), and as plain text on
 LinkedIn and the website.
 
-> To the models, bookers, clients and everyone who has worked with Genesis,
+> To the models, bookers, clients and everyone who has been part of Genesis,
 >
-> For the past three months, I have not been there.
+> I started Genesis in 2020, at twenty-three, in the middle of a pandemic,
+> when the industry had all but stopped. There were no shows, no castings, and
+> very few reasons to believe a new agency could survive. What we had was a
+> belief that models deserved an agency that would see them early, back them
+> properly and look after them.
 >
-> Messages went unanswered. Payments were late. Some of you waited for money
-> you had earned with no explanation, and some of you could not reach me at
-> all. Whatever was happening behind the scenes should never have become your
-> problem. It did, because I was not there to deal with it.
+> Six years on, Genesis has a home at Television Centre, has been a patron of
+> the British Fashion Council since 2022, and has been the starting point for
+> careers I am immensely proud of. None of it was built by me alone. It was
+> built by the models who trusted a new name, the bookers who gave it
+> everything, and the clients who took a chance on us.
 >
-> That is my responsibility. Not my team's, and not anyone else's. I started
-> Genesis in 2020 on a simple promise: that the people who work with us would
-> be looked after. For three months I did not keep that promise.
+> Which is why I owe you the truth about the last few months.
 >
-> I have seen and heard what has been said, including in public. I am not
-> going to argue with it. Much of it is fair, and the people who spoke up had
-> every right to.
+> I stepped back from Genesis. I became absorbed in other business ventures,
+> and I stepped away from the day-to-day running of the agency without saying
+> so publicly. I left it in the hands of people I trusted, and in places that
+> trust was not met. But it was my decision to step away, and my decision not
+> to tell you, so the responsibility is mine and no one else's.
 >
-> An apology on its own changes nothing, so this is what is changing.
+> The consequences were real. Messages went unanswered. Payments arrived late,
+> and some of you waited for money you had earned with no explanation. Some of
+> you tried to reach me and could not. Obligations that should have been met
+> on time were not. For an agency built on looking after people, that is a
+> failure I take personally, and I am sorry.
+>
+> I have seen and heard what has been said, including in public, and including
+> from people I have worked alongside for years and whose careers I have been
+> proud to be part of. It has been hard to hear. But they have earned the
+> right to say it, and much of it is fair. I would rather answer it with action
+> than with argument.
+>
+> So I have come back to run Genesis myself, and this is what changes.
 >
 > **Money owed, first.** Every outstanding payment is being settled. If
-> Genesis owes you money, we will contact you directly within 14 days with the
-> amount and the date it will land. If you have not heard from us by then,
+> Genesis owes you money, we will contact you directly within 14 days, with
+> the amount and the date it will land. If you have not heard from us by then,
 > write to me.
 >
 > **You can reach me.** Email contact@genesismodelmgmt.co.uk with "For Steven"
@@ -112,10 +129,10 @@ LinkedIn and the website.
 > **No more waiting to find out where you stand.** We have built the Genesis
 > Model App, and we are rolling it out to every Genesis model. Every booking,
 > option and call time in one place. When a job is signed off, your fee is in
-> your balance within 24 hours, and you can withdraw it to your bank whenever
-> you choose. Documents go straight to your agent. Your earnings and
-> statements are there, live, whenever you want them. You should never again
-> have to email us to ask what you are owed.
+> your balance within 24 hours, and you can withdraw it whenever you choose.
+> Your documents go straight to your agent, and your earnings and statements
+> are there, live, whenever you want them. You should never again have to
+> email us to ask what you are owed.
 >
 > **Support from day one.** Every model on the Genesis board, and every model
 > who joins from now on, will have an expenses card loaded with £500, with a
@@ -127,12 +144,38 @@ LinkedIn and the website.
 > to do, and I am asking you to judge me on it.
 >
 > To everyone who has been part of Genesis, and especially to those we let
-> down: I am sorry, and thank you for holding me to account.
+> down: thank you for holding me to account. The next chapter of this agency
+> will be worthy of the people who built it.
 >
 > Steven Michael-O'Hara
 > Founder and CEO, Genesis Model Management
 
----
+### Why it is worded this way
+
+- **"I stepped back", not "I resigned".** If you are still a director at
+  Companies House, saying you resigned invites the question of who was legally
+  in charge while payments went unpaid, and whether you are in charge now.
+  "Stepped back from the day-to-day running" is true and does not open that
+  door. Check the wording with your solicitor if any payment dispute could go
+  further.
+- **"In places that trust was not met"** is as far as the letter goes about
+  the people you left in charge. Any further and it reads as blame, and the
+  first reply will be "so it was someone else's fault". The next sentence
+  takes it straight back onto you.
+- **The people who turned on you.** The letter acknowledges that some of the
+  criticism came from people whose careers you were part of, and that it was
+  hard to hear, then says they earned the right to say it. That lets readers
+  see what it cost you without sounding wounded. Saying you built their
+  careers, or that no one else has built as many, would be read as "they owe
+  me" and would hand critics their headline. Let others say it about you.
+- **The achievements are ones the website already states**: founded in 2020,
+  Television Centre, British Fashion Council patron since 2022. If you want
+  one more specific (a campaign, a cover, a number of models launched), send
+  it and it goes into the second paragraph; it must be something you can
+  evidence.
+- **"I have come back to run Genesis myself"** must be true on the day. If
+  you are returning part time, or alongside a new managing director, say so
+  instead.
 
 ## 3. Captions
 
@@ -140,7 +183,8 @@ LinkedIn and the website.
 
 > An open letter from our founder, Steven Michael-O'Hara.
 >
-> For three months we were absent, and the people who rely on us paid for it.
+> Over the last few months our founder stepped back from Genesis, and the
+> people who rely on us paid for it.
 > This is what we are changing, starting with money owed.
 >
 > If Genesis owes you money, you will hear from us directly within 14 days.
@@ -163,9 +207,11 @@ Comments: leave on. Pin no comment of your own.
 
 ### LinkedIn (from Steven's own profile, then shared by the company page)
 
-> For the past three months I was not there for the people who rely on
-> Genesis Model Management. Messages went unanswered, payments were late, and
-> some people could not reach me at all. That is my responsibility.
+> I started Genesis Model Management in 2020, at 23, in the middle of a
+> pandemic. Over the last few months I stepped back from it to work on other
+> ventures, without saying so publicly, and the people who rely on Genesis
+> paid for it: messages unanswered, payments late, and no way to reach me.
+> That is my responsibility.
 >
 > I have written an open letter to our models, bookers and clients. It sets
 > out what changes: every outstanding payment settled, a direct line to me,
@@ -279,11 +325,13 @@ Short, factual, from Steven. Clients care whether bookings will run.
 To camera, in the office, no music, no graphics, one take is fine. Film on a
 phone, vertical, for Reels, TikTok and Stories; crop square for LinkedIn.
 
-> I'm Steven, I founded Genesis.
+> I'm Steven. I started Genesis in 2020, when I was twenty-three.
 >
-> For the last three months, I haven't been there. People who work with us
-> couldn't reach me. Payments were late. Some people waited for money they'd
-> earned, with no explanation. That's on me.
+> Over the last few months I stepped back from it to work on other things,
+> and I didn't tell you. I left it with people I trusted, and it didn't work.
+> People who work with us couldn't reach me. Payments were late. Some people
+> waited for money they'd earned, with no explanation. That's on me, and
+> I'm sorry.
 >
 > I've seen what's been said about us, and I'm not going to argue with it.
 > A lot of it is fair.
@@ -337,7 +385,7 @@ where they are from. Post separately, a day after the letter.
 
 | File | Size | Use |
 | --- | --- | --- |
-| `letter-01.png` to `letter-07.png` | 1080 x 1350 | The open letter, as an Instagram carousel |
+| `letter-01.png` to `letter-05.png` | 1080 x 1350 | The open letter, as an Instagram carousel |
 | `changes-01.png` to `changes-09.png` | 1080 x 1350 | What changes, as an Instagram carousel |
 | `story-01.png` to `story-04.png` | 1080 x 1920 | Instagram and TikTok stories |
 | `landscape-1600x900.png` | 1600 x 900 | X, LinkedIn and the website |

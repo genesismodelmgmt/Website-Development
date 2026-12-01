@@ -67,7 +67,10 @@ const social = `
 .serif{font-family:Cormorant;font-weight:500;letter-spacing:-0.012em;font-variant-numeric:lining-nums}
 .label{font-size:17px;letter-spacing:5px;text-transform:uppercase;font-weight:500}
 .logo-dark{filter:none}.logo-light{filter:invert(1)}
-.letter p{font-family:Cormorant;font-weight:500;font-size:41px;line-height:1.36;color:#161616;margin:0 0 30px}
+.letter p{font-family:Cormorant;font-weight:500;font-size:35.5px;line-height:1.38;color:#161616;margin:0 0 24px;text-align:left;hyphens:none}
+.letter .salute{margin-bottom:34px}
+.letter .sig{font-size:54px;line-height:1.1;margin:44px 0 6px}
+.letter .role{font-family:InterV;font-size:20px;letter-spacing:.4px;color:#6b6b68;margin:0}
 .letter b{font-weight:600;font-family:Cormorant}
 .foot{position:absolute;left:96px;right:96px;bottom:64px;display:flex;justify-content:space-between;align-items:center;font-size:16px;letter-spacing:4px;text-transform:uppercase}
 `;
@@ -82,39 +85,40 @@ function foot(n, total, dark) {
   return `<div class="foot" style="color:${c}"><span>${FOOT_LABEL}</span><span>${n} / ${total}</span></div>`;
 }
 
+// The letter. Each entry is one slide; the text is centred on the page.
 const letterPages = [
-  `<p>To the models, bookers, clients and everyone who has worked with Genesis,</p>
-   <p>For the past three months, I have not been there.</p>
-   <p>Messages went unanswered. Payments were late. Some of you waited for money you had earned with no explanation, and some of you could not reach me at all. Whatever was happening behind the scenes should never have become your problem. It did, because I was not there to deal with it.</p>`,
-  `<p>That is my responsibility. Not my team's, and not anyone else's. I started Genesis in 2020 on a simple promise: that the people who work with us would be looked after. For three months I did not keep that promise.</p>
-   <p>I have seen and heard what has been said, including in public. I am not going to argue with it. Much of it is fair, and the people who spoke up had every right to.</p>
-   <p>An apology on its own changes nothing, so this is what is changing.</p>`,
-  `<p><b>Money owed, first.</b> Every outstanding payment is being settled. If Genesis owes you money, we will contact you directly within ${PAYMENT_DAYS} with the amount and the date it will land. If you have not heard from us by then, write to me.</p>
-   <p><b>You can reach me.</b> Email ${CONTACT} with &ldquo;${SUBJECT}&rdquo; in the subject line. It comes to me, I read it myself, and I will reply within ${REPLY_TIME}.</p>`,
-  `<p><b>No more waiting to find out where you stand.</b> We have built the Genesis Model App, and we are rolling it out to every Genesis model. Every booking, option and call time in one place. When a job is signed off, your fee is in your balance within 24 hours, and you can withdraw it to your bank whenever you choose.</p>
-   <p>Documents go straight to your agent. Your earnings and statements are there, live, whenever you want them. You should never again have to email us to ask what you are owed.</p>`,
+  `<p class="salute">To the models, bookers, clients and everyone who has been part of Genesis,</p>
+   <p>I started Genesis in 2020, at twenty-three, in the middle of a pandemic, when the industry had all but stopped. There were no shows, no castings, and very few reasons to believe a new agency could survive. What we had was a belief that models deserved an agency that would see them early, back them properly and look after them.</p>
+   <p>Six years on, Genesis has a home at Television Centre, has been a patron of the British Fashion Council since 2022, and has been the starting point for careers I am immensely proud of. None of it was built by me alone. It was built by the models who trusted a new name, the bookers who gave it everything, and the clients who took a chance on us.</p>
+   <p>Which is why I owe you the truth about the last few months.</p>`,
+  `<p>I stepped back from Genesis. I became absorbed in other business ventures, and I stepped away from the day-to-day running of the agency without saying so publicly. I left it in the hands of people I trusted, and in places that trust was not met. But it was my decision to step away, and my decision not to tell you, so the responsibility is mine and no one else's.</p>
+   <p>The consequences were real. Messages went unanswered. Payments arrived late, and some of you waited for money you had earned with no explanation. Some of you tried to reach me and could not. Obligations that should have been met on time were not. For an agency built on looking after people, that is a failure I take personally, and I am sorry.</p>
+   <p>I have seen and heard what has been said, including in public, and including from people I have worked alongside for years and whose careers I have been proud to be part of. It has been hard to hear. But they have earned the right to say it, and much of it is fair. I would rather answer it with action than with argument.</p>`,
+  `<p>So I have come back to run Genesis myself, and this is what changes.</p>
+   <p><b>Money owed, first.</b> Every outstanding payment is being settled. If Genesis owes you money, we will contact you directly within ${PAYMENT_DAYS}, with the amount and the date it will land. If you have not heard from us by then, write to me.</p>
+   <p><b>You can reach me.</b> Email ${CONTACT} with &ldquo;${SUBJECT}&rdquo; in the subject line. It comes to me, I read it myself, and I will reply within ${REPLY_TIME}.</p>
+   <p><b>No more waiting to find out where you stand.</b> We have built the Genesis Model App, and we are rolling it out to every Genesis model. Every booking, option and call time in one place. When a job is signed off, your fee is in your balance within 24 hours, and you can withdraw it whenever you choose. Your documents go straight to your agent, and your earnings and statements are there, live, whenever you want them. You should never again have to email us to ask what you are owed.</p>`,
   `<p><b>Support from day one.</b> Every model on the Genesis board, and every model who joins from now on, will have an expenses card loaded with &pound;500, with a weekly allowance on top. Getting to castings, tests and fittings should not come out of your own pocket while you wait to be paid.</p>
-   <p>I know trust is not rebuilt with an app or a card. It is rebuilt by turning up, week after week, and doing what we said we would. That is what I intend to do, and I am asking you to judge me on it.</p>`,
-  `<p>To everyone who has been part of Genesis, and especially to those we let down: I am sorry, and thank you for holding me to account.</p>
-   <p style="margin-top:80px;font-size:58px;line-height:1.1">${SIGNATURE}</p>
-   <p style="font-family:InterV;font-size:22px;letter-spacing:.5px;color:#6b6b68;margin-top:-12px">${ROLE}</p>`,
+   <p>I know trust is not rebuilt with an app or a card. It is rebuilt by turning up, week after week, and doing what we said we would. That is what I intend to do, and I am asking you to judge me on it.</p>
+   <p>To everyone who has been part of Genesis, and especially to those we let down: thank you for holding me to account. The next chapter of this agency will be worthy of the people who built it.</p>
+   <p class="sig">${SIGNATURE}</p>
+   <p class="role">${ROLE}</p>`,
 ];
 
-function letterCover(total) {
+function letterCover() {
   return frame(1080, 1350, INK, `
     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f4f3f0;padding:0 110px">
       <img src="${LOGO}" class="logo-light" style="width:300px"/>
       <p class="serif" style="font-size:112px;line-height:1;margin-top:120px">An open letter</p>
-      <p style="font-size:24px;line-height:1.5;color:rgba(244,243,240,.7);margin-top:40px">From ${SIGNATURE},<br/>Founder and CEO</p>
-      <p class="label" style="color:rgba(244,243,240,.4);margin-top:90px">${DATE_LINE}</p>
-    </div>${foot(1, total, true)}`);
+      <p class="serif" style="font-size:44px;line-height:1.3;color:rgba(244,243,240,.82);margin-top:46px">From ${SIGNATURE},<br/>Founder and CEO</p>
+      <p class="serif" style="font-size:34px;color:rgba(244,243,240,.5);margin-top:70px">${DATE_LINE}</p>
+    </div>`);
 }
 
-function letterPage(html, n, total) {
+function letterPage(html) {
   return frame(1080, 1350, BONE, `
-    <img src="${LOGO}" style="position:absolute;left:96px;top:80px;width:150px"/>
-    <div class="letter" id="text" style="position:absolute;left:96px;right:96px;top:200px;bottom:130px">${html}</div>
-    ${foot(n, total, false)}`);
+    <img src="${LOGO}" style="position:absolute;left:50%;transform:translateX(-50%);top:72px;width:132px"/>
+    <div class="letter" id="text" style="position:absolute;left:104px;right:104px;top:170px;bottom:96px;display:flex;flex-direction:column;justify-content:center">${html}</div>`);
 }
 
 // "What changes" carousel
@@ -216,16 +220,18 @@ const landscape = frame(1600, 900, BONE, `
     await p.waitForTimeout(150);
     const overflow = await p.evaluate(() => {
       const t = document.getElementById('text');
-      return t ? t.scrollHeight - t.clientHeight : 0;
+      if (!t) return 0;
+      const kids = [...t.children];
+      const used = kids.length ? kids[kids.length - 1].getBoundingClientRect().bottom - kids[0].getBoundingClientRect().top : 0;
+      return Math.ceil(used - t.clientHeight);
     });
     if (overflow > 0) console.warn(`OVERFLOW ${file}: ${overflow}px`);
     await p.screenshot({ path: path.join(OUT, file) });
   };
 
-  const total = letterPages.length + 1;
-  await render(letterCover(total), 'letter-01.png', { width: 1080, height: 1350 });
+  await render(letterCover(), 'letter-01.png', { width: 1080, height: 1350 });
   for (let i = 0; i < letterPages.length; i++) {
-    await render(letterPage(letterPages[i], i + 2, total), `letter-0${i + 2}.png`, { width: 1080, height: 1350 });
+    await render(letterPage(letterPages[i]), `letter-0${i + 2}.png`, { width: 1080, height: 1350 });
   }
   FOOT_LABEL = 'What changes';
   const changes = buildChanges();
