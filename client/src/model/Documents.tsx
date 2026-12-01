@@ -3,8 +3,8 @@ import { ApiError, api } from '../api';
 import { Notice, Spinner } from '../components/ui';
 import { fileSize, shortDate } from '../format';
 import { useModelData } from './Home';
-import { ScreenTitle, Section } from './ModelLayout';
-import { Pill } from './parts';
+import { Icon, ScreenTitle, Section } from './ModelLayout';
+import { StatusDot } from './parts';
 import { DOCUMENT_CATEGORIES, type ModelDocument } from './types';
 
 interface DocumentsData {
@@ -13,27 +13,32 @@ interface DocumentsData {
   maxUploadMb: number;
 }
 
-const categoryLabel = (value: string) => DOCUMENT_CATEGORIES.find((c) => c.value === value)?.label ?? value;
-
-const STATUS_LABEL: Record<ModelDocument['status'], string> = {
-  received: 'With your agent',
-  reviewed: 'Checked',
-  needs_attention: 'Action needed',
+const SHORT_LABEL: Record<string, string> = {
+  identity: 'Passport or ID',
+  right_to_work: 'Right to work',
+  tax: 'Tax',
+  contract: 'Contract',
+  invoice: 'Receipt',
+  polaroids: 'Polaroids',
+  other: 'Other',
 };
+
+const categoryLabel = (value: string) => DOCUMENT_CATEGORIES.find((c) => c.value === value)?.label ?? value;
 
 export function ModelDocuments() {
   const { data, error, reload } = useModelData<DocumentsData>('/model/documents');
   const fileInput = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [category, setCategory] = useState('identity');
-  const [title, setTitle] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [sent, setSent] = useState<string | null>(null);
 
   if (error) return <Notice tone="error">{error}</Notice>;
-  if (!data) return <Spinner label="Loading documents" />;
+  if (!data) return <Spinner label="Loading" />;
+
+  const agentFirst = data.agent.name.split(' ')[0];
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -50,13 +55,12 @@ export function ModelDocuments() {
     try {
       await api.upload('/model/documents', file, {
         'x-document-category': category,
-        'x-document-title': title.trim() || categoryLabel(category),
+        'x-document-title': categoryLabel(category),
         'x-file-name': file.name,
         ...(message.trim() ? { 'x-document-message': message.trim() } : {}),
       });
-      setSent(`${title.trim() || categoryLabel(category)} sent to ${data.agent.name}.`);
+      setSent(`Sent to ${agentFirst}.`);
       setFile(null);
-      setTitle('');
       setMessage('');
       if (fileInput.current) fileInput.current.value = '';
       await reload();
@@ -69,117 +73,104 @@ export function ModelDocuments() {
 
   return (
     <>
-      <ScreenTitle eyebrow={`To ${data.agent.name}`} title="Documents">
-        Send your agent anything they need: ID, right to work, tax letters, signed contracts, receipts. Only you and
-        the Genesis team can see what you upload.
-      </ScreenTitle>
+      <ScreenTitle title="Documents">Send anything {agentFirst} needs. Only you and the Genesis team can see it.</ScreenTitle>
 
-      {sent ? (
-        <div className="mb-4">
-          <Notice>{sent}</Notice>
-        </div>
-      ) : null}
+      <form onSubmit={submit} className="gm-card p-5" noValidate>
+        {formError ? (
+          <div className="mb-4">
+            <Notice tone="error">{formError}</Notice>
+          </div>
+        ) : null}
+        {sent ? (
+          <p className="mb-4 flex items-center gap-2 text-[0.88rem] text-gm-pos">
+            <span className="[&_svg]:h-4 [&_svg]:w-4">{Icon.check}</span>
+            {sent}
+          </p>
+        ) : null}
 
-      <form onSubmit={submit} className="card space-y-4 p-5" noValidate>
-        {formError ? <Notice tone="error">{formError}</Notice> : null}
+        <label
+          htmlFor="doc-file"
+          className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#d4d4d2] bg-gm-bg px-4 py-7 text-center transition hover:border-gm-ink"
+        >
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gm-ink text-white">
+            {file ? Icon.file : Icon.upload}
+          </span>
+          <span className="mt-3 max-w-full truncate text-[0.92rem] font-medium">{file ? file.name : 'Choose a file or take a photo'}</span>
+          <span className="mt-0.5 text-[0.78rem] text-gm-mute">
+            {file ? fileSize(file.size) : `PDF or photo, up to ${data.maxUploadMb} MB`}
+          </span>
+        </label>
+        <input
+          ref={fileInput}
+          id="doc-file"
+          type="file"
+          accept="application/pdf,image/jpeg,image/png,image/heic,image/webp"
+          className="sr-only"
+          onChange={(e) => {
+            setFile(e.target.files?.[0] ?? null);
+            setSent(null);
+          }}
+        />
 
-        <div>
-          <label htmlFor="doc-file" className="label-caps mb-1.5 block">
-            File
-          </label>
-          <label
-            htmlFor="doc-file"
-            className="flex cursor-pointer flex-col items-center justify-center rounded-sm border border-dashed border-rule bg-bone px-4 py-6 text-center transition hover:border-brass"
-          >
-            <span className="text-sm font-medium text-ink">{file ? file.name : 'Choose a file or take a photo'}</span>
-            <span className="mt-1 text-xs text-ink-faint">
-              {file ? fileSize(file.size) : `PDF, JPEG, PNG or HEIC, up to ${data.maxUploadMb} MB`}
-            </span>
-          </label>
-          <input
-            ref={fileInput}
-            id="doc-file"
-            type="file"
-            accept="application/pdf,image/jpeg,image/png,image/heic,image/webp"
-            className="sr-only"
-            onChange={(e) => {
-              setFile(e.target.files?.[0] ?? null);
-              setSent(null);
-            }}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="doc-category" className="label-caps mb-1.5 block">
-            What is it
-          </label>
-          <select id="doc-category" className="field" value={category} onChange={(e) => setCategory(e.target.value)}>
-            {DOCUMENT_CATEGORIES.map((c) => (
-              <option key={c.value} value={c.value}>
-                {c.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label htmlFor="doc-title" className="label-caps mb-1.5 block">
-            Name <span className="normal-case tracking-normal text-ink-faint">(optional)</span>
-          </label>
-          <input
-            id="doc-title"
-            className="field"
-            placeholder={categoryLabel(category)}
-            value={title}
-            maxLength={120}
-            onChange={(e) => setTitle(e.target.value)}
-          />
+        <p className="gm-field-label mt-5">What is it</p>
+        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Document type">
+          {DOCUMENT_CATEGORIES.map((c) => (
+            <button
+              key={c.value}
+              type="button"
+              role="radio"
+              aria-checked={category === c.value}
+              onClick={() => setCategory(c.value)}
+              className={`h-9 rounded-full border px-3.5 text-[0.82rem] font-medium transition ${
+                category === c.value ? 'border-gm-ink bg-gm-ink text-white' : 'border-gm-line bg-gm-surface text-gm-soft'
+              }`}
+            >
+              {SHORT_LABEL[c.value] ?? c.label}
+            </button>
+          ))}
         </div>
 
-        <div>
-          <label htmlFor="doc-message" className="label-caps mb-1.5 block">
-            Note to your agent <span className="normal-case tracking-normal text-ink-faint">(optional)</span>
-          </label>
-          <textarea
-            id="doc-message"
-            className="field min-h-20"
-            maxLength={1000}
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-          />
-        </div>
+        <label htmlFor="doc-message" className="gm-field-label mt-5">
+          Note for {agentFirst} <span className="font-normal text-gm-mute">(optional)</span>
+        </label>
+        <textarea
+          id="doc-message"
+          className="gm-input h-auto min-h-[5rem] py-3"
+          maxLength={1000}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+        />
 
-        <button type="submit" className="btn-primary w-full" disabled={busy}>
-          {busy ? 'Sending' : `Send to ${data.agent.name.split(' ')[0]}`}
+        <button type="submit" className="gm-btn-dark mt-5 w-full" disabled={busy}>
+          {busy ? 'Sending' : `Send to ${agentFirst}`}
         </button>
       </form>
 
       <Section title="Sent">
         {data.documents.length === 0 ? (
-          <div className="card px-5 py-8 text-center text-sm text-ink-soft">Nothing sent yet.</div>
+          <div className="gm-card px-5 py-8 text-center text-sm text-gm-soft">Nothing sent yet.</div>
         ) : (
-          <ul className="card divide-y divide-rule">
+          <ul className="gm-card divide-y divide-gm-line overflow-hidden">
             {data.documents.map((doc) => (
               <li key={doc.id} className="px-4 py-3.5">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <a
-                      href={`/api/model/documents/${doc.id}/file`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="block truncate text-sm font-medium text-ink underline-offset-2 hover:underline"
-                    >
-                      {doc.title}
-                    </a>
-                    <p className="mt-0.5 text-[0.68rem] uppercase tracking-[0.1em] text-ink-faint">
-                      {categoryLabel(doc.category)} · {shortDate(doc.uploadedAt)} · {fileSize(doc.sizeBytes)}
+                <div className="flex items-center gap-3.5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gm-fill">{Icon.file}</span>
+                  <a
+                    href={`/api/model/documents/${doc.id}/file`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="min-w-0 flex-1"
+                  >
+                    <p className="truncate text-[0.92rem] font-medium">{doc.title}</p>
+                    <p className="mt-0.5 text-[0.78rem] text-gm-mute">
+                      {shortDate(doc.uploadedAt)} · {fileSize(doc.sizeBytes)}
                     </p>
-                  </div>
-                  <Pill status={doc.status} label={STATUS_LABEL[doc.status]} />
+                  </a>
+                  <StatusDot status={doc.status} />
                 </div>
                 {doc.agentNote ? (
-                  <p className="mt-2 rounded-sm bg-bone px-3 py-2 text-xs text-ink-soft">
-                    <span className="font-semibold text-ink">{data.agent.name}:</span> {doc.agentNote}
+                  <p className="ml-[3.4rem] mt-2 rounded-xl bg-gm-fill px-3 py-2 text-[0.8rem] text-gm-soft">
+                    <span className="font-medium text-gm-ink">{data.agent.name.split(' ')[0]}:</span> {doc.agentNote}
                   </p>
                 ) : null}
               </li>

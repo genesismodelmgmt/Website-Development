@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ApiError, api } from '../api';
 import { useAuth } from '../auth';
 import { Notice, Spinner } from '../components/ui';
-import { longDate, pence, whenLabel } from '../format';
+import { dayLabel, longDate, pence } from '../format';
 import { useModelData } from './Home';
-import { ScreenTitle, Section } from './ModelLayout';
-import { EntryRow, GenesisCardFace } from './parts';
+import { Icon, ScreenTitle, Section } from './ModelLayout';
+import { Amount, EntryRow, GenesisCardFace } from './parts';
 import type { Card, Entry, Provider } from './types';
 
 interface CardData {
@@ -15,23 +15,43 @@ interface CardData {
   provider: Provider;
 }
 
-/** Apple's artwork rules ask for their badge in production; this is the layout it slots into. */
-function AppleWalletButton({ onClick, busy }: { onClick: () => void; busy: boolean }) {
+function WalletGlyph() {
+  return (
+    <svg viewBox="0 0 26 20" className="h-[18px] w-[24px]" aria-hidden>
+      <rect x="0.5" y="0.5" width="25" height="19" rx="3.5" fill="#fff" />
+      <rect x="0.5" y="3.5" width="25" height="4" fill="#d9d9d9" />
+      <rect x="0.5" y="7" width="25" height="4" fill="#a6a6a6" />
+      <rect x="0.5" y="10.5" width="25" height="9" rx="3.5" fill="#3a3a3a" />
+    </svg>
+  );
+}
+
+function SettingRow({ label, children, hint }: { label: string; hint?: string; children: ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-4 px-5 py-4">
+      <div>
+        <p className="text-[0.92rem]">{label}</p>
+        {hint ? <p className="mt-0.5 text-[0.78rem] text-gm-mute">{hint}</p> : null}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function Toggle({ on, onChange, label, busy }: { on: boolean; onChange: () => void; label: string; busy: boolean }) {
   return (
     <button
       type="button"
-      onClick={onClick}
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
       disabled={busy}
-      className="flex h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-black text-white transition hover:bg-neutral-800 disabled:opacity-60"
+      onClick={onChange}
+      className={`relative h-[30px] w-[50px] shrink-0 rounded-full transition ${on ? 'bg-gm-ink' : 'bg-gm-line'}`}
     >
-      <svg viewBox="0 0 28 20" className="h-5 w-7" aria-hidden>
-        <rect x="0.5" y="0.5" width="27" height="19" rx="3" fill="#fff" />
-        <rect x="0.5" y="3" width="27" height="4" fill="#34a853" />
-        <rect x="0.5" y="6" width="27" height="4" fill="#fbbc04" />
-        <rect x="0.5" y="9" width="27" height="4" fill="#ea4335" />
-        <rect x="0.5" y="12" width="27" height="7.5" rx="3" fill="#1a1a1a" />
-      </svg>
-      <span className="text-[0.95rem] font-medium tracking-tight">{busy ? 'Adding' : 'Add to Apple Wallet'}</span>
+      <span
+        className={`absolute top-[3px] h-6 w-6 rounded-full bg-white shadow transition-all ${on ? 'left-[23px]' : 'left-[3px]'}`}
+      />
     </button>
   );
 }
@@ -40,16 +60,14 @@ export function ModelCard() {
   const { user } = useAuth();
   const { data, error, setData, reload } = useModelData<CardData>('/model/card');
   const [busy, setBusy] = useState<'wallet' | 'freeze' | 'issue' | null>(null);
-  const [message, setMessage] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
 
   if (error) return <Notice tone="error">{error}</Notice>;
-  if (!data) return <Spinner label="Loading card" />;
+  if (!data) return <Spinner label="Loading" />;
 
   const run = async (kind: 'wallet' | 'freeze' | 'issue', fn: () => Promise<void>) => {
     setBusy(kind);
     setActionError(null);
-    setMessage(null);
     try {
       await fn();
     } catch (err) {
@@ -64,13 +82,13 @@ export function ModelCard() {
   if (!card) {
     return (
       <>
-        <ScreenTitle eyebrow="Genesis card" title="Your card">
-          A Genesis Visa debit card, loaded with {pence(100_000)} and topped up with {pence(5_000)} every week.
+        <ScreenTitle title="Genesis card">
+          A Visa debit card loaded with {pence(100_000)}, and {pence(5_000)} more every week.
         </ScreenTitle>
         {actionError ? <Notice tone="error">{actionError}</Notice> : null}
         <button
           type="button"
-          className="btn-primary w-full"
+          className="gm-btn-dark w-full"
           disabled={busy === 'issue'}
           onClick={() =>
             run('issue', async () => {
@@ -87,77 +105,73 @@ export function ModelCard() {
 
   const addToWallet = () =>
     run('wallet', async () => {
-      const result = await api.post<{ card: Card; live: boolean }>('/model/card/apple-wallet');
+      const result = await api.post<{ card: Card }>('/model/card/apple-wallet');
       setData({ ...data, card: result.card });
-      setMessage(
-        result.live
-          ? 'Your Genesis card is in Apple Wallet.'
-          : 'Added in test mode. In the iPhone app this step opens Apple Wallet directly.',
-      );
     });
 
   const toggleFreeze = () =>
     run('freeze', async () => {
       const result = await api.post<{ card: Card }>('/model/card/freeze', { frozen: card.status !== 'frozen' });
       setData({ ...data, card: result.card });
-      setMessage(result.card.status === 'frozen' ? 'Card frozen. Payments will be declined until you unfreeze it.' : 'Card unfrozen.');
     });
 
   return (
     <>
-      <ScreenTitle eyebrow="Genesis card" title={pence(data.balancePence)}>
-        Card balance. Next top-up of {pence(card.weeklyTopupPence)} {whenLabel(card.nextTopupAt)}.
-      </ScreenTitle>
+      <ScreenTitle title="Genesis card" />
 
       <GenesisCardFace card={card} name={user?.fullName ?? ''} />
 
-      <div className="mt-5 space-y-3">
-        {message ? <Notice>{message}</Notice> : null}
-        {actionError ? <Notice tone="error">{actionError}</Notice> : null}
-
-        {card.appleWalletAddedAt ? (
-          <div className="flex h-12 items-center justify-center gap-2 rounded-xl border border-rule bg-paper text-sm text-ink">
-            <span className="h-2 w-2 rounded-full bg-emerald-600" aria-hidden />
-            In Apple Wallet since {longDate(card.appleWalletAddedAt)}
-          </div>
-        ) : (
-          <AppleWalletButton onClick={addToWallet} busy={busy === 'wallet'} />
-        )}
-
-        <button type="button" className="btn-ghost w-full" onClick={toggleFreeze} disabled={busy === 'freeze'}>
-          {card.status === 'frozen' ? 'Unfreeze card' : 'Freeze card'}
-        </button>
+      <div className="mt-6 flex items-end justify-between px-1">
+        <div>
+          <p className="text-[0.8rem] text-gm-mute">Card balance</p>
+          <Amount value={data.balancePence} className="block text-[2.6rem] leading-none" />
+        </div>
+        <p className="pb-1 text-right text-[0.8rem] text-gm-mute">
+          +{pence(card.weeklyTopupPence)}
+          <br />
+          on {dayLabel(card.nextTopupAt)}
+        </p>
       </div>
 
-      <Section title="How your card works">
-        <dl className="card divide-y divide-rule text-sm">
-          <div className="flex justify-between px-4 py-3">
-            <dt className="text-ink-faint">Loaded on issue</dt>
-            <dd className="text-ink">{pence(card.openingBalancePence)}</dd>
+      <div className="mt-6 space-y-3">
+        {actionError ? <Notice tone="error">{actionError}</Notice> : null}
+        {card.appleWalletAddedAt ? (
+          <div className="flex h-12 items-center justify-center gap-2.5 rounded-full border border-gm-line bg-gm-surface text-[0.92rem]">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gm-pos text-white [&_svg]:h-3.5 [&_svg]:w-3.5">
+              {Icon.check}
+            </span>
+            In Apple Wallet
           </div>
-          <div className="flex justify-between px-4 py-3">
-            <dt className="text-ink-faint">Weekly top-up</dt>
-            <dd className="text-ink">{pence(card.weeklyTopupPence)} every week</dd>
-          </div>
-          <div className="flex justify-between px-4 py-3">
-            <dt className="text-ink-faint">Issued</dt>
-            <dd className="text-ink">{longDate(card.issuedAt)}</dd>
-          </div>
-          <div className="flex justify-between px-4 py-3">
-            <dt className="text-ink-faint">Issued by</dt>
-            <dd className="text-ink">
-              {data.provider.name}
-              {data.provider.mode === 'test' ? ' (test mode)' : ''}
-            </dd>
-          </div>
-        </dl>
-      </Section>
+        ) : (
+          <button
+            type="button"
+            onClick={addToWallet}
+            disabled={busy === 'wallet'}
+            className="flex h-12 w-full items-center justify-center gap-3 rounded-full bg-black text-[0.95rem] font-medium text-white transition active:scale-[0.98] disabled:opacity-60"
+          >
+            <WalletGlyph />
+            {busy === 'wallet' ? 'Adding' : 'Add to Apple Wallet'}
+          </button>
+        )}
+      </div>
+
+      <div className="gm-card mt-6 divide-y divide-gm-line">
+        <SettingRow label="Freeze card" hint={card.status === 'frozen' ? 'Payments are declined' : 'Pause payments instantly'}>
+          <Toggle on={card.status === 'frozen'} onChange={toggleFreeze} label="Freeze card" busy={busy === 'freeze'} />
+        </SettingRow>
+        <SettingRow label="Weekly top-up">
+          <span className="text-[0.92rem] tabular-nums text-gm-soft">{pence(card.weeklyTopupPence)}</span>
+        </SettingRow>
+        <SettingRow label="Loaded on issue" hint={longDate(card.issuedAt)}>
+          <span className="text-[0.92rem] tabular-nums text-gm-soft">{pence(card.openingBalancePence)}</span>
+        </SettingRow>
+      </div>
 
       <Section title="Card activity">
         {data.entries.length === 0 ? (
-          <div className="card px-5 py-8 text-center text-sm text-ink-soft">No card activity yet.</div>
+          <div className="gm-card px-5 py-8 text-center text-sm text-gm-soft">No card activity yet.</div>
         ) : (
-          <ul className="card divide-y divide-rule">
+          <ul className="gm-card divide-y divide-gm-line overflow-hidden">
             {data.entries.map((entry) => (
               <EntryRow key={entry.id} entry={entry} />
             ))}

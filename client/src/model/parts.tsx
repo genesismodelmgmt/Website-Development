@@ -1,59 +1,64 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { dayLabel, pence, shortDate, titleCase } from '../format';
+import logoWhite from '../assets/genesis-logo-white.png';
+import { pence, shortDate } from '../format';
+import { Icon } from './ModelLayout';
 import type { Card, Entry, Job } from './types';
 
-/** The Genesis card, drawn. Ink with a brass edge, the way the physical card is specified. */
-export function GenesisCardFace({ card, name, balancePence }: { card: Card; name: string; balancePence?: number }) {
+/** £1,980 with a quieter .00, the way banking apps set a headline figure. */
+export function Amount({ value, className = '' }: { value: number; className?: string }) {
+  const formatted = pence(value);
+  const dot = formatted.lastIndexOf('.');
+  return (
+    <span className={`gm-serif ${className}`}>
+      {formatted.slice(0, dot)}
+      <span className="opacity-45">{formatted.slice(dot)}</span>
+    </span>
+  );
+}
+
+/** The Genesis card, drawn with the house logo. */
+export function GenesisCardFace({ card, name, compact = false }: { card: Card; name: string; compact?: boolean }) {
   const frozen = card.status === 'frozen';
   return (
     <div
-      className={`relative aspect-[1.586] w-full overflow-hidden rounded-2xl bg-ink p-5 text-bone shadow-[0_18px_40px_-18px_rgba(22,21,15,0.6)] ${
-        frozen ? 'opacity-60 grayscale' : ''
+      className={`relative aspect-[1.586] w-full overflow-hidden rounded-[20px] text-white shadow-[0_22px_38px_-22px_rgba(0,0,0,0.55)] ${
+        frozen ? 'saturate-0' : ''
       }`}
+      style={{ background: 'linear-gradient(145deg, #262626 0%, #0b0b0b 55%, #000 100%)' }}
       aria-label={`Genesis card ending ${card.last4}${frozen ? ', frozen' : ''}`}
     >
       <div
-        className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full border border-brass/40"
+        className="pointer-events-none absolute inset-0"
+        style={{ background: 'linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.07) 45%, transparent 60%)' }}
         aria-hidden
       />
-      <div
-        className="pointer-events-none absolute -right-6 -top-14 h-44 w-44 rounded-full border border-brass/25"
-        aria-hidden
-      />
-      <div className="relative flex h-full flex-col justify-between">
+      <div className={`relative flex h-full flex-col justify-between ${compact ? 'p-4' : 'p-6'}`}>
         <div className="flex items-start justify-between">
-          <div>
-            <p className="font-display text-xl tracking-[0.14em]">GENESIS</p>
-            <p className="mt-0.5 text-[0.55rem] uppercase tracking-[0.2em] text-bone/50">Model Management</p>
-          </div>
-          {balancePence !== undefined ? (
-            <div className="text-right">
-              <p className="text-[0.55rem] uppercase tracking-[0.18em] text-bone/50">Balance</p>
-              <p className="font-display text-lg">{pence(balancePence)}</p>
-            </div>
-          ) : null}
+          <img src={logoWhite} alt="Genesis Model Management" className={compact ? 'h-7' : 'h-10'} draggable={false} />
+          <span className="text-white/70">{Icon.contactless}</span>
         </div>
 
-        <div className="h-7 w-10 rounded-md bg-gradient-to-br from-[#d8c49a] to-brass" aria-hidden />
+        <div
+          className={`${compact ? 'h-6 w-8' : 'h-8 w-11'} rounded-md`}
+          style={{ background: 'linear-gradient(135deg, #e9e9e9 0%, #a9a9a9 45%, #d6d6d6 100%)' }}
+          aria-hidden
+        />
 
         <div className="flex items-end justify-between">
           <div>
-            <p className="font-mono text-[0.95rem] tracking-[0.18em]">•••• •••• •••• {card.last4}</p>
-            <p className="mt-1.5 text-[0.62rem] uppercase tracking-[0.18em] text-bone/70">{name}</p>
-          </div>
-          <div className="text-right">
-            <p className="text-[0.5rem] uppercase tracking-[0.18em] text-bone/50">Expires</p>
-            <p className="font-mono text-xs">
-              {String(card.expMonth).padStart(2, '0')}/{String(card.expYear).slice(-2)}
+            <p className={`font-mono tracking-[0.16em] text-white/90 ${compact ? 'text-[0.7rem]' : 'text-[0.95rem]'}`}>
+              •••• {card.last4}
             </p>
-            <p className="mt-1 text-[0.7rem] font-semibold italic tracking-wide text-bone/80">VISA</p>
+            <p className="mt-1 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-white/60">{name}</p>
           </div>
+          <p className={`font-semibold italic tracking-tight text-white ${compact ? 'text-base' : 'text-[1.4rem]'}`}>VISA</p>
         </div>
       </div>
       {frozen ? (
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span className="rounded-full bg-paper px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-ink">
-            Frozen
+        <div className="absolute inset-0 flex items-center justify-center bg-black/35">
+          <span className="flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-[0.8rem] font-medium text-gm-ink">
+            {Icon.snow} Frozen
           </span>
         </div>
       ) : null}
@@ -61,9 +66,17 @@ export function GenesisCardFace({ card, name, balancePence }: { card: Card; name
   );
 }
 
+const ENTRY_ICON: Record<Entry['kind'], ReactNode> = {
+  job_credit: Icon.arrowIn,
+  withdrawal: Icon.arrowOut,
+  card_opening: Icon.plus,
+  card_topup: Icon.plus,
+  card_spend: Icon.bag,
+};
+
 const ENTRY_LABEL: Record<Entry['kind'], string> = {
-  job_credit: 'Job paid',
-  withdrawal: 'Withdrawal',
+  job_credit: 'Job fee',
+  withdrawal: 'To your bank',
   card_opening: 'Card loaded',
   card_topup: 'Weekly top-up',
   card_spend: 'Card payment',
@@ -71,20 +84,24 @@ const ENTRY_LABEL: Record<Entry['kind'], string> = {
 
 export function EntryRow({ entry }: { entry: Entry }) {
   const credit = entry.amountPence > 0;
+  const clearing = entry.status === 'clearing' && credit;
   return (
-    <li className="flex items-center justify-between gap-3 px-4 py-3.5">
-      <div className="min-w-0">
-        <p className="truncate text-sm text-ink">{entry.description}</p>
-        <p className="mt-0.5 text-[0.68rem] uppercase tracking-[0.1em] text-ink-faint">
+    <li className="flex items-center gap-3.5 px-4 py-3.5">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gm-fill text-gm-ink">
+        {ENTRY_ICON[entry.kind]}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-[0.92rem] font-medium">{entry.description}</p>
+        <p className="mt-0.5 text-[0.78rem] text-gm-mute">
           {ENTRY_LABEL[entry.kind]} · {shortDate(entry.createdAt)}
-          {entry.status === 'clearing' && credit ? ' · Clearing' : ''}
+          {clearing ? ' · Clearing' : ''}
           {entry.status === 'failed' ? ' · Failed' : ''}
         </p>
       </div>
       <p
-        className={`shrink-0 font-display text-base ${
-          entry.status === 'failed' ? 'text-ink-faint line-through' : credit ? 'text-emerald-800' : 'text-ink'
-        }`}
+        className={`shrink-0 text-[0.95rem] font-medium tabular-nums ${
+          entry.status === 'failed' ? 'text-gm-mute line-through' : credit ? 'text-gm-pos' : 'text-gm-ink'
+        } ${clearing ? 'opacity-60' : ''}`}
       >
         {credit ? '+' : '−'}
         {pence(Math.abs(entry.amountPence))}
@@ -93,49 +110,54 @@ export function EntryRow({ entry }: { entry: Entry }) {
   );
 }
 
-const STATUS_TONE: Record<string, string> = {
-  confirmed: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-  option: 'bg-amber-50 text-amber-800 border-amber-200',
-  completed: 'bg-brass-soft text-brass border-brass/30',
-  cancelled: 'bg-bone text-ink-faint border-rule',
-  clearing: 'bg-sky-50 text-sky-800 border-sky-200',
-  paid: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-  received: 'bg-sky-50 text-sky-800 border-sky-200',
-  reviewed: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-  needs_attention: 'bg-rose-50 text-rose-800 border-rose-200',
+const DOT: Record<string, { colour: string; label: string }> = {
+  confirmed: { colour: 'bg-gm-pos', label: 'Confirmed' },
+  option: { colour: 'bg-gm-warn', label: 'Option' },
+  completed: { colour: 'bg-gm-mute', label: 'Completed' },
+  cancelled: { colour: 'bg-gm-line', label: 'Cancelled' },
+  clearing: { colour: 'bg-gm-warn', label: 'Clearing' },
+  paid: { colour: 'bg-gm-pos', label: 'Paid' },
+  unpaid: { colour: 'bg-gm-mute', label: 'Unpaid' },
+  received: { colour: 'bg-gm-warn', label: 'With your agent' },
+  reviewed: { colour: 'bg-gm-pos', label: 'Checked' },
+  needs_attention: { colour: 'bg-red-600', label: 'Action needed' },
 };
 
-export function Pill({ status, label }: { status: string; label?: string }) {
+export function StatusDot({ status, label }: { status: string; label?: string }) {
+  const tone = DOT[status] ?? { colour: 'bg-gm-mute', label: status };
   return (
-    <span
-      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.1em] ${
-        STATUS_TONE[status] ?? 'bg-bone text-ink-soft border-rule'
-      }`}
-    >
-      {label ?? titleCase(status)}
+    <span className="inline-flex shrink-0 items-center gap-1.5 text-[0.75rem] font-medium text-gm-soft">
+      <span className={`h-1.5 w-1.5 rounded-full ${tone.colour}`} aria-hidden />
+      {label ?? tone.label}
     </span>
   );
+}
+
+/** Kept for the agency desk, which shares the vocabulary. */
+export const Pill = StatusDot;
+
+export function jobState(job: Job): string {
+  return job.status === 'completed' ? job.payment : job.status;
 }
 
 export function JobRow({ job }: { job: Job }) {
   const date = new Date(job.startDate);
   return (
-    <Link to={`/app/bookings/${job.id}`} className="card flex items-stretch gap-4 p-4 transition hover:border-brass">
-      <div className="flex w-12 shrink-0 flex-col items-center justify-center border-r border-rule pr-4 text-center">
-        <p className="text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-ink-faint">
-          {date.toLocaleDateString('en-GB', { month: 'short' })}
+    <Link to={`/app/bookings/${job.id}`} className="flex items-center gap-4 px-4 py-4 transition hover:bg-gm-fill/60">
+      <div className="flex w-11 shrink-0 flex-col items-center">
+        <p className="text-[0.66rem] font-medium uppercase tracking-[0.14em] text-gm-mute">
+          {date.toLocaleDateString('en-GB', { weekday: 'short' })}
         </p>
-        <p className="font-display text-2xl leading-none text-ink">{date.getDate()}</p>
+        <p className="gm-serif text-[1.9rem] leading-none">{date.getDate()}</p>
       </div>
-      <div className="min-w-0 flex-1">
-        <div className="flex items-start justify-between gap-2">
-          <p className="truncate text-[0.95rem] font-medium text-ink">{job.clientName}</p>
-          <Pill status={job.status === 'completed' ? job.payment : job.status} label={job.status === 'completed' && job.payment === 'paid' ? 'Paid' : undefined} />
+      <div className="min-w-0 flex-1 border-l border-gm-line pl-4">
+        <div className="flex items-center justify-between gap-2">
+          <p className="truncate text-[0.95rem] font-semibold">{job.clientName}</p>
+          <StatusDot status={jobState(job)} />
         </div>
-        <p className="truncate text-sm text-ink-soft">{job.title}</p>
-        <p className="mt-1 truncate text-[0.7rem] uppercase tracking-[0.08em] text-ink-faint">
-          {dayLabel(job.startDate)}
-          {job.callTime ? ` · Call ${job.callTime}` : ''}
+        <p className="truncate text-[0.85rem] text-gm-soft">{job.title}</p>
+        <p className="mt-1 truncate text-[0.78rem] text-gm-mute">
+          {job.callTime ? `Call ${job.callTime}` : 'Time to follow'}
           {job.location ? ` · ${job.location}` : ''}
         </p>
       </div>

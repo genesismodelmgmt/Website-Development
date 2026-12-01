@@ -61,3 +61,61 @@ body {
     @apply border border-rule bg-transparent text-ink hover:border-ink;
   }
 }
+
+/*
+ * Model app. Follows the genesismodelmgmt.co.uk system: monochrome, Cormorant
+ * Garamond for display, Inter for everything else, hairline rules.
+ */
+@theme {
+  --color-gm-bg: #fafaf9;
+  --color-gm-surface: #ffffff;
+  --color-gm-ink: #0d0d0d;
+  --color-gm-soft: #3d3d3d;
+  --color-gm-mute: #8b8b8b;
+  --color-gm-line: #ebebea;
+  --color-gm-fill: #f2f2f1;
+  --color-gm-pos: #1d6b45;
+  --color-gm-warn: #a86a12;
+
+  --font-gm-serif: 'Cormorant Garamond', ui-serif, Georgia, serif;
+  --font-gm-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer components {
+  .gm {
+    @apply bg-gm-bg text-gm-ink;
+    font-family: var(--font-gm-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    letter-spacing: -0.005em;
+  }
+  .gm-serif {
+    font-family: var(--font-gm-serif);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    font-variant-numeric: lining-nums;
+    font-feature-settings: 'lnum' 1, 'pnum' 1;
+  }
+  .gm-label {
+    @apply text-[0.68rem] font-medium uppercase text-gm-mute;
+    letter-spacing: 0.2em;
+  }
+  .gm-card {
+    @apply rounded-2xl border border-gm-line bg-gm-surface;
+  }
+  .gm-btn-dark {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[0.95rem] font-medium transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-gm-ink text-white hover:bg-black;
+  }
+  .gm-btn-light {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[0.95rem] font-medium transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-white text-gm-ink hover:bg-gm-fill;
+  }
+  .gm-btn-line {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[0.95rem] font-medium transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border border-gm-line bg-gm-surface text-gm-ink hover:border-gm-ink;
+  }
+  .gm-input {
+    @apply h-12 w-full rounded-xl border border-gm-line bg-gm-surface px-4 text-[0.95rem] text-gm-ink outline-none
+           transition placeholder:text-gm-mute focus:border-gm-ink;
+  }
+  .gm-field-label {
+    @apply mb-2 block text-[0.8rem] font-medium text-gm-soft;
+  }
+}

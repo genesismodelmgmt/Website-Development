@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ApiError, api } from '../api';
 import { Notice, Spinner } from '../components/ui';
-import { pence, whenLabel } from '../format';
-import { Section } from './ModelLayout';
-import { EntryRow, GenesisCardFace, JobRow } from './parts';
+import { dayLabel, dayShort, pence } from '../format';
+import { Icon, SeeAll, Section } from './ModelLayout';
+import { Amount, EntryRow, StatusDot, jobState } from './parts';
 import type { ModelOverview } from './types';
 
 export function useModelData<T>(path: string) {
@@ -35,6 +35,17 @@ function greeting() {
   return 'Good evening';
 }
 
+function QuickAction({ to, icon, label }: { to: string; icon: ReactNode; label: string }) {
+  return (
+    <Link to={to} className="flex flex-col items-center gap-2">
+      <span className="flex h-14 w-14 items-center justify-center rounded-full border border-gm-line bg-gm-surface text-gm-ink transition hover:border-gm-ink">
+        {icon}
+      </span>
+      <span className="text-[0.78rem] font-medium text-gm-soft">{label}</span>
+    </Link>
+  );
+}
+
 export function ModelHome() {
   const { data, error } = useModelData<ModelOverview>('/model/overview');
 
@@ -43,116 +54,111 @@ export function ModelHome() {
 
   const { model, balances, upcomingJobs, recentActivity, card } = data;
   const firstName = model.displayName.split(' ')[0];
+  const next = upcomingJobs[0];
   const waitingDocs = data.documents.needs_attention ?? 0;
+  const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 
   return (
     <>
-      <p className="label-caps">{greeting()}</p>
-      <h1 className="mt-1 font-display text-[2rem] leading-tight text-ink">{firstName}</h1>
+      <p className="gm-label pt-2">{today}</p>
+      <h1 className="gm-serif mt-2 text-[2.4rem] leading-[1.05]">
+        {greeting()}, {firstName}
+      </h1>
 
       {/* Balance */}
-      <section className="mt-6 rounded-2xl bg-ink p-5 text-bone">
-        <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-bone/60">Available to withdraw</p>
-        <p className="mt-1 font-display text-[2.6rem] leading-none">{pence(balances.availablePence)}</p>
+      <section className="mt-6 rounded-[26px] bg-gm-ink px-6 pb-6 pt-6 text-white">
+        <p className="text-[0.8rem] text-white/55">Available balance</p>
+        <Amount value={balances.availablePence} className="mt-1 block text-[3.4rem] leading-none" />
 
         {balances.clearingPence > 0 && balances.nextClearingAt ? (
-          <p className="mt-3 text-sm text-bone/75">
-            <span className="text-bone">{pence(balances.clearingPence)}</span> clearing, available{' '}
-            {whenLabel(balances.nextClearingAt)}
+          <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[0.8rem] text-white/85">
+            {Icon.clock}
+            {pence(balances.clearingPence)} arriving {dayShort(balances.nextClearingAt)}
           </p>
         ) : (
-          <p className="mt-3 text-sm text-bone/60">Job fees land here within {data.clearingHours} hours of the job.</p>
+          <p className="mt-4 text-[0.8rem] text-white/55">Job fees land within {data.clearingHours} hours.</p>
         )}
 
-        <div className="mt-5 grid grid-cols-2 gap-3">
-          <Link to="/app/wallet?withdraw=1" className="btn bg-bone text-ink hover:bg-brass-soft">
-            Withdraw
-          </Link>
-          <Link to="/app/wallet" className="btn border border-bone/25 text-bone hover:border-bone">
-            Activity
-          </Link>
-        </div>
+        <Link to="/app/wallet?withdraw=1" className="gm-btn-light mt-6 w-full">
+          Withdraw to bank
+        </Link>
       </section>
 
+      <div className="mt-6 grid grid-cols-4 gap-2">
+        <QuickAction to="/app/wallet?withdraw=1" icon={Icon.arrowOut} label="Withdraw" />
+        <QuickAction to="/app/card" icon={Icon.card} label="Card" />
+        <QuickAction to="/app/bookings" icon={Icon.bookings} label="Diary" />
+        <QuickAction to="/app/documents" icon={Icon.upload} label="Upload" />
+      </div>
+
       {waitingDocs > 0 ? (
-        <div className="mt-4">
-          <Notice tone="warn">
-            Your agent has asked about {waitingDocs === 1 ? 'a document' : `${waitingDocs} documents`}.{' '}
-            <Link to="/app/documents" className="underline">
-              Take a look
-            </Link>
-          </Notice>
-        </div>
+        <Link to="/app/documents" className="gm-card mt-6 flex items-center justify-between px-4 py-3.5 text-sm">
+          <span>
+            {model.agentName} needs {waitingDocs === 1 ? 'a document' : `${waitingDocs} documents`} from you
+          </span>
+          {Icon.chevronRight}
+        </Link>
       ) : null}
 
-      {/* Card */}
-      {card ? (
-        <Section
-          title="Genesis card"
-          action={
-            <Link to="/app/card" className="label-caps hover:text-ink">
-              Manage
-            </Link>
-          }
-        >
-          <Link to="/app/card" className="block">
-            <GenesisCardFace card={card} name={model.displayName} balancePence={balances.cardPence} />
+      {next ? (
+        <Section title="Next booking" action={<SeeAll to="/app/bookings" label="Diary" />}>
+          <Link to={`/app/bookings/${next.id}`} className="gm-card block p-5 transition hover:border-gm-ink">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="gm-serif text-[1.7rem] leading-tight">{next.clientName}</p>
+                <p className="text-[0.9rem] text-gm-soft">{next.title}</p>
+              </div>
+              <StatusDot status={jobState(next)} />
+            </div>
+            <div className="mt-4 space-y-2 border-t border-gm-line pt-4 text-[0.85rem] text-gm-soft">
+              <p className="flex items-center gap-2.5">
+                {Icon.calendar}
+                {new Date(next.startDate).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}
+                {next.callTime ? `, call ${next.callTime}` : ''}
+              </p>
+              {next.location ? (
+                <p className="flex items-center gap-2.5">
+                  {Icon.pin}
+                  {next.location}
+                </p>
+              ) : null}
+            </div>
           </Link>
-          <p className="mt-3 text-sm text-ink-soft">
-            Next top-up of {pence(card.weeklyTopupPence)} {whenLabel(card.nextTopupAt)}.
-          </p>
         </Section>
       ) : null}
 
-      {/* Diary */}
-      <Section
-        title="Coming up"
-        action={
-          <Link to="/app/bookings" className="label-caps hover:text-ink">
-            All bookings
+      {card ? (
+        <Section title="Genesis card" action={<SeeAll to="/app/card" label="Manage" />}>
+          <Link to="/app/card" className="gm-card flex items-center gap-4 p-4 transition hover:border-gm-ink">
+            <div
+              className="flex h-12 w-[76px] shrink-0 items-center justify-center rounded-lg"
+              style={{ background: 'linear-gradient(145deg, #262626, #000)' }}
+              aria-hidden
+            >
+              <span className="gm-serif text-lg text-white">G</span>
+            </div>
+            <div className="min-w-0 flex-1">
+              <Amount value={balances.cardPence} className="block text-[1.6rem] leading-none" />
+              <p className="mt-1 text-[0.8rem] text-gm-mute">
+                +{pence(card.weeklyTopupPence)} every week, next on {dayLabel(card.nextTopupAt)}
+              </p>
+            </div>
+            <span className="text-gm-mute">{Icon.chevronRight}</span>
           </Link>
-        }
-      >
-        {upcomingJobs.length === 0 ? (
-          <div className="card px-5 py-8 text-center text-sm text-ink-soft">
-            Nothing in the diary yet. Options and confirmed jobs appear here the moment your agent adds them.
-          </div>
-        ) : (
-          <ul className="space-y-3">
-            {upcomingJobs.map((job) => (
-              <li key={job.id}>
-                <JobRow job={job} />
-              </li>
-            ))}
-          </ul>
-        )}
-      </Section>
+        </Section>
+      ) : null}
 
-      <Section
-        title="Recent activity"
-        action={
-          <Link to="/app/wallet" className="label-caps hover:text-ink">
-            Wallet
-          </Link>
-        }
-      >
+      <Section title="Activity" action={<SeeAll to="/app/wallet" />}>
         {recentActivity.length === 0 ? (
-          <div className="card px-5 py-8 text-center text-sm text-ink-soft">No payments yet.</div>
+          <div className="gm-card px-5 py-8 text-center text-sm text-gm-soft">Your payments will appear here.</div>
         ) : (
-          <ul className="card divide-y divide-rule">
-            {recentActivity.map((entry) => (
+          <ul className="gm-card divide-y divide-gm-line overflow-hidden">
+            {recentActivity.slice(0, 4).map((entry) => (
               <EntryRow key={entry.id} entry={entry} />
             ))}
           </ul>
         )}
       </Section>
-
-      <p className="mt-10 text-center text-xs text-ink-faint">
-        Your agent is {model.agentName} ·{' '}
-        <a className="underline" href={`mailto:${model.agentEmail}`}>
-          {model.agentEmail}
-        </a>
-      </p>
     </>
   );
 }

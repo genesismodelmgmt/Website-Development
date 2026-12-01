@@ -91,7 +91,7 @@ export class SandboxProvider implements PaymentProvider {
   async addBankAccount(input: { accountNumber: string }) {
     const bankRef = ref('ba');
     if (input.accountNumber.endsWith(SANDBOX_FAILING_ACCOUNT_SUFFIX)) this.failingBanks.add(bankRef);
-    return { bankRef, bankName: 'Sandbox Bank' };
+    return { bankRef, bankName: null };
   }
 
   async creditEarnings() {

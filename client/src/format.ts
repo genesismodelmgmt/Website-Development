@@ -84,3 +84,26 @@ export function fileSize(bytes: number): string {
   if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
+
+/** "today", "tomorrow" or "Mon 7 Dec", for tight spaces. */
+export function dayShort(value: string): string {
+  const target = new Date(value);
+  const now = new Date();
+  const startOf = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const days = Math.round((startOf(target) - startOf(now)) / 86_400_000);
+  if (days === 0) return 'today';
+  if (days === 1) return 'tomorrow';
+  return dayLabel(value);
+}
+
+/** "4 to 5 December 2026", "30 November to 2 December 2026", or one date. */
+export function spanLabel(start: string, end: string | null): string {
+  const from = new Date(start);
+  const full = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  if (!end || end === start) return full(from);
+  const to = new Date(end);
+  if (from.getMonth() === to.getMonth() && from.getFullYear() === to.getFullYear()) {
+    return `${from.getDate()} to ${full(to)}`;
+  }
+  return `${from.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })} to ${full(to)}`;
+}

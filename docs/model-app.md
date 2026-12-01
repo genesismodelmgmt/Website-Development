@@ -10,7 +10,7 @@ A Genesis branded app for models. A model signs in on their phone and sees:
 
 The payment provider is **Stripe**: Connect holds each model's balance and makes the instant payouts, and Issuing provides the card.
 
-Screens from the test account are in [`model-app-screens/`](model-app-screens).
+Marketing images and screens from the test account are in [`model-app-marketing/`](model-app-marketing).
 
 ## Test account
 
@@ -34,12 +34,20 @@ The test account is set up relative to the day you seed it, so it always shows:
 | Awaiting sign-off | Today's Maison Verre fitting. Sign it off on the model desk to watch the 24 hour clock start |
 | Upcoming | A confirmed campaign in three days, an option in nine, a show in seventeen |
 | Card | Issued 36 days ago: £1,000 + 5 weekly top-ups of £50, less four card payments, so £1,166.65 |
-| Bank account | ****4821 (sandbox) |
+| Bank account | Account ending 4821 (sandbox) |
 | Documents | A checked passport and a UTR letter waiting with the agent |
 
-Everything in it is invented. In sandbox mode no real money moves anywhere; the app shows a **Test mode** label throughout.
+Everything in it is invented. In sandbox mode no real money moves anywhere. The app does not label itself as test mode, so the screens can be used for marketing; the server refuses sandbox mode in production, so it can never be mistaken for live payments.
 
 To test a bank that rejects a payment, add a bank account whose number ends `0002` (the same convention as Stripe's test mode). The withdrawal fails and the balance is left as it was.
+
+## Design
+
+The app follows the website's system: monochrome, Cormorant Garamond for
+headings and figures, Inter for everything else, hairline borders. The
+header carries the Genesis wordmark, the card face carries the full logo, and
+the home screen icon is the G from the logo (all cut from the house logo in
+`client/src/assets`).
 
 ## The user journey
 

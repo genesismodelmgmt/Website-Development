@@ -2,10 +2,10 @@ import { useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ApiError, api } from '../api';
 import { Notice, Spinner } from '../components/ui';
-import { pence, whenLabel } from '../format';
+import { dayShort, pence } from '../format';
 import { useModelData } from './Home';
-import { ScreenTitle, Section } from './ModelLayout';
-import { EntryRow } from './parts';
+import { Icon, ScreenTitle, Section } from './ModelLayout';
+import { Amount, EntryRow } from './parts';
 import type { BankAccount, Balances, Entry, Provider } from './types';
 
 interface WalletData {
@@ -23,72 +23,73 @@ export function ModelWallet() {
   const [done, setDone] = useState<{ amountPence: number; account: string } | null>(null);
 
   if (error) return <Notice tone="error">{error}</Notice>;
-  if (!data) return <Spinner label="Loading wallet" />;
+  if (!data) return <Spinner label="Loading" />;
 
   const { balances, bankAccount } = data;
+  const effectiveMode = mode === 'withdraw' && !bankAccount ? 'bank' : mode;
   const close = () => {
     setMode('idle');
     if (params.get('withdraw')) setParams({});
   };
 
+  if (done) {
+    return (
+      <div className="flex min-h-[70vh] flex-col items-center justify-center text-center">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gm-ink text-white">{Icon.check}</span>
+        <p className="gm-label mt-8">Sent</p>
+        <Amount value={done.amountPence} className="mt-2 block text-[3.2rem] leading-none" />
+        <p className="mt-4 max-w-[17rem] text-[0.95rem] leading-relaxed text-gm-soft">
+          On its way to {done.account} by Faster Payments. It usually arrives in seconds.
+        </p>
+        <button type="button" className="gm-btn-dark mt-10 w-full" onClick={() => setDone(null)}>
+          Done
+        </button>
+      </div>
+    );
+  }
+
   return (
     <>
-      <ScreenTitle eyebrow="Earnings" title="Wallet" />
+      <ScreenTitle title="Wallet" />
 
-      {done ? (
-        <div className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-900" role="status">
-          <p className="font-display text-xl">{pence(done.amountPence)} is on its way</p>
-          <p className="mt-1 text-sm">
-            Sent by Faster Payments to {done.account}. It usually arrives within a few minutes.
-          </p>
-        </div>
-      ) : null}
-
-      <section className="rounded-2xl bg-ink p-5 text-bone">
-        <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-bone/60">Available to withdraw</p>
-        <p className="mt-1 font-display text-[2.6rem] leading-none">{pence(balances.availablePence)}</p>
-        <div className="mt-4 grid grid-cols-2 gap-4 border-t border-bone/15 pt-4 text-sm">
+      <section className="gm-card p-6">
+        <p className="text-[0.8rem] text-gm-mute">Available to withdraw</p>
+        <Amount value={balances.availablePence} className="mt-1 block text-[3.2rem] leading-none" />
+        <div className="mt-5 grid grid-cols-2 gap-4 border-t border-gm-line pt-4">
           <div>
-            <p className="text-[0.58rem] uppercase tracking-[0.16em] text-bone/50">Clearing</p>
-            <p className="mt-0.5 font-display text-lg">{pence(balances.clearingPence)}</p>
+            <p className="text-[0.75rem] text-gm-mute">Clearing</p>
+            <p className="mt-0.5 text-[1.05rem] font-medium tabular-nums">{pence(balances.clearingPence)}</p>
             {balances.nextClearingAt ? (
-              <p className="text-xs text-bone/60">Available {whenLabel(balances.nextClearingAt)}</p>
+              <p className="text-[0.75rem] text-gm-mute">Available {dayShort(balances.nextClearingAt)}</p>
             ) : null}
           </div>
           <div>
-            <p className="text-[0.58rem] uppercase tracking-[0.16em] text-bone/50">Earned this year</p>
-            <p className="mt-0.5 font-display text-lg">{pence(balances.earnedThisYearPence)}</p>
+            <p className="text-[0.75rem] text-gm-mute">Earned this year</p>
+            <p className="mt-0.5 text-[1.05rem] font-medium tabular-nums">{pence(balances.earnedThisYearPence)}</p>
           </div>
         </div>
-        {mode === 'idle' ? (
-          <button
-            type="button"
-            className="btn mt-5 w-full bg-bone text-ink hover:bg-brass-soft"
-            onClick={() => {
-              setDone(null);
-              setMode(bankAccount ? 'withdraw' : 'bank');
-            }}
-          >
+        {effectiveMode === 'idle' ? (
+          <button type="button" className="gm-btn-dark mt-6 w-full" onClick={() => setMode(bankAccount ? 'withdraw' : 'bank')}>
             Withdraw to bank
           </button>
         ) : null}
       </section>
 
-      {mode === 'withdraw' && bankAccount ? (
+      {effectiveMode === 'withdraw' && bankAccount ? (
         <WithdrawPanel
           available={balances.availablePence}
           bank={bankAccount}
           onCancel={close}
           onChangeBank={() => setMode('bank')}
           onDone={(amountPence) => {
-            setDone({ amountPence, account: `${bankAccount.accountHolder}, ${bankAccount.accountMasked}` });
+            setDone({ amountPence, account: `${bankAccount.accountHolder}, account ending ${bankAccount.accountMasked.slice(-4)}` });
             close();
             void reload();
           }}
         />
       ) : null}
 
-      {mode === 'bank' ? (
+      {effectiveMode === 'bank' ? (
         <BankPanel
           onCancel={close}
           onSaved={() => {
@@ -98,42 +99,38 @@ export function ModelWallet() {
         />
       ) : null}
 
-      <p className="mt-4 text-xs leading-relaxed text-ink-faint">
-        When a job is signed off, your fee after commission is credited to this balance and clears within{' '}
-        {data.clearingHours} hours. Withdrawals are instant, any day of the week. Payments are handled by{' '}
-        {data.provider.name}
-        {data.provider.mode === 'test' ? ' (test mode, no real money moves)' : ''}.
+      <p className="mt-4 px-1 text-[0.8rem] leading-relaxed text-gm-mute">
+        Fees from your jobs land here within {data.clearingHours} hours of sign-off. Withdraw instantly, any day, at no
+        cost. Payments by {data.provider.name}.
       </p>
 
       <Section title="Bank account">
         {bankAccount ? (
-          <div className="card flex items-center justify-between p-4">
-            <div>
-              <p className="text-sm font-medium text-ink">{bankAccount.accountHolder}</p>
-              <p className="mt-0.5 font-mono text-xs text-ink-soft">
-                {bankAccount.sortCodeMasked} · {bankAccount.accountMasked}
+          <div className="gm-card flex items-center gap-4 p-4">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gm-fill">{Icon.wallet}</span>
+            <div className="min-w-0 flex-1">
+              <p className="text-[0.92rem] font-medium">{bankAccount.accountHolder}</p>
+              <p className="text-[0.8rem] tabular-nums text-gm-mute">
+                {bankAccount.bankName ? `${bankAccount.bankName}, ` : ''}account ending {bankAccount.accountMasked.slice(-4)}
               </p>
             </div>
-            <button type="button" className="label-caps hover:text-ink" onClick={() => setMode('bank')}>
+            <button type="button" className="text-[0.85rem] font-medium text-gm-soft" onClick={() => setMode('bank')}>
               Change
             </button>
           </div>
         ) : (
-          <div className="card p-5 text-sm text-ink-soft">
-            No bank account yet.{' '}
-            <button type="button" className="text-brass underline" onClick={() => setMode('bank')}>
-              Add one
-            </button>{' '}
-            to withdraw your earnings.
-          </div>
+          <button type="button" className="gm-card flex w-full items-center justify-between p-4 text-left" onClick={() => setMode('bank')}>
+            <span className="text-[0.92rem]">Add your bank account</span>
+            {Icon.chevronRight}
+          </button>
         )}
       </Section>
 
       <Section title="Activity">
         {data.entries.length === 0 ? (
-          <div className="card px-5 py-8 text-center text-sm text-ink-soft">Job payments and withdrawals appear here.</div>
+          <div className="gm-card px-5 py-8 text-center text-sm text-gm-soft">Job payments and withdrawals appear here.</div>
         ) : (
-          <ul className="card divide-y divide-rule">
+          <ul className="gm-card divide-y divide-gm-line overflow-hidden">
             {data.entries.map((entry) => (
               <EntryRow key={entry.id} entry={entry} />
             ))}
@@ -181,50 +178,56 @@ function WithdrawPanel({
   };
 
   return (
-    <form onSubmit={submit} className="card mt-4 space-y-4 p-5" noValidate>
-      <p className="font-display text-xl text-ink">Withdraw</p>
-      {error ? <Notice tone="error">{error}</Notice> : null}
-
-      <div>
-        <label htmlFor="amount" className="label-caps mb-1.5 block">
-          Amount
-        </label>
-        <div className="relative">
-          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-display text-xl text-ink-faint">£</span>
-          <input
-            id="amount"
-            inputMode="decimal"
-            className="field !py-3 pl-8 font-display !text-2xl"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-          />
-        </div>
-        <div className="mt-2 flex items-center justify-between text-xs text-ink-faint">
-          <span>{pence(available)} available</span>
-          <button type="button" className="text-brass underline" onClick={() => setAmount((available / 100).toFixed(2))}>
-            Withdraw all
-          </button>
-        </div>
-      </div>
-
-      <div className="flex items-center justify-between rounded-sm border border-rule bg-bone px-3 py-2.5 text-sm">
-        <span>
-          To {bank.accountHolder} <span className="font-mono text-xs text-ink-soft">{bank.accountMasked}</span>
-        </span>
-        <button type="button" className="label-caps hover:text-ink" onClick={onChangeBank}>
-          Change
-        </button>
-      </div>
-
-      <div className="grid grid-cols-2 gap-3">
-        <button type="button" className="btn-ghost" onClick={onCancel}>
+    <form onSubmit={submit} className="gm-card mt-4 p-6" noValidate>
+      <div className="flex items-center justify-between">
+        <p className="gm-serif text-[1.55rem] leading-none">Withdraw</p>
+        <button type="button" className="text-[0.85rem] font-medium text-gm-mute" onClick={onCancel}>
           Cancel
         </button>
-        <button type="submit" className="btn-primary" disabled={busy || available <= 0}>
-          {busy ? 'Sending' : 'Send now'}
+      </div>
+      {error ? (
+        <div className="mt-4">
+          <Notice tone="error">{error}</Notice>
+        </div>
+      ) : null}
+
+      <label htmlFor="amount" className="sr-only">
+        Amount
+      </label>
+      <div className="mt-6 flex items-baseline justify-center">
+        <span className="gm-serif text-[3.2rem] leading-none text-gm-mute">£</span>
+        <input
+          id="amount"
+          inputMode="decimal"
+          style={{ width: `${Math.max(amount.length, 1) * 0.47 + 0.05}em` }}
+          className="gm-serif max-w-[15rem] bg-transparent text-left text-[3.2rem] leading-none outline-none"
+          value={amount}
+          onChange={(e) => setAmount(e.target.value)}
+        />
+      </div>
+      <div className="mt-3 flex items-center justify-center gap-3 text-[0.8rem] text-gm-mute">
+        <span>{pence(available)} available</span>
+        <button type="button" className="rounded-full bg-gm-fill px-3 py-1 font-medium text-gm-ink" onClick={() => setAmount((available / 100).toFixed(2))}>
+          Max
         </button>
       </div>
-      <p className="text-xs text-ink-faint">Instant by Faster Payments. No fee.</p>
+
+      <button
+        type="button"
+        onClick={onChangeBank}
+        className="mt-6 flex w-full items-center gap-3 rounded-xl border border-gm-line px-4 py-3 text-left"
+      >
+        <span className="text-gm-mute">{Icon.wallet}</span>
+        <span className="flex-1 text-[0.88rem]">
+          {bank.accountHolder} <span className="text-gm-mute">· ending {bank.accountMasked.slice(-4)}</span>
+        </span>
+        <span className="text-gm-mute">{Icon.chevronRight}</span>
+      </button>
+
+      <button type="submit" className="gm-btn-dark mt-4 w-full" disabled={busy || available <= 0}>
+        {busy ? 'Sending' : 'Send now'}
+      </button>
+      <p className="mt-3 text-center text-[0.75rem] text-gm-mute">Instant by Faster Payments. No fee.</p>
     </form>
   );
 }
@@ -250,39 +253,33 @@ function BankPanel({ onCancel, onSaved }: { onCancel: () => void; onSaved: () =>
 
   const field = (key: keyof typeof form, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <div>
-      <label htmlFor={key} className="label-caps mb-1.5 block">
+      <label htmlFor={key} className="gm-field-label">
         {label}
       </label>
-      <input
-        id={key}
-        className="field"
-        value={form[key]}
-        onChange={(e) => setForm({ ...form, [key]: e.target.value })}
-        {...props}
-      />
+      <input id={key} className="gm-input" value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} {...props} />
     </div>
   );
 
   return (
-    <form onSubmit={submit} className="card mt-4 space-y-4 p-5" noValidate>
-      <div>
-        <p className="font-display text-xl text-ink">Your bank account</p>
-        <p className="mt-1 text-sm text-ink-soft">A UK account in your own name. Your details are held by our payment provider; Genesis only keeps the last four digits.</p>
+    <form onSubmit={submit} className="gm-card mt-4 space-y-4 p-6" noValidate>
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="gm-serif text-[1.55rem] leading-none">Your bank account</p>
+          <p className="mt-2 text-[0.85rem] text-gm-soft">A UK account in your name. Genesis only keeps the last four digits.</p>
+        </div>
+        <button type="button" className="text-[0.85rem] font-medium text-gm-mute" onClick={onCancel}>
+          Cancel
+        </button>
       </div>
       {error ? <Notice tone="error">{error}</Notice> : null}
       {field('accountHolder', 'Name on the account', { autoComplete: 'name' })}
-      <div className="grid grid-cols-[1fr_1.4fr] gap-3">
+      <div className="grid grid-cols-[1fr_1.35fr] gap-3">
         {field('sortCode', 'Sort code', { inputMode: 'numeric', placeholder: '00-00-00', maxLength: 8 })}
         {field('accountNumber', 'Account number', { inputMode: 'numeric', placeholder: '8 digits', maxLength: 8 })}
       </div>
-      <div className="grid grid-cols-2 gap-3">
-        <button type="button" className="btn-ghost" onClick={onCancel}>
-          Cancel
-        </button>
-        <button type="submit" className="btn-primary" disabled={busy}>
-          {busy ? 'Saving' : 'Save'}
-        </button>
-      </div>
+      <button type="submit" className="gm-btn-dark w-full" disabled={busy}>
+        {busy ? 'Saving' : 'Save account'}
+      </button>
     </form>
   );
 }
