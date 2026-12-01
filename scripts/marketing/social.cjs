@@ -60,6 +60,7 @@ const SIGNATURE = "Steven Michael-O'Hara";
 const ROLE = 'Founder and CEO, Genesis Model Management';
 const COMPENSATION = '25&nbsp;per&nbsp;cent';
 const LIVE_DATE = 'Monday&nbsp;4&nbsp;January';
+const LIVE_DATE_FULL = 'Monday 4&nbsp;January&nbsp;2027';
 const CARD_AMOUNT = '&pound;1,000';
 
 const LOGO = 'file://' + path.resolve(RAW, 'logo.png');
@@ -85,14 +86,14 @@ const social = `
 .serif{font-family:Cormorant;font-weight:500;letter-spacing:-0.012em;font-variant-numeric:lining-nums}
 .label{font-size:17px;letter-spacing:5px;text-transform:uppercase;font-weight:500}
 .logo-dark{filter:none}.logo-light{filter:invert(1)}
-.letter p{font-size:21.5px;line-height:1.42;color:#111;margin:0 0 11px;text-align:justify;text-justify:inter-word;hyphens:none}
+.letter p{font-size:21.5px;line-height:1.42;color:#111;margin:0 0 11px;text-align:center;hyphens:none}
 .letter b{font-weight:700}
-.letter .date{text-align:right;margin-bottom:18px;color:#333}
-.letter .salute{text-align:left;margin-bottom:14px}
-.letter .close{text-align:left;margin:10px 0 0}
-.letter .sigimg{display:block;width:215px;margin:0 0 0 -6px}
-.letter .name{text-align:left;font-size:23px;margin:0}
-.letter .role{text-align:left;font-size:18px;color:#555;margin:2px 0 0}
+.letter .date{text-align:center;margin-bottom:18px;color:#333}
+.letter .salute{text-align:center;margin-bottom:14px}
+.letter .close{text-align:center;margin:10px 0 0}
+.letter .sigimg{display:block;width:215px;margin:0 auto}
+.letter .name{text-align:center;font-size:23px;margin:0}
+.letter .role{text-align:center;font-size:18px;color:#555;margin:2px 0 0}
 .foot{position:absolute;left:96px;right:96px;bottom:64px;display:flex;justify-content:space-between;align-items:center;font-size:16px;letter-spacing:4px;text-transform:uppercase}
 `;
 
@@ -113,10 +114,10 @@ const letterPages = [
    <p>I started Genesis in 2020, at twenty-three, in the middle of a pandemic, when the industry had all but stopped. For six years I have given it everything: taking chances on new faces when no one else would, opening doors that were closed to them, and building careers that began with nothing but potential. I am proud of what we built, and of every person who built it with me.</p>
    <p>Over the past few months, I let that standard slip. After a year that brought five break-ins and robberies and forced us out of our office, I stepped back to start other ventures, and Genesis paid for my absence. Messages and emails went unanswered. Payments arrived late. Changes that affected you were not explained to you. That is on me, and I am sorry.</p>
    <p>I will also be honest about how the past few weeks have felt. Some of the hardest words have come from people I gave a platform and opportunities to when few others would. That has hurt. But a failure of absence is not a failure of character, and it can be put right. It will be.</p>
-   <p><b>Every late payment, in full, with ${COMPENSATION} on top.</b> If Genesis owes you money, we will contact you directly within ${PAYMENT_DAYS} with the amount and the date it will land.</p>
-   <p><b>An answer, every time.</b> Email ${CONTACT} with &ldquo;${SUBJECT}&rdquo; in the subject line, and you will have a reply within ${REPLY_TIME}.</p>
-   <p><b>${CARD_AMOUNT} from day one.</b> Every Genesis model, and every model who joins, will have an expenses card loaded with ${CARD_AMOUNT}, which you can add to Apple Pay, with a weekly allowance on top.</p>
-   <p><b>No more chasing.</b> From ${LIVE_DATE}, the Genesis bookings portal, powered by First Option, our own agency system, will show every model their bookings, balance, documents and statements, live.</p>
+   <p><b>Every outstanding payment, paid.</b> All outstanding payments have now been paid in full, with an additional ${COMPENSATION} on top as compensation for the delay.</p>
+   <p><b>An answer, every time.</b> If you believe anything is still owed to you, or anything else is wrong, email ${CONTACT} with &ldquo;${SUBJECT}&rdquo; in the subject line, and you will have a reply within ${REPLY_TIME}.</p>
+   <p><b>${CARD_AMOUNT}, from ${LIVE_DATE_FULL}.</b> Every Genesis model, and every model who joins, will have an expenses card loaded with ${CARD_AMOUNT}, which you can add to Apple Pay, with a weekly allowance on top.</p>
+   <p><b>No more chasing.</b> From the same day, the Genesis bookings portal, powered by First Option, our own agency system, will show every model their bookings, balance, documents and statements, live.</p>
    <p>Six years of work should not be measured by a few months, and nor should the promises in this letter. Judge us on whether they are kept.</p>
    <p>To everyone who has stood with Genesis, and to everyone who spoke up when we fell short: thank you.</p>
    <p class="close">With gratitude,</p>
@@ -180,11 +181,11 @@ const buildChanges = () => [
     </div>`),
   textSlide(2, T, '01', 'We let you down.',
     'Messages and emails went unanswered. Payments arrived late. Changes that affected you were not explained to you. That is on me, and I am sorry.<br/><br/><span style="font-size:34px;color:#161616">Steven Michael-O&rsquo;Hara</span>'),
-  textSlide(3, T, '02', `Paid in full,<br/>plus ${COMPENSATION}.`,
-    `Every late payment settled, with ${COMPENSATION} on top as compensation for the delay. If Genesis owes you money, we will contact you directly within ${PAYMENT_DAYS}.`),
+  textSlide(3, T, '02', `Every payment, paid.<br/>Plus ${COMPENSATION}.`,
+    `All outstanding payments have now been paid in full, with ${COMPENSATION} on top as compensation for the delay.`),
   textSlide(4, T, '03', 'An answer,<br/>every time.',
-    `Owed money, or something wrong? Email ${CONTACT} with &ldquo;${SUBJECT}&rdquo; in the subject line. Every message answered within ${REPLY_TIME}.`),
-  phoneSlide(5, T, '04', `${CARD_AMOUNT} on your card<br/>from day one.`, 'An expenses card for every Genesis model, ready for Apple Pay, with a weekly allowance on top.', '08-card.png'),
+    `Think something is still owed, or something is wrong? Email ${CONTACT} with &ldquo;${SUBJECT}&rdquo; in the subject line. Every message answered within ${REPLY_TIME}.`),
+  phoneSlide(5, T, '04', `${CARD_AMOUNT} on your card.<br/>From ${LIVE_DATE}.`, 'An expenses card for every Genesis model, ready for Apple Pay, with a weekly allowance on top.', '08-card.png'),
   frame(1080, 1350, INK, `
     <img src="${LOGO}" class="logo-light" style="position:absolute;left:96px;top:80px;width:150px"/>
     <div style="position:absolute;left:96px;right:96px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">
@@ -217,8 +218,8 @@ const stories = [
   story(BONE, `<img src="${LOGO}" style="position:absolute;left:50%;transform:translateX(-50%);top:200px;width:240px"/>
     <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 110px">
       <p class="label" style="color:#9a9a96">Money owed, first</p>
-      <p class="serif" style="font-size:104px;line-height:1.02;color:${INK};margin-top:30px">Every late payment, in full, plus ${COMPENSATION}.</p>
-      <p style="font-size:32px;line-height:1.5;color:#4a4a47;margin-top:48px">If Genesis owes you money, you will hear from us within ${PAYMENT_DAYS}.</p></div>`),
+      <p class="serif" style="font-size:104px;line-height:1.02;color:${INK};margin-top:30px">Every outstanding payment, paid. Plus ${COMPENSATION}.</p>
+      <p style="font-size:32px;line-height:1.5;color:#4a4a47;margin-top:48px">Think something is still owed? Email ${CONTACT}, &ldquo;${SUBJECT}&rdquo; in the subject line.</p></div>`),
   story(BONE, `<div style="position:absolute;left:110px;right:110px;top:230px">
       <p class="label" style="color:#9a9a96">The Genesis bookings portal</p>
       <p class="serif" style="font-size:96px;line-height:1.02;color:${INK};margin-top:26px">From ${LIVE_DATE}.</p>
@@ -227,7 +228,7 @@ const stories = [
     <div style="position:absolute;left:50%;top:820px;transform:translateX(-50%)">${phone('02-home.png', { scale: 1.22 })}</div>`),
   story(BONE, `<div style="position:absolute;left:110px;right:110px;top:230px">
       <p class="label" style="color:#9a9a96">For every Genesis model</p>
-      <p class="serif" style="font-size:96px;line-height:1.02;color:${INK};margin-top:26px">${CARD_AMOUNT} on your card from day one.</p>
+      <p class="serif" style="font-size:96px;line-height:1.02;color:${INK};margin-top:26px">${CARD_AMOUNT} on your card from ${LIVE_DATE}.</p>
       <p style="font-size:30px;line-height:1.5;color:#4a4a47;margin-top:30px">Ready for Apple Pay, with a weekly allowance on top.</p></div>
     <div style="position:absolute;left:50%;top:920px;transform:translateX(-50%)">${phone('08-card.png', { scale: 1.22 })}</div>`),
 ];

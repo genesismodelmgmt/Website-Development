@@ -14,11 +14,14 @@ is posted.
 angry about promises not kept.** Each one has to be true, funded and owned on
 the day it posts.
 
-1. **Payments, in full, plus 25 per cent.** Have the list of everyone owed,
-   the amounts and the 25 per cent on each, and the money to pay it, before
-   posting. Decide exactly what counts as late (for example, any payment made
-   after its due date in 2026) and apply it to everyone the same way. The
-   letter says people hear from Genesis within 14 days.
+1. **"All outstanding payments have now been paid in full, with an
+   additional 25 per cent."** This is now a statement of fact, not a promise.
+   **Every** outstanding payment, and the 25 per cent on each, must have left
+   the account before the letter posts. A single model who comments "I
+   haven't been paid" undoes the whole letter. Decide what counts as late
+   (for example, any payment made after its due date in 2026), apply it to
+   everyone the same way, and keep a record of each payment and its date in
+   case anyone disputes it.
 2. **First Option.** The letter says Genesis runs on First Option, the agency
    operating system Genesis built itself, and that the bookings portal is
    powered by it. That matches the First Option product (firstoption.app and
@@ -52,7 +55,8 @@ No image in this pack names one.
 
 ### Order of release
 
-1. **Pay or schedule what is owed**, with the 25 per cent, and message every
+1. **Pay everything that is owed**, with the 25 per cent, and confirm every
+   payment has landed. The letter says it already has. Then message every
    model and booker affected directly (section 4) before anything is public.
 2. **Message Brandon privately** (section 5), before the post.
 3. **Tell clients** (section 6) the same morning.
@@ -86,7 +90,7 @@ No image in this pack names one.
 ## 2. The open letter
 
 Post as the letter carousel (`letter-01` and `letter-02`: the cover and the
-letter on a single page, set in Times, with the letterhead, the date and
+letter on a single page, centred, set in Times, with the letterhead, the date and
 Steven's signature above his name), and as plain text on LinkedIn and the
 website.
 
@@ -112,20 +116,21 @@ website.
 > when few others would. That has hurt. But a failure of absence is not a
 > failure of character, and it can be put right. It will be.
 >
-> **Every late payment, in full, with 25 per cent on top.** If Genesis owes
-> you money, we will contact you directly within 14 days with the amount and
-> the date it will land.
+> **Every outstanding payment, paid.** All outstanding payments have now been
+> paid in full, with an additional 25 per cent on top as compensation for the
+> delay.
 >
-> **An answer, every time.** Email contact@genesismodelmgmt.co.uk with
+> **An answer, every time.** If you believe anything is still owed to you, or
+> anything else is wrong, email contact@genesismodelmgmt.co.uk with
 > "Payments" in the subject line, and you will have a reply within two working
 > days.
 >
-> **£1,000 from day one.** Every Genesis model, and every model who joins,
-> will have an expenses card loaded with £1,000, which you can add to Apple
-> Pay, with a weekly allowance on top.
+> **£1,000, from Monday 4 January 2027.** Every Genesis model, and every model
+> who joins, will have an expenses card loaded with £1,000, which you can add
+> to Apple Pay, with a weekly allowance on top.
 >
-> **No more chasing.** From Monday 4 January, the Genesis bookings portal,
-> powered by First Option, our own agency system, will show every model their
+> **No more chasing.** From the same day, the Genesis bookings portal, powered
+> by First Option, our own agency system, will show every model their
 > bookings, balance, documents and statements, live.
 >
 > Six years of work should not be measured by a few months, and nor should
@@ -175,12 +180,13 @@ apology, and with it, it reads as written by a person.
 > An open letter from our founder, Steven Michael-O'Hara.
 >
 > In recent months we let people down: messages unanswered, payments late. We
-> did not want to answer that with words alone. Every late payment is being
-> paid in full, with 25 per cent on top, and on Monday 4 January we launch the
-> Genesis bookings portal, powered by First Option, our own agency operating
-> system.
+> did not want to answer that with words alone. Every outstanding payment has
+> now been paid in full, with 25 per cent on top, and on Monday 4 January we
+> launch the Genesis bookings portal, powered by First Option, our own agency
+> operating system.
 >
-> If Genesis owes you money, you will hear from us directly within 14 days.
+> If you think anything is still owed, email contact@genesismodelmgmt.co.uk
+> with "Payments" in the subject line.
 
 Comments: leave on.
 
@@ -191,8 +197,8 @@ Comments: leave on.
 > Genesis now runs on First Option, the agency operating system we built
 > ourselves. From Monday 4 January, every Genesis model gets the bookings
 > portal: every booking, your balance within 24 hours of a job, statements and
-> documents, live. Every late payment paid in full, plus 25 per cent. And an
-> expenses card loaded with £1,000, from day one.
+> documents, live. Every outstanding payment paid in full, plus 25 per cent.
+> And an expenses card loaded with £1,000, from the same day.
 >
 > Powered by First Option.
 
@@ -209,8 +215,8 @@ Comments: leave on.
 > fee, payment, document and statement, live, for every model. No more
 > emailing to ask what you are owed.
 >
-> Every late payment is being settled in full with 25 per cent on top, and
-> every Genesis model will have a £1,000 expenses card from day one.
+> Every outstanding payment has now been paid in full with 25 per cent on top,
+> and from 4 January every Genesis model will have a £1,000 expenses card.
 >
 > The hardest year we have had is also the one that made us build the thing
 > the industry has needed for a long time.
@@ -220,17 +226,17 @@ Comments: leave on.
 ### X and Threads
 
 > An open letter. In recent months we let people down, and I apologise. Every
-> late payment is being paid in full with 25 per cent on top, and on 4 January
+> outstanding payment has been paid in full with 25 per cent on top, and on 4 January
 > we launch a bookings portal, powered by First Option, our own agency
 > operating system. Full letter below.
 
 ### Stories
 
 1. "An open letter from our founder." (link sticker to the post)
-2. "Every late payment, in full, plus 25 per cent."
+2. "Every outstanding payment, paid. Plus 25 per cent."
 3. "The Genesis bookings portal. Live Monday 4 January. Powered by First
    Option."
-4. "£1,000 on your card from day one."
+4. "£1,000 on your card from Monday 4 January."
 
 ---
 
@@ -246,10 +252,10 @@ time where you can.
 > I have not been there over the last few months, and you have felt it: slow
 > replies, late payments, and not being able to reach me. I am sorry.
 >
-> [If owed money:] Genesis owes you [amount] for [jobs]. With 25 per cent on
-> top for the delay, that is [total], and it will be in your account on
-> [date]. If anything about that figure looks wrong, reply to this and I will
-> look at it myself.
+> [If you were owed money:] Genesis owed you [amount] for [jobs]. With 25 per
+> cent on top for the delay, we have paid you [total], which reached your
+> account on [date]. If anything about that figure looks wrong, reply to this
+> and I will look at it myself.
 >
 > On Monday 4 January we launch the Genesis bookings portal, powered by First
 > Option, our own agency system. Your bookings, balance, documents and
@@ -272,8 +278,8 @@ not ask him to take it down.
 > I have watched your video. I am not writing to argue with it. Some of what
 > was said needed saying, and I should have been there to hear it directly.
 >
-> Tomorrow I am posting an open letter. Every late payment is being settled in
-> full, with 25 per cent on top, and we are launching a bookings portal so no
+> Tomorrow I am posting an open letter. Every outstanding payment has been
+> paid in full, with 25 per cent on top, and we are launching a bookings portal so no
 > model has to chase us again. I wanted you to see it from me first.
 >
 > If you are open to it, I would be glad to sit down with you, privately or
@@ -326,13 +332,13 @@ square for LinkedIn.
 > to. But a failure of absence isn't a failure of character, and it can be put
 > right.
 >
-> So, first: every late payment is being paid in full, with twenty-five per
-> cent on top. If Genesis owes you money, you'll hear from us within fourteen
-> days. If anything's wrong, email us with "Payments" in the subject, and
-> you'll get an answer within two working days.
+> So, first: every outstanding payment has now been paid in full, with
+> twenty-five per cent on top. If you think anything's still owed, email us
+> with "Payments" in the subject, and you'll get an answer within two working
+> days.
 >
-> Every Genesis model gets an expenses card with a thousand pounds on it from
-> day one. And from the fourth of January, a bookings portal with your
+> From the fourth of January, every Genesis model gets an expenses card with a
+> thousand pounds on it, and a bookings portal with your
 > bookings, balance, documents and statements, live, so nobody has to chase
 > us again.
 >
