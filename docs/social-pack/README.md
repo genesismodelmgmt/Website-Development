@@ -85,90 +85,88 @@ No image in this pack names one.
 
 ## 2. The open letter
 
-Post as the letter carousel (`letter-01` to `letter-03`: the cover and two
-full letter pages, set in Times, with a letterhead, the date, and Steven's
-signature above his name), and as plain text on LinkedIn and the website.
+Post as the letter carousel (`letter-01` and `letter-02`: the cover and the
+letter on a single page, set in Times, with the letterhead, the date and
+Steven's signature above his name), and as plain text on LinkedIn and the
+website.
 
 > 1 December 2026
 >
 > To the models, bookers, clients and everyone who has been part of Genesis,
 >
-> Over the past few months, Genesis has let many of you down, and so have I.
-> Messages went unanswered. Payments arrived late, and some of you waited for
-> money you had earned with no explanation. Some of you tried to reach me and
-> could not. That should never have happened, and I am sorry. You deserved
-> better from me, and from the agency you trusted with your work.
+> I started Genesis in 2020, at twenty-three, in the middle of a pandemic,
+> when the industry had all but stopped. For six years I have given it
+> everything: taking chances on new faces when no one else would, opening
+> doors that were closed to them, and building careers that began with
+> nothing but potential. I am proud of what we built, and of every person who
+> built it with me.
 >
-> I started Genesis in 2020, at twenty-three, in the middle of a pandemic, and
-> for six years it has been the work of my life. The past year has been the
-> hardest of them. Five break-ins and robberies, at the office and at home,
-> forced us to leave our office to keep our team safe. None of that excuses
-> what followed. I was not present when I should have been, and the
-> responsibility is mine.
+> Over the past few months, I let that standard slip. After a year that
+> brought five break-ins and robberies and forced us out of our office, I
+> stepped back to start other ventures, and Genesis paid for my absence.
+> Messages and emails went unanswered. Payments arrived late. Changes that
+> affected you were not explained to you. That is on me, and I am sorry.
 >
-> I have read and heard what has been said, including in public. Much of it
-> is fair, and some of it has been hard to hear from people whose journeys I
-> have been proud to be part of. Late payments and broken promises can be put
-> right, and they will be. This is how.
+> I will also be honest about how the past few weeks have felt. Some of the
+> hardest words have come from people I gave a platform and opportunities to
+> when few others would. That has hurt. But a failure of absence is not a
+> failure of character, and it can be put right. It will be.
 >
-> **Every late payment, in full, with 25 per cent on top.** Every outstanding
-> payment is being settled, with an additional 25 per cent as compensation for
-> the delay. If Genesis owes you money, we will contact you directly within 14
-> days with the amount and the date it will land.
+> **Every late payment, in full, with 25 per cent on top.** If Genesis owes
+> you money, we will contact you directly within 14 days with the amount and
+> the date it will land.
 >
-> **An answer, every time.** If you are owed money, or anything else is wrong,
-> email contact@genesismodelmgmt.co.uk with "Payments" in the subject line.
-> Every message will be answered within two working days.
+> **An answer, every time.** Email contact@genesismodelmgmt.co.uk with
+> "Payments" in the subject line, and you will have a reply within two working
+> days.
 >
-> **£1,000 from day one.** Every model on the Genesis board, and every model
-> who joins from now on, will have an expenses card loaded with £1,000, which
-> you can add to Apple Pay, with a weekly allowance on top. Getting to
-> castings, tests and fittings should not come out of your own pocket while
-> you wait to be paid.
+> **£1,000 from day one.** Every Genesis model, and every model who joins,
+> will have an expenses card loaded with £1,000, which you can add to Apple
+> Pay, with a weekly allowance on top.
 >
-> **No more chasing.** From Monday 4 January, every Genesis model will have the
-> Genesis bookings portal, powered by First Option, the agency system we have
-> built ourselves. Every booking, option and call time, your balance within
-> 24 hours of a job being signed off, and your documents and statements, live,
-> in one place. No one should ever again have to email Genesis to ask what
-> they are owed.
+> **No more chasing.** From Monday 4 January, the Genesis bookings portal,
+> powered by First Option, our own agency system, will show every model their
+> bookings, balance, documents and statements, live.
 >
-> Trust is not rebuilt by a letter. It is rebuilt when the money lands, when
-> messages are answered and when promises are kept on time. That is the
-> standard Genesis will be held to, and the one I would ask you to hold it to.
+> Six years of work should not be measured by a few months, and nor should
+> the promises in this letter. Judge us on whether they are kept.
 >
-> To every model, booker and client who has stood with Genesis, and to
-> everyone who spoke up when we fell short: thank you.
+> To everyone who has stood with Genesis, and to everyone who spoke up when
+> we fell short: thank you.
 >
 > With gratitude,
 >
 > Steven Michael-O'Hara
 > Founder and CEO, Genesis Model Management
 
-### What changed from the last version, and why
+### How the defence is handled
 
-1. **The apology comes first.** Readers who are owed money now meet the
-   apology in the first paragraph, not the fourth.
-2. **The hard year is one paragraph, and it says "None of that excuses what
-   followed."** Context, not mitigation.
-3. **"Words, once public, are not easily taken back" is gone.** It would
-   have been read as a dig at the people who spoke out.
-4. **Money before product.** Payments and the 25 per cent lead. The portal is
-   one short paragraph near the end, framed as "No more chasing", not as a
-   launch.
-5. **A way to reach Genesis.** "Payments" in the subject line, answered within
-   two working days. It is addressed to Genesis rather than to Steven
-   personally, so it stays true whatever happens to the leadership later.
-6. **It ends on them.** The close is about promises being kept and thanks to
-   the people who stood with Genesis and the people who spoke up, not about
-   how Steven will be remembered.
-7. **No withdrawal promise for 4 January.** The portal paragraph promises
-   bookings, the balance, documents and statements, which can be live that
-   day. Instant withdrawals depend on the payment provider; announce them
-   when they are switched on.
-8. **Forward-looking promises are made by Genesis, not by Steven.** "The
-   standard Genesis will be held to" holds true if the leadership changes
-   later.
+You were hurt by people you gave a platform and opportunities to, and the
+letter says so. It does it in a way that should hold up:
+
+- **No names, no detail, no counter-accusation.** "Some of the hardest words
+  have come from people I gave a platform and opportunities to when few
+  others would. That has hurt." Readers who know will know. Naming Brandon or
+  answering the video point by point would start a second round.
+- **The proportionality point, made with dignity.** "A failure of absence is
+  not a failure of character" says what you mean (this was negligence, not
+  wrongdoing of a kind that should end a reputation) without comparing
+  yourself to anything worse, which would become the headline.
+- **The record, stated once.** The opening paragraph and "Six years of work
+  should not be measured by a few months" remind people what you built,
+  then hand the judgement back to them.
+- **The apology still comes before the hurt**, and the hurt is followed
+  straight away by the promise to put things right. If the order were
+  reversed, it would read as self-pity.
+
+The reason for the absence is given plainly: you stepped back to start other
+ventures. The break-ins are context in the same sentence, not the excuse.
+"Changes that affected you were not explained to you" covers changes not
+being communicated to models, in plain terms.
+
+The riskiest sentence is "That has hurt." Some readers will push back on it.
+It is still worth keeping: without it, the letter reads as a corporate
+apology, and with it, it reads as written by a person.
 
 ## 3. Captions
 
@@ -316,11 +314,17 @@ square for LinkedIn.
 
 > I'm Steven, and I founded Genesis.
 >
-> Over the last few months, we let a lot of you down, and so did I. Messages
-> went unanswered. Payments were late. Some of you couldn't reach me. That
-> should never have happened, and I'm sorry.
+> I started Genesis in 2020, when I was twenty-three. I'm proud of what we've
+> built and the careers that started here.
 >
-> It's been the hardest year we've had, but that doesn't excuse any of it.
+> But over the last few months, I stepped back to start other ventures, and
+> Genesis paid for it. Messages and emails went unanswered. Payments were
+> late. Changes that affected you weren't explained to you. That's on me, and
+> I'm sorry.
+>
+> Some of what's been said has hurt, especially from people I gave a platform
+> to. But a failure of absence isn't a failure of character, and it can be put
+> right.
 >
 > So, first: every late payment is being paid in full, with twenty-five per
 > cent on top. If Genesis owes you money, you'll hear from us within fourteen
@@ -369,7 +373,7 @@ where they are from. Post separately, a day after the letter.
 
 | File | Size | Use |
 | --- | --- | --- |
-| `letter-01.png` to `letter-03.png` | 1080 x 1350 | The open letter, as an Instagram carousel |
+| `letter-01.png`, `letter-02.png` | 1080 x 1350 | The open letter (cover and one page), as an Instagram carousel |
 | `changes-01.png` to `changes-09.png` | 1080 x 1350 | "Putting it right": apology, payments, contact, card, First Option, portal, statements, close |
 | `story-01.png` to `story-04.png` | 1080 x 1920 | Instagram and TikTok stories |
 | `landscape-1600x900.png` | 1600 x 900 | X, LinkedIn and the website |

@@ -85,14 +85,14 @@ const social = `
 .serif{font-family:Cormorant;font-weight:500;letter-spacing:-0.012em;font-variant-numeric:lining-nums}
 .label{font-size:17px;letter-spacing:5px;text-transform:uppercase;font-weight:500}
 .logo-dark{filter:none}.logo-light{filter:invert(1)}
-.letter p{font-size:25px;line-height:1.46;color:#111;margin:0 0 15px;text-align:justify;text-justify:inter-word;hyphens:none}
+.letter p{font-size:21.5px;line-height:1.42;color:#111;margin:0 0 11px;text-align:justify;text-justify:inter-word;hyphens:none}
 .letter b{font-weight:700}
-.letter .date{text-align:right;margin-bottom:30px;color:#333}
-.letter .salute{text-align:left;margin-bottom:20px}
-.letter .close{text-align:left;margin:18px 0 0}
-.letter .sigimg{display:block;width:270px;margin:2px 0 0 -8px}
-.letter .name{text-align:left;font-size:27px;margin:0}
-.letter .role{text-align:left;font-size:21px;color:#555;margin:2px 0 0}
+.letter .date{text-align:right;margin-bottom:18px;color:#333}
+.letter .salute{text-align:left;margin-bottom:14px}
+.letter .close{text-align:left;margin:10px 0 0}
+.letter .sigimg{display:block;width:215px;margin:0 0 0 -6px}
+.letter .name{text-align:left;font-size:23px;margin:0}
+.letter .role{text-align:left;font-size:18px;color:#555;margin:2px 0 0}
 .foot{position:absolute;left:96px;right:96px;bottom:64px;display:flex;justify-content:space-between;align-items:center;font-size:16px;letter-spacing:4px;text-transform:uppercase}
 `;
 
@@ -110,15 +110,15 @@ function foot() {
 const letterPages = [
   `<p class="date">${LETTER_DATE}</p>
    <p class="salute">To the models, bookers, clients and everyone who has been part of Genesis,</p>
-   <p>Over the past few months, Genesis has let many of you down, and so have I. Messages went unanswered. Payments arrived late, and some of you waited for money you had earned with no explanation. Some of you tried to reach me and could not. That should never have happened, and I am sorry. You deserved better from me, and from the agency you trusted with your work.</p>
-   <p>I started Genesis in 2020, at twenty-three, in the middle of a pandemic, and for six years it has been the work of my life. The past year has been the hardest of them. Five break-ins and robberies, at the office and at home, forced us to leave our office to keep our team safe. None of that excuses what followed. I was not present when I should have been, and the responsibility is mine.</p>
-   <p>I have read and heard what has been said, including in public. Much of it is fair, and some of it has been hard to hear from people whose journeys I have been proud to be part of. Late payments and broken promises can be put right, and they will be. This is how.</p>
-   <p><b>Every late payment, in full, with ${COMPENSATION} on top.</b> Every outstanding payment is being settled, with an additional ${COMPENSATION} as compensation for the delay. If Genesis owes you money, we will contact you directly within ${PAYMENT_DAYS} with the amount and the date it will land.</p>
-   <p><b>An answer, every time.</b> If you are owed money, or anything else is wrong, email ${CONTACT} with &ldquo;${SUBJECT}&rdquo; in the subject line. Every message will be answered within ${REPLY_TIME}.</p>`,
-  `<p><b>${CARD_AMOUNT} from day one.</b> Every model on the Genesis board, and every model who joins from now on, will have an expenses card loaded with ${CARD_AMOUNT}, which you can add to Apple Pay, with a weekly allowance on top. Getting to castings, tests and fittings should not come out of your own pocket while you wait to be paid.</p>
-   <p><b>No more chasing.</b> From ${LIVE_DATE}, every Genesis model will have the Genesis bookings portal, powered by First Option, the agency system we have built ourselves. Every booking, option and call time, your balance within 24 hours of a job being signed off, and your documents and statements, live, in one place. No one should ever again have to email Genesis to ask what they are owed.</p>
-   <p>Trust is not rebuilt by a letter. It is rebuilt when the money lands, when messages are answered and when promises are kept on time. That is the standard Genesis will be held to, and the one I would ask you to hold it to.</p>
-   <p>To every model, booker and client who has stood with Genesis, and to everyone who spoke up when we fell short: thank you.</p>
+   <p>I started Genesis in 2020, at twenty-three, in the middle of a pandemic, when the industry had all but stopped. For six years I have given it everything: taking chances on new faces when no one else would, opening doors that were closed to them, and building careers that began with nothing but potential. I am proud of what we built, and of every person who built it with me.</p>
+   <p>Over the past few months, I let that standard slip. After a year that brought five break-ins and robberies and forced us out of our office, I stepped back to start other ventures, and Genesis paid for my absence. Messages and emails went unanswered. Payments arrived late. Changes that affected you were not explained to you. That is on me, and I am sorry.</p>
+   <p>I will also be honest about how the past few weeks have felt. Some of the hardest words have come from people I gave a platform and opportunities to when few others would. That has hurt. But a failure of absence is not a failure of character, and it can be put right. It will be.</p>
+   <p><b>Every late payment, in full, with ${COMPENSATION} on top.</b> If Genesis owes you money, we will contact you directly within ${PAYMENT_DAYS} with the amount and the date it will land.</p>
+   <p><b>An answer, every time.</b> Email ${CONTACT} with &ldquo;${SUBJECT}&rdquo; in the subject line, and you will have a reply within ${REPLY_TIME}.</p>
+   <p><b>${CARD_AMOUNT} from day one.</b> Every Genesis model, and every model who joins, will have an expenses card loaded with ${CARD_AMOUNT}, which you can add to Apple Pay, with a weekly allowance on top.</p>
+   <p><b>No more chasing.</b> From ${LIVE_DATE}, the Genesis bookings portal, powered by First Option, our own agency system, will show every model their bookings, balance, documents and statements, live.</p>
+   <p>Six years of work should not be measured by a few months, and nor should the promises in this letter. Judge us on whether they are kept.</p>
+   <p>To everyone who has stood with Genesis, and to everyone who spoke up when we fell short: thank you.</p>
    <p class="close">With gratitude,</p>
    <img class="sigimg" src="${SIGNATURE_IMG}"/>
    <p class="name">${SIGNATURE}</p>
@@ -137,11 +137,10 @@ function letterCover() {
 
 function letterPage(html) {
   return frame(1080, 1350, BONE, `
-    <div style="position:absolute;left:96px;right:96px;top:64px;display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid #cfcdc7">
-      <img src="${LOGO}" style="width:150px"/>
-      <span style="font-size:17px;color:#6b6b68;letter-spacing:.3px">genesismodelmgmt.co.uk</span>
+    <div style="position:absolute;left:92px;right:92px;top:58px;display:flex;justify-content:center;padding-bottom:16px;border-bottom:1px solid #cfcdc7">
+      <img src="${LOGO}" style="width:138px"/>
     </div>
-    <div class="letter" id="text" style="position:absolute;left:96px;right:96px;top:168px;bottom:56px;display:flex;flex-direction:column;justify-content:flex-start">${html}</div>`);
+    <div class="letter" id="text" style="position:absolute;left:92px;right:92px;top:150px;bottom:44px;display:flex;flex-direction:column;justify-content:flex-start">${html}</div>`);
 }
 
 // "What changes" carousel
@@ -180,7 +179,7 @@ const buildChanges = () => [
       <p class="serif" style="font-size:40px;line-height:1.3;color:rgba(244,243,240,.75);margin-top:40px">What happens next at Genesis.</p>
     </div>`),
   textSlide(2, T, '01', 'We let you down.',
-    'Messages went unanswered. Payments arrived late. Some of you could not reach me. That should never have happened, and I am sorry.<br/><br/><span style="font-size:34px;color:#161616">Steven Michael-O&rsquo;Hara</span>'),
+    'Messages and emails went unanswered. Payments arrived late. Changes that affected you were not explained to you. That is on me, and I am sorry.<br/><br/><span style="font-size:34px;color:#161616">Steven Michael-O&rsquo;Hara</span>'),
   textSlide(3, T, '02', `Paid in full,<br/>plus ${COMPENSATION}.`,
     `Every late payment settled, with ${COMPENSATION} on top as compensation for the delay. If Genesis owes you money, we will contact you directly within ${PAYMENT_DAYS}.`),
   textSlide(4, T, '03', 'An answer,<br/>every time.',
