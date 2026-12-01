@@ -33,10 +33,13 @@ the day it posts.
    statements, deployed on genesismodelmgmt.co.uk and fed from First Option.
    What needs third parties first: **withdrawals** (Stripe Connect, with every
    model's identity checks done) and **the card** (a card programme with a
-   bank or issuer). The letter dates the portal but not the card. It
-   No longer promises withdrawals on 4 January; announce them separately
-   when the payment provider is live.
-4. **The £1,000 card and Apple Pay.** A card from an issuer that supports
+   bank or issuer). The letter dates both the portal and the card for 4
+   January 2027. It does not promise withdrawals on that day; announce them
+   separately when the payment provider is live.
+4. **The £1,000 card and Apple Pay, from Monday 4 January 2027.** The card
+   now has a fixed date, so a card programme with a card for every model has
+   to be live that day. If it might not be, change the letter to "from
+   January". A card from an issuer that supports
    Apple Pay can be added to Apple Wallet by the model straight away. Adding it
    from the portal with one tap needs a native iPhone app and approval from
    Apple and the issuer, so the letter says "which you can add to Apple Pay".
@@ -49,6 +52,13 @@ the day it posts.
    contact@genesismodelmgmt.co.uk with "Payments" in the subject is answered
    within two working days. Set up an inbox rule, name the person who owns
    it, and keep to it. This is the promise people will test first.
+7. **The cyber attack.** Once it is in the letter, people will ask whether
+   their data was affected. If the attack touched any personal information
+   (model details, passports, bank details, contact lists), UK GDPR requires
+   a report to the ICO within 72 hours of finding out and, where the risk is
+   high, telling the people affected. Make sure that has been done before the
+   letter mentions it, and have a one-line answer ready: either "No personal
+   data was affected" or what was affected and what you have done.
 
 **Do not name Lloyds Bank**, or any bank, until it has approved it in writing.
 No image in this pack names one.
@@ -72,8 +82,10 @@ No image in this pack names one.
 - **Leadership changes**, as you asked. Nothing in the pack mentions a new
   Chief Executive or you stepping down. If that is announced later, it should
   be its own post, after the payments have landed.
-- **Your ex-partner.** The break-in is folded into "five break-ins and
-  robberies, at the office and at home".
+- **Your ex-partner, and the detail of what happened.** The letter says
+  "severe personal circumstances and unexpected events, including a robbery
+  at our office and a cyber attack". That is enough for readers to
+  understand the year without inviting questions about your private life.
 - **That the public response has been unfair.** Saying so, even subtly,
   would be read as a dig at the people who spoke out and would become the
   headline. The letter says "Much of it is fair" and moves on to putting it
@@ -105,11 +117,12 @@ website.
 > nothing but potential. I am proud of what we built, and of every person who
 > built it with me.
 >
-> Over the past few months, I let that standard slip. After a year that
-> brought five break-ins and robberies and forced us out of our office, I
-> stepped back to start other ventures, and Genesis paid for my absence.
-> Messages and emails went unanswered. Payments arrived late. Changes that
-> affected you were not explained to you. That is on me, and I am sorry.
+> Over the past few months, I let that standard slip. After a year of severe
+> personal circumstances and unexpected events, including a robbery at our
+> office and a cyber attack, I stepped back to start other ventures, and
+> Genesis paid for my absence. Messages and emails went unanswered. Payments
+> arrived late. Changes that affected you were not explained to you. That is
+> on me, and I am sorry.
 >
 > I will also be honest about how the past few weeks have felt. Some of the
 > hardest words have come from people I gave a platform and opportunities to
@@ -165,7 +178,8 @@ letter says so. It does it in a way that should hold up:
   reversed, it would read as self-pity.
 
 The reason for the absence is given plainly: you stepped back to start other
-ventures. The break-ins are context in the same sentence, not the excuse.
+ventures. The personal circumstances, the robbery and the cyber attack are
+context in the same sentence, not the excuse.
 "Changes that affected you were not explained to you" covers changes not
 being communicated to models, in plain terms.
 
@@ -356,7 +370,7 @@ For the first 48 hours, Steven replies himself. Short, calm, never defensive.
 | "This is just PR" | "Fair to say. Judge it on whether the payments land." |
 | "An app doesn't fix anything" | "You're right that it doesn't on its own. Paying what's owed comes first, and that's happening now. The portal is so nobody has to chase us again." |
 | Abuse, threats, or attacks on staff | Do not reply. Hide or report. |
-| Anything about the robberies or your private life | "I'd rather not go into it. What matters is putting things right." |
+| Anything about the robbery, the cyber attack or your private life | "I'd rather not go into it. What matters is putting things right." |
 | Anything about a specific person or dispute | "I'd rather talk to you directly. Email contact@genesismodelmgmt.co.uk, Payments in the subject." |
 
 Never delete critical comments that are not abusive. Never reply with legal
