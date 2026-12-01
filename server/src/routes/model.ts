@@ -7,10 +7,13 @@ import { requireAgencyAdmin, requireAuth } from '../auth.js';
 import { clock } from '../clock.js';
 import { getDb, newId, nowIso, recordAudit, resolveDatabasePath } from '../db.js';
 import { env } from '../env.js';
+import { notifyModel, onModelEvent } from '../events.js';
 import { getProvider } from '../payments/provider.js';
 import {
   balances,
   cardForModel,
+  cardStatement,
+  recordCardPayment,
   ensureCard,
   modelForUser,
   nextTopupAt,
@@ -59,6 +62,31 @@ async function requireModel(req: Request, res: Response, next: NextFunction) {
 }
 
 modelRouter.use(requireAuth, requireModel);
+
+// --- live updates -------------------------------------------------------------
+
+/**
+ * Server-Sent Events. The app keeps this open and reloads whatever is on
+ * screen when its model's balance, card, diary or documents change.
+ */
+modelRouter.get('/stream', (req, res) => {
+  res.writeHead(200, {
+    'content-type': 'text/event-stream',
+    'cache-control': 'no-cache, no-transform',
+    connection: 'keep-alive',
+    'x-accel-buffering': 'no',
+  });
+  res.write(`retry: 3000\nevent: ready\ndata: {}\n\n`);
+
+  const off = onModelEvent(req.model!.id, (kind) => {
+    res.write(`event: update\ndata: ${JSON.stringify({ kind, at: clock.iso() })}\n\n`);
+  });
+  const heartbeat = setInterval(() => res.write(`: keep-alive\n\n`), 25_000);
+  req.on('close', () => {
+    clearInterval(heartbeat);
+    off();
+  });
+});
 
 // --- shapes -----------------------------------------------------------------
 
@@ -133,6 +161,7 @@ function mapCard(card: NonNullable<ReturnType<typeof cardForModel>>) {
     issuedAt: card.issued_at,
     nextTopupAt: nextTopupAt(card),
     appleWalletAddedAt: card.apple_wallet_added_at,
+    issuer: env.cardIssuerName,
   };
 }
 
@@ -328,7 +357,23 @@ modelRouter.get('/card', async (req, res) => {
     card: card ? mapCard(card) : null,
     balancePence: balances(db, model.id).cardPence,
     entries: entries.map(mapEntry),
+    issuer: env.cardIssuerName,
     provider: provider(),
+  });
+});
+
+modelRouter.get('/card/statement', (req, res) => {
+  const db = getDb();
+  const model = req.model!;
+  if (!cardForModel(db, model.id)) {
+    res.status(404).json({ error: 'No card yet.' });
+    return;
+  }
+  const month = typeof req.query.month === 'string' ? req.query.month : undefined;
+  res.json({
+    statement: cardStatement(db, model.id, month),
+    issuer: env.cardIssuerName,
+    holder: model.display_name,
   });
 });
 
@@ -348,6 +393,7 @@ modelRouter.post('/card/freeze', async (req, res) => {
   }
   await getProvider().setCardFrozen({ cardRef: card.provider_card_ref, frozen: parsed.data.frozen });
   db.prepare(`UPDATE model_cards SET status = ? WHERE id = ?`).run(parsed.data.frozen ? 'frozen' : 'active', card.id);
+  notifyModel(req.model!.id, 'card');
   recordAudit(db, { actorUserId: req.user!.id, action: parsed.data.frozen ? 'model.card.frozen' : 'model.card.unfrozen', ip: req.ip });
   res.json({ card: mapCard(cardForModel(db, req.model!.id)!) });
 });
@@ -496,6 +542,7 @@ modelRouter.post(
     });
 
     const row = db.prepare(`SELECT * FROM model_documents WHERE id = ?`).get(id) as Record<string, unknown>;
+    notifyModel(model.id, 'documents');
     res.status(201).json({ document: mapDocument(row) });
   },
 );
@@ -565,6 +612,7 @@ agencyModelRouter.post('/jobs/:id/complete', async (req, res) => {
   }
   db.prepare(`UPDATE model_jobs SET status = 'completed', completed_at = ? WHERE id = ?`).run(clock.iso(), job.id);
   await settle(db, job.model_id);
+  notifyModel(job.model_id, 'jobs');
   recordAudit(db, { actorUserId: req.user!.id, actorEmail: req.user!.email, action: 'model.job.completed', subjectType: 'model_job', subjectId: job.id, ip: req.ip });
 
   const row = db.prepare(`SELECT * FROM model_jobs WHERE id = ?`).get(job.id) as JobRow;
@@ -594,6 +642,37 @@ agencyModelRouter.post('/documents/:id/review', (req, res) => {
     res.status(404).json({ error: 'Document not found.' });
     return;
   }
+  const owner = db.prepare(`SELECT model_id FROM model_documents WHERE id = ?`).get(req.params.id) as { model_id: string };
+  notifyModel(owner.model_id, 'documents');
   recordAudit(db, { actorUserId: req.user!.id, action: `model.document.${parsed.data.status}`, subjectId: req.params.id, ip: req.ip });
   res.json({ ok: true });
+});
+
+/**
+ * Card payments as the issuer reports them. In live mode this is the issuer's
+ * authorisation webhook (signed, server to server). In sandbox it lets the
+ * agency, or a demo, push a payment through and watch the app update live.
+ */
+agencyModelRouter.post('/:modelId/card-payments', (req, res) => {
+  if (getProvider().live) {
+    res.status(404).json({ error: 'Not found.' });
+    return;
+  }
+  const parsed = z
+    .object({ amountPence: z.number().int().positive().max(1_000_000), merchant: z.string().trim().min(1).max(120) })
+    .safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: 'Give an amount in pence and a merchant.' });
+    return;
+  }
+  try {
+    const result = recordCardPayment(getDb(), req.params.modelId, parsed.data);
+    res.status(result.approved ? 201 : 402).json(result);
+  } catch (error) {
+    if (error instanceof WalletError) {
+      res.status(error.status).json({ error: error.message, code: error.code });
+      return;
+    }
+    throw error;
+  }
 });

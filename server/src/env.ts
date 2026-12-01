@@ -57,6 +57,8 @@ export const env = {
   stripeSecretKey: process.env.STRIPE_SECRET_KEY ?? '',
   /** How long a completed job's earnings take to become withdrawable. */
   earningsClearingHours: Number(process.env.EARNINGS_CLEARING_HOURS ?? 24),
+  /** Who issues the expenses card, as shown to the model. */
+  cardIssuerName: process.env.CARD_ISSUER_NAME ?? 'Lloyds Bank',
   cardOpeningBalancePence: Number(process.env.CARD_OPENING_BALANCE_PENCE ?? 100_000),
   cardWeeklyTopupPence: Number(process.env.CARD_WEEKLY_TOPUP_PENCE ?? 5_000),
   uploadDir: process.env.UPLOAD_DIR ?? 'data/uploads',

@@ -1,9 +1,10 @@
 import { useState, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { ApiError, api } from '../api';
 import { useAuth } from '../auth';
 import { Notice, Spinner } from '../components/ui';
 import { dayLabel, longDate, pence } from '../format';
-import { useModelData } from './Home';
+import { LiveMark, useModelData } from './Home';
 import { Icon, ScreenTitle, Section } from './ModelLayout';
 import { Amount, EntryRow, GenesisCardFace } from './parts';
 import type { Card, Entry, Provider } from './types';
@@ -12,6 +13,7 @@ interface CardData {
   card: Card | null;
   balancePence: number;
   entries: Entry[];
+  issuer: string;
   provider: Provider;
 }
 
@@ -82,8 +84,8 @@ export function ModelCard() {
   if (!card) {
     return (
       <>
-        <ScreenTitle title="Genesis card">
-          A Visa debit card loaded with {pence(100_000)}, and {pence(5_000)} more every week.
+        <ScreenTitle title="Expenses card">
+          A {data.issuer} Visa card loaded with {pence(100_000)}, and {pence(5_000)} more every week.
         </ScreenTitle>
         {actionError ? <Notice tone="error">{actionError}</Notice> : null}
         <button
@@ -117,7 +119,12 @@ export function ModelCard() {
 
   return (
     <>
-      <ScreenTitle title="Genesis card" />
+      <div className="flex items-end justify-between">
+        <ScreenTitle title="Expenses card" />
+        <div className="mb-7">
+          <LiveMark tone="light" />
+        </div>
+      </div>
 
       <GenesisCardFace card={card} name={user?.fullName ?? ''} />
 
@@ -135,6 +142,9 @@ export function ModelCard() {
 
       <div className="mt-6 space-y-3">
         {actionError ? <Notice tone="error">{actionError}</Notice> : null}
+        <Link to="/app/card/statement" className="gm-btn-line w-full">
+          View statement
+        </Link>
         {card.appleWalletAddedAt ? (
           <div className="flex h-12 items-center justify-center gap-2.5 rounded-full border border-gm-line bg-gm-surface text-[0.92rem]">
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gm-pos text-white [&_svg]:h-3.5 [&_svg]:w-3.5">
@@ -161,6 +171,9 @@ export function ModelCard() {
         </SettingRow>
         <SettingRow label="Weekly top-up">
           <span className="text-[0.92rem] tabular-nums text-gm-soft">{pence(card.weeklyTopupPence)}</span>
+        </SettingRow>
+        <SettingRow label="Issued by" hint="Genesis business expenses programme">
+          <span className="text-[0.92rem] text-gm-soft">{data.issuer}</span>
         </SettingRow>
         <SettingRow label="Loaded on issue" hint={longDate(card.issuedAt)}>
           <span className="text-[0.92rem] tabular-nums text-gm-soft">{pence(card.openingBalancePence)}</span>

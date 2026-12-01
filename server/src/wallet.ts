@@ -1,6 +1,7 @@
 import { clock, HOUR_MS, WEEK_MS } from './clock.js';
 import { newId, type Db } from './db.js';
 import { env } from './env.js';
+import { notifyModel } from './events.js';
 import { getProvider } from './payments/provider.js';
 
 /**
@@ -86,6 +87,8 @@ export async function settle(db: Db, modelId: string): Promise<void> {
   if (!model) return;
   const provider = getProvider();
   const now = clock.now();
+  let earningsChanged = 0;
+  let cardChanged = 0;
 
   // 1. A completed job that has no credit yet gets one, clearing until
   //    completed_at + the clearing window.
@@ -113,7 +116,7 @@ export async function settle(db: Db, modelId: string): Promise<void> {
       description: `${job.reference} ${job.client_name}`,
     });
     const availableAt = new Date(new Date(job.completed_at).getTime() + env.earningsClearingHours * HOUR_MS);
-    insertEntry(db).run({
+    earningsChanged += insertEntry(db).run({
       id: newId(),
       model_id: modelId,
       account: 'earnings',
@@ -126,15 +129,15 @@ export async function settle(db: Db, modelId: string): Promise<void> {
       provider_ref: transfer.transferRef,
       idempotency_key: key,
       created_at: job.completed_at,
-    });
+    }).changes;
   }
 
   // 2. Release credits whose clearing window has passed.
-  db.prepare(
+  earningsChanged += db.prepare(
     `UPDATE wallet_entries SET status = 'settled'
       WHERE model_id = ? AND account = 'earnings' AND kind = 'job_credit' AND status = 'clearing'
         AND available_at <= ?`,
-  ).run(modelId, now.toISOString());
+  ).run(modelId, now.toISOString()).changes;
 
   // 3. Card: opening balance once, then one top-up per complete week since issue.
   const card = cardForModel(db, modelId);
@@ -167,7 +170,7 @@ export async function settle(db: Db, modelId: string): Promise<void> {
         amountPence: posting.amount,
         idempotencyKey: posting.key,
       });
-      insertEntry(db).run({
+      cardChanged += insertEntry(db).run({
         id: newId(),
         model_id: modelId,
         account: 'card',
@@ -180,9 +183,12 @@ export async function settle(db: Db, modelId: string): Promise<void> {
         provider_ref: funding.fundingRef,
         idempotency_key: posting.key,
         created_at: posting.at,
-      });
+      }).changes;
     }
   }
+
+  if (earningsChanged > 0) notifyModel(modelId, 'wallet');
+  if (cardChanged > 0) notifyModel(modelId, 'card');
 }
 
 /** Settles every model. Run on a timer so balances move even when nobody is looking. */
@@ -329,6 +335,7 @@ export async function withdraw(db: Db, model: ModelRow, amountPence: number): Pr
         entryId,
       );
     })();
+    notifyModel(model.id, 'wallet');
     return { id: withdrawalId, status: 'paid', amountPence, failureReason: null, paidAt: finishedAt };
   }
 
@@ -340,6 +347,7 @@ export async function withdraw(db: Db, model: ModelRow, amountPence: number): Pr
     );
     db.prepare(`UPDATE wallet_entries SET status = 'failed' WHERE id = ?`).run(entryId);
   })();
+  notifyModel(model.id, 'wallet');
   return { id: withdrawalId, status: 'failed', amountPence, failureReason: outcome.reason, paidAt: null };
 }
 
@@ -377,4 +385,125 @@ export function nextTopupAt(card: CardRow): string {
   const issued = new Date(card.issued_at).getTime();
   const weeks = Math.floor((clock.now().getTime() - issued) / WEEK_MS);
   return new Date(issued + (weeks + 1) * WEEK_MS).toISOString();
+}
+
+// ---------------------------------------------------------------------------
+// card payments and statements
+// ---------------------------------------------------------------------------
+
+/**
+ * A payment on the expenses card, as reported by the card issuer's
+ * authorisation feed. Declined if the card is frozen or the balance does not
+ * cover it; either way the app hears about it at once.
+ */
+export function recordCardPayment(
+  db: Db,
+  modelId: string,
+  input: { amountPence: number; merchant: string; providerRef?: string; at?: string },
+): { approved: boolean; reason: string | null; balancePence: number } {
+  const card = cardForModel(db, modelId);
+  if (!card) throw new WalletError('This model has no card.', 'no_card', 404);
+  if (!Number.isInteger(input.amountPence) || input.amountPence <= 0) {
+    throw new WalletError('A card payment needs a positive amount.', 'bad_amount');
+  }
+
+  const result = db.transaction(() => {
+    const { cardPence } = balances(db, modelId);
+    if (card.status === 'frozen') return { approved: false, reason: 'Card frozen', balancePence: cardPence };
+    if (input.amountPence > cardPence) return { approved: false, reason: 'Insufficient balance', balancePence: cardPence };
+    insertEntry(db).run({
+      id: newId(),
+      model_id: modelId,
+      account: 'card',
+      kind: 'card_spend',
+      amount_pence: -input.amountPence,
+      status: 'settled',
+      description: input.merchant,
+      related_id: card.id,
+      available_at: null,
+      provider_ref: input.providerRef ?? null,
+      idempotency_key: input.providerRef ? `card_spend:${input.providerRef}` : null,
+      created_at: input.at ?? clock.iso(),
+    });
+    return { approved: true, reason: null, balancePence: cardPence - input.amountPence };
+  })();
+
+  notifyModel(modelId, 'card');
+  return result;
+}
+
+export interface StatementLine {
+  id: string;
+  kind: string;
+  description: string;
+  amountPence: number;
+  balancePence: number;
+  at: string;
+}
+
+export interface Statement {
+  month: string; // YYYY-MM
+  label: string;
+  openingPence: number;
+  moneyInPence: number;
+  moneyOutPence: number;
+  closingPence: number;
+  lines: StatementLine[];
+  months: Array<{ month: string; label: string }>;
+}
+
+const monthLabel = (month: string) =>
+  new Date(`${month}-01T12:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+/** A month of the expenses card, with a running balance on every line. */
+export function cardStatement(db: Db, modelId: string, month?: string): Statement {
+  const rows = db
+    .prepare(
+      `SELECT id, kind, description, amount_pence, created_at FROM wallet_entries
+        WHERE model_id = ? AND account = 'card' AND status = 'settled' AND created_at <= ?
+        ORDER BY created_at, id`,
+    )
+    .all(modelId, clock.iso()) as Array<{ id: string; kind: string; description: string; amount_pence: number; created_at: string }>;
+
+  const months = [...new Set(rows.map((r) => r.created_at.slice(0, 7)))].sort().reverse();
+  const current = clock.iso().slice(0, 7);
+  if (!months.includes(current)) months.unshift(current);
+  const chosen = month && /^\d{4}-\d{2}$/.test(month) ? month : current;
+
+  let running = 0;
+  let opening = 0;
+  let moneyIn = 0;
+  let moneyOut = 0;
+  const lines: StatementLine[] = [];
+  for (const row of rows) {
+    const rowMonth = row.created_at.slice(0, 7);
+    if (rowMonth < chosen) {
+      running += row.amount_pence;
+      opening = running;
+      continue;
+    }
+    if (rowMonth > chosen) break;
+    running += row.amount_pence;
+    if (row.amount_pence > 0) moneyIn += row.amount_pence;
+    else moneyOut += -row.amount_pence;
+    lines.push({
+      id: row.id,
+      kind: row.kind,
+      description: row.description,
+      amountPence: row.amount_pence,
+      balancePence: running,
+      at: row.created_at,
+    });
+  }
+
+  return {
+    month: chosen,
+    label: monthLabel(chosen),
+    openingPence: opening,
+    moneyInPence: moneyIn,
+    moneyOutPence: moneyOut,
+    closingPence: opening + moneyIn - moneyOut,
+    lines: lines.reverse(),
+    months: months.map((m) => ({ month: m, label: monthLabel(m) })),
+  };
 }

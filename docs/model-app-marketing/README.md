@@ -11,7 +11,7 @@ figures are fictional.
 | `screens/` | The same screens without a frame, 1170 x 2532 (iPhone 15 and 15 Pro size) |
 
 Screens: sign in, home, bookings, a booking, wallet, withdraw, withdrawal sent,
-Genesis card, documents.
+expenses card, card statement, documents.
 
 ## Regenerating
 

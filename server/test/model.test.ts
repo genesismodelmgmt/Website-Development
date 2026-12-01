@@ -144,8 +144,8 @@ describe('test account', () => {
     const { status, body } = await model.get('/api/model/overview');
     assert.equal(status, 200);
     assert.equal(body.model.displayName, 'Nadia Ellison');
-    // 1,920 + 1,200 + 360 credited and cleared, less the 1,500 withdrawal.
-    assert.equal(body.balances.availablePence, 198_000);
+    // 2,880 + 1,800 + 360 credited and cleared, less the 1,000 withdrawal.
+    assert.equal(body.balances.availablePence, 404_000);
     // Yesterday's job: credited, still inside its 24 hours.
     assert.equal(body.balances.clearingPence, 144_000);
     assert.ok(body.upcomingJobs.length >= 2);
@@ -327,5 +327,69 @@ describe('one model cannot reach another', () => {
     assert.equal((await other.get(`/api/model/jobs/${nadiaJobs[0].id}`)).status, 404);
     assert.equal((await other.get(`/api/model/documents/${nadiaDocs[0].id}/file`)).status, 404);
     assert.equal((await nadia.get(`/api/model/jobs/${nadiaJobs[0].id}`)).status, 200);
+  });
+});
+
+describe('live updates, card payments and statements', () => {
+  it('pushes a card payment to an open app the moment it happens', async () => {
+    const nadia = await new Session().login(TEST_MODEL_EMAIL, TEST_MODEL_PASSWORD);
+    const cookie = (nadia as unknown as { cookie: string }).cookie;
+    const modelId = (db.prepare(`SELECT m.id FROM models m JOIN users u ON u.id = m.user_id WHERE u.email = ?`).get(TEST_MODEL_EMAIL) as { id: string }).id;
+
+    const controller = new AbortController();
+    const stream = await fetch(`${baseUrl}/api/model/stream`, { headers: { cookie }, signal: controller.signal });
+    assert.equal(stream.status, 200);
+    assert.match(stream.headers.get('content-type') ?? '', /text\/event-stream/);
+    const reader = stream.body!.getReader();
+    const decoder = new TextDecoder();
+    let received = '';
+    const heard = (async () => {
+      while (!received.includes('event: update')) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        received += decoder.decode(value);
+      }
+    })();
+
+    const before = (await nadia.get('/api/model/card')).body.balancePence;
+    const paid = await staff.post(`/api/admin/models/${modelId}/card-payments`, { amountPence: 1250, merchant: 'Coffee, Shoreditch' });
+    assert.equal(paid.status, 201);
+    assert.equal(paid.body.balancePence, before - 1250);
+
+    await Promise.race([heard, new Promise((_, reject) => setTimeout(() => reject(new Error('no live update')), 3000))]);
+    controller.abort();
+    assert.match(received, /"kind":"card"/);
+    assert.equal((await nadia.get('/api/model/card')).body.balancePence, before - 1250);
+  });
+
+  it('declines a payment on a frozen card or beyond the balance', async () => {
+    const other = await new Session().login('other.model@example.com', PASSWORD);
+    await other.post('/api/model/card/freeze', { frozen: true });
+    let res = await staff.post(`/api/admin/models/${otherModelId}/card-payments`, { amountPence: 500, merchant: 'Taxi' });
+    assert.equal(res.status, 402);
+    assert.equal(res.body.reason, 'Card frozen');
+    await other.post('/api/model/card/freeze', { frozen: false });
+
+    res = await staff.post(`/api/admin/models/${otherModelId}/card-payments`, { amountPence: 999_999, merchant: 'Too much' });
+    assert.equal(res.status, 402);
+    assert.equal(res.body.reason, 'Insufficient balance');
+    // A client cannot push card payments.
+    assert.equal((await other.post(`/api/admin/models/${otherModelId}/card-payments`, { amountPence: 1, merchant: 'x' })).status, 403);
+  });
+
+  it('builds a monthly statement whose running balance adds up', async () => {
+    const nadia = await new Session().login(TEST_MODEL_EMAIL, TEST_MODEL_PASSWORD);
+    const first = (await nadia.get('/api/model/card/statement')).body;
+    assert.equal(first.issuer, 'Lloyds Bank');
+    assert.ok(first.statement.months.length >= 1);
+
+    for (const { month } of first.statement.months) {
+      const s = (await nadia.get(`/api/model/card/statement?month=${month}`)).body.statement;
+      assert.equal(s.closingPence, s.openingPence + s.moneyInPence - s.moneyOutPence);
+      if (s.lines.length) assert.equal(s.lines[0].balancePence, s.closingPence, 'newest line carries the closing balance');
+    }
+    const all = first.statement.months.map((m: { month: string }) => m.month).sort();
+    const last = (await nadia.get(`/api/model/card/statement?month=${all[all.length - 1]}`)).body.statement;
+    assert.equal(last.closingPence, (await nadia.get('/api/model/card')).body.balancePence);
   });
 });

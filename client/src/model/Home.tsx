@@ -1,29 +1,35 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ApiError, api } from '../api';
 import { Notice, Spinner } from '../components/ui';
 import { dayLabel, dayShort, pence } from '../format';
 import { Icon, SeeAll, Section } from './ModelLayout';
 import { Amount, EntryRow, StatusDot, jobState } from './parts';
+import { useLiveStatus, useLiveUpdates } from './live';
 import type { ModelOverview } from './types';
 
 export function useModelData<T>(path: string) {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const load = () =>
-    api
-      .get<T>(path)
-      .then((d) => {
-        setData(d);
-        setError(null);
-      })
-      .catch((err) => setError(err instanceof ApiError ? err.message : 'Could not load this screen.'));
+  const load = useCallback(
+    () =>
+      api
+        .get<T>(path)
+        .then((d) => {
+          setData(d);
+          setError(null);
+        })
+        .catch((err) => setError(err instanceof ApiError ? err.message : 'Could not load this screen.')),
+    [path],
+  );
 
   useEffect(() => {
     void load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [path]);
+  }, [load]);
+
+  // Reload the moment the server says something changed.
+  useLiveUpdates(useCallback(() => void load(), [load]));
 
   return { data, error, reload: load, setData };
 }
@@ -67,7 +73,10 @@ export function ModelHome() {
 
       {/* Balance */}
       <section className="mt-6 rounded-[26px] bg-gm-ink px-6 pb-6 pt-6 text-white">
-        <p className="text-[0.8rem] text-white/55">Available balance</p>
+        <div className="flex items-center justify-between">
+          <p className="text-[0.8rem] text-white/55">Available balance</p>
+          <LiveMark />
+        </div>
         <Amount value={balances.availablePence} className="mt-1 block text-[3.4rem] leading-none" />
 
         {balances.clearingPence > 0 && balances.nextClearingAt ? (
@@ -128,7 +137,7 @@ export function ModelHome() {
       ) : null}
 
       {card ? (
-        <Section title="Genesis card" action={<SeeAll to="/app/card" label="Manage" />}>
+        <Section title="Expenses card" action={<SeeAll to="/app/card" label="Manage" />}>
           <Link to="/app/card" className="gm-card flex items-center gap-4 p-4 transition hover:border-gm-ink">
             <div
               className="flex h-12 w-[76px] shrink-0 items-center justify-center rounded-lg"
@@ -140,7 +149,7 @@ export function ModelHome() {
             <div className="min-w-0 flex-1">
               <Amount value={balances.cardPence} className="block text-[1.6rem] leading-none" />
               <p className="mt-1 text-[0.8rem] text-gm-mute">
-                +{pence(card.weeklyTopupPence)} every week, next on {dayLabel(card.nextTopupAt)}
+                {card.issuer} · +{pence(card.weeklyTopupPence)} on {dayLabel(card.nextTopupAt)}
               </p>
             </div>
             <span className="text-gm-mute">{Icon.chevronRight}</span>
@@ -160,5 +169,19 @@ export function ModelHome() {
         )}
       </Section>
     </>
+  );
+}
+
+/** A quiet "Live" mark: green when the update stream is connected. */
+export function LiveMark({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
+  const live = useLiveStatus();
+  return (
+    <span className={`inline-flex items-center gap-1.5 text-[0.72rem] font-medium ${tone === 'dark' ? 'text-white/60' : 'text-gm-mute'}`}>
+      <span className="relative flex h-2 w-2">
+        {live ? <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" /> : null}
+        <span className={`relative inline-flex h-2 w-2 rounded-full ${live ? 'bg-emerald-400' : 'bg-gm-mute'}`} />
+      </span>
+      {live ? 'Live' : 'Connecting'}
+    </span>
   );
 }

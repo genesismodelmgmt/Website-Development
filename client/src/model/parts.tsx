@@ -26,7 +26,7 @@ export function GenesisCardFace({ card, name, compact = false }: { card: Card; n
         frozen ? 'saturate-0' : ''
       }`}
       style={{ background: 'linear-gradient(145deg, #262626 0%, #0b0b0b 55%, #000 100%)' }}
-      aria-label={`Genesis card ending ${card.last4}${frozen ? ', frozen' : ''}`}
+      aria-label={`Genesis expenses card from ${card.issuer}, ending ${card.last4}${frozen ? ', frozen' : ''}`}
     >
       <div
         className="pointer-events-none absolute inset-0"
@@ -36,14 +36,24 @@ export function GenesisCardFace({ card, name, compact = false }: { card: Card; n
       <div className={`relative flex h-full flex-col justify-between ${compact ? 'p-4' : 'p-6'}`}>
         <div className="flex items-start justify-between">
           <img src={logoWhite} alt="Genesis Model Management" className={compact ? 'h-7' : 'h-10'} draggable={false} />
-          <span className="text-white/70">{Icon.contactless}</span>
+          <div className="text-right">
+            <p className={`font-semibold tracking-[0.01em] text-white ${compact ? 'text-[0.62rem]' : 'text-[0.82rem]'}`}>
+              {card.issuer}
+            </p>
+            <p className={`mt-0.5 uppercase tracking-[0.22em] text-white/50 ${compact ? 'text-[0.4rem]' : 'text-[0.5rem]'}`}>
+              Expenses
+            </p>
+          </div>
         </div>
 
-        <div
-          className={`${compact ? 'h-6 w-8' : 'h-8 w-11'} rounded-md`}
-          style={{ background: 'linear-gradient(135deg, #e9e9e9 0%, #a9a9a9 45%, #d6d6d6 100%)' }}
-          aria-hidden
-        />
+        <div className="flex items-center gap-3">
+          <div
+            className={`${compact ? 'h-6 w-8' : 'h-8 w-11'} rounded-md`}
+            style={{ background: 'linear-gradient(135deg, #e9e9e9 0%, #a9a9a9 45%, #d6d6d6 100%)' }}
+            aria-hidden
+          />
+          <span className="text-white/60">{Icon.contactless}</span>
+        </div>
 
         <div className="flex items-end justify-between">
           <div>

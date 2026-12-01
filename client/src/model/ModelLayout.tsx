@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth';
+import { closeLive } from './live';
 import wordmark from '../assets/genesis-wordmark.png';
 
 const line = {
@@ -140,6 +141,7 @@ export function ModelLayout() {
     .join('');
 
   const handleSignOut = async () => {
+    closeLive();
     await signOut();
     navigate('/app/sign-in');
   };
@@ -147,7 +149,7 @@ export function ModelLayout() {
   return (
     <div className="gm min-h-full">
       <div className="mx-auto flex min-h-full max-w-md flex-col">
-        <header className="gm-safe-top sticky top-0 z-30 bg-gm-bg/85 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
+        <header className="gm-safe-top print:hidden sticky top-0 z-30 bg-gm-bg/85 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
           <div className="relative flex h-14 items-center justify-center px-5">
             <img src={wordmark} alt="Genesis" className="h-[17px] w-auto select-none" draggable={false} />
             <button
@@ -181,7 +183,7 @@ export function ModelLayout() {
 
         <nav
           aria-label="App sections"
-          className="gm-safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-gm-line bg-white pb-[env(safe-area-inset-bottom)]"
+          className="gm-safe-bottom print:hidden fixed inset-x-0 bottom-0 z-30 border-t border-gm-line bg-white pb-[env(safe-area-inset-bottom)]"
         >
           <ul className="mx-auto grid max-w-md grid-cols-5 px-2">
             {TABS.map((tab) => (

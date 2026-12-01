@@ -28,6 +28,7 @@ const SAFE = `.gm-safe-top{padding-top:54px!important}.gm-safe-bottom{padding-bo
   await p.click('button[type=submit]');
   await p.waitForURL(/\/app$/);
   await p.getByText('Available balance').waitFor();
+  await p.getByText('Live', { exact: true }).first().waitFor();
   await shot('02-home');
 
   await p.goto(base + '/app/bookings');
@@ -51,13 +52,21 @@ const SAFE = `.gm-safe-top{padding-top:54px!important}.gm-safe-bottom{padding-bo
 
   await p.goto(base + '/app/card');
   await p.getByText('Add to Apple Wallet').waitFor();
+  await p.getByText('Live', { exact: true }).first().waitFor();
   await shot('08-card');
+
+  const now = new Date();
+  const prev = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
+  await p.goto(base + '/app/card/statement?month=' + prev);
+  await p.getByText('Closing balance').waitFor();
+  await p.getByText('Live', { exact: true }).first().waitFor();
+  await shot('09-statement');
 
   await p.goto(base + '/app/documents');
   await p.getByText('Choose a file or take a photo').waitFor();
   await p.setInputFiles('#doc-file', { name: 'Share code letter.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n% x\n%%EOF\n'.padEnd(184000, ' ')) });
   await p.click('role=radio[name="Right to work"]');
-  await shot('09-documents');
+  await shot('10-documents');
 
   console.log('errors', JSON.stringify(errors));
   await b.close();

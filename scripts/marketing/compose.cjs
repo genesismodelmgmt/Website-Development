@@ -49,7 +49,7 @@ body{font-family:InterV,sans-serif;-webkit-font-smoothing:antialiased}
 
 const screens = [
   ['01-sign-in', true], ['02-home'], ['03-bookings'], ['04-booking'], ['05-wallet'],
-  ['06-withdraw'], ['07-sent'], ['08-card'], ['09-documents'],
+  ['06-withdraw'], ['07-sent'], ['08-card'], ['09-statement'], ['10-documents'],
 ];
 
 (async () => {
@@ -78,7 +78,7 @@ const screens = [
     <div style="position:absolute;left:150px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:600px">
       <img src="file://${path.resolve(RAW, 'logo.png')}" style="width:300px"/>
       <p style="font-family:Cormorant;font-size:76px;line-height:1.02;letter-spacing:-1.2px;margin-top:70px;color:#0d0d0d">Your bookings,<br/>your earnings,<br/>your card.</p>
-      <p style="font-size:21px;line-height:1.55;color:#555;margin-top:30px;max-width:470px">Fees in your balance within 24 hours of the job. Withdraw to your bank instantly. A Genesis card in Apple Wallet.</p>
+      <p style="font-size:21px;line-height:1.55;color:#555;margin-top:30px;max-width:470px">Fees in your balance within 24 hours of the job. Withdraw to your bank instantly. A Lloyds Bank expenses card, live to the penny.</p>
       <p style="font-size:13px;letter-spacing:4px;color:#8b8b8b;margin-top:44px;font-weight:500">THE GENESIS MODEL APP</p>
     </div>
     <div style="position:absolute;left:880px;top:118px">${phone('08-card.png', { scale: 0.92 })}</div>

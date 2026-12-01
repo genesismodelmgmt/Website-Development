@@ -10,12 +10,13 @@ createApp().listen(env.port, () => {
   console.info(`Genesis portal API listening on http://localhost:${env.port} (payments: ${env.paymentProvider})`);
 });
 
-// Balances also settle whenever a model opens the app; this sweep keeps them
-// moving (cleared earnings, weekly card top-ups) when nobody is looking.
+// Balances also settle whenever a model opens the app. This sweep runs every
+// minute, so a fee that clears or a weekly top-up reaches an open app (via the
+// live stream) within a minute of falling due.
 const sweep = () =>
   settleAll(getDb()).catch((error) => {
     // eslint-disable-next-line no-console
     console.error('[wallet] settlement sweep failed', error);
   });
 void sweep();
-setInterval(sweep, 60 * 60 * 1000).unref();
+setInterval(sweep, 60 * 1000).unref();

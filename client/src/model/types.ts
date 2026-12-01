@@ -49,6 +49,27 @@ export interface Card {
   issuedAt: string;
   nextTopupAt: string;
   appleWalletAddedAt: string | null;
+  issuer: string;
+}
+
+export interface StatementLine {
+  id: string;
+  kind: Entry['kind'];
+  description: string;
+  amountPence: number;
+  balancePence: number;
+  at: string;
+}
+
+export interface Statement {
+  month: string;
+  label: string;
+  openingPence: number;
+  moneyInPence: number;
+  moneyOutPence: number;
+  closingPence: number;
+  lines: StatementLine[];
+  months: Array<{ month: string; label: string }>;
 }
 
 export interface BankAccount {

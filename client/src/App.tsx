@@ -17,6 +17,7 @@ import { ModelDocuments } from './model/Documents';
 import { ModelHome } from './model/Home';
 import { ModelLayout } from './model/ModelLayout';
 import { ModelSignIn } from './model/ModelSignIn';
+import { ModelStatement } from './model/Statement';
 import { ModelWallet } from './model/Wallet';
 import { Register } from './pages/Register';
 import { SignIn } from './pages/SignIn';
@@ -100,6 +101,7 @@ export function App() {
             <Route path="/app/bookings/:id" element={<ModelBookingDetail />} />
             <Route path="/app/wallet" element={<ModelWallet />} />
             <Route path="/app/card" element={<ModelCard />} />
+            <Route path="/app/card/statement" element={<ModelStatement />} />
             <Route path="/app/documents" element={<ModelDocuments />} />
           </Route>
 

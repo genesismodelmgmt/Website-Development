@@ -49,8 +49,8 @@ export async function seedTestModel(db: Db): Promise<boolean> {
   );
 
   const jobs = [
-    { ref: 'GEN-M-0412', client: 'Aurelia Beauty', title: 'Autumn skincare campaign', type: 'campaign', status: 'completed', start: -40, end: -39, call: '08:00', loc: 'Studio 4, Hackney Wick', gross: 240_000, notes: null, done: -38 * DAY_MS },
-    { ref: 'GEN-M-0427', client: 'Northbank Studios', title: 'Spring ecommerce, two days', type: 'ecommerce', status: 'completed', start: -26, end: -25, call: '09:00', loc: 'Northbank Studios, Bermondsey', gross: 150_000, notes: null, done: -24 * DAY_MS },
+    { ref: 'GEN-M-0412', client: 'Aurelia Beauty', title: 'Autumn skincare campaign', type: 'campaign', status: 'completed', start: -40, end: -39, call: '08:00', loc: 'Studio 4, Hackney Wick', gross: 360_000, notes: null, done: -38 * DAY_MS },
+    { ref: 'GEN-M-0427', client: 'Northbank Studios', title: 'Spring ecommerce, two days', type: 'ecommerce', status: 'completed', start: -26, end: -25, call: '09:00', loc: 'Northbank Studios, Bermondsey', gross: 225_000, notes: null, done: -24 * DAY_MS },
     { ref: 'GEN-M-0433', client: 'Field Notes Magazine', title: 'Winter editorial', type: 'editorial', status: 'completed', start: -12, end: null, call: '10:30', loc: 'On location, Margate', gross: 45_000, notes: null, done: -11 * DAY_MS },
     { ref: 'GEN-M-0441', client: 'Halden & Rowe', title: 'Resort lookbook', type: 'ecommerce', status: 'completed', start: -1, end: null, call: '08:30', loc: 'Pell Studios, Clerkenwell', gross: 180_000, notes: null, done: -6 * HOUR_MS },
     { ref: 'GEN-M-0445', client: 'Maison Verre', title: 'Fitting for spring show', type: 'fitting', status: 'confirmed', start: 0, end: null, call: '14:00', loc: 'Maison Verre showroom, Mayfair', gross: 30_000, notes: 'Bring nude underwear and heels. Hair clean and dry.', done: null },
@@ -101,11 +101,11 @@ export async function seedTestModel(db: Db): Promise<boolean> {
   const withdrawnAt = at(-20 * DAY_MS);
   db.prepare(
     `INSERT INTO withdrawals (id, model_id, payout_account_id, amount_pence, status, provider, provider_ref, requested_at, paid_at)
-     VALUES (?, ?, ?, 150000, 'paid', ?, 'po_test_seed', ?, ?)`,
+     VALUES (?, ?, ?, 100000, 'paid', ?, 'po_test_seed', ?, ?)`,
   ).run(withdrawalId, modelId, bankId, provider.name, withdrawnAt, withdrawnAt);
   db.prepare(
     `INSERT INTO wallet_entries (id, model_id, account, kind, amount_pence, status, description, related_id, provider_ref, idempotency_key, created_at)
-     VALUES (?, ?, 'earnings', 'withdrawal', -150000, 'settled', 'Instant withdrawal to bank', ?, 'po_test_seed', ?, ?)`,
+     VALUES (?, ?, 'earnings', 'withdrawal', -100000, 'settled', 'Instant withdrawal to bank', ?, 'po_test_seed', ?, ?)`,
   ).run(newId(), modelId, withdrawalId, `withdrawal:${withdrawalId}`, withdrawnAt);
 
   // The card, issued 36 days ago: opening balance plus five weekly top-ups.
@@ -114,7 +114,10 @@ export async function seedTestModel(db: Db): Promise<boolean> {
 
   const spends = [
     { amount: 3860, text: 'Rail ticket, London Bridge to Margate', when: -12 * DAY_MS },
+    { amount: 3300, text: 'Train, London to Brighton return', when: -10 * DAY_MS },
     { amount: 2210, text: 'Pharmacy, Soho', when: -9 * DAY_MS },
+    { amount: 3250, text: 'Taxi, Mayfair', when: -4 * DAY_MS },
+    { amount: 1875, text: 'Lunch on set, Clerkenwell', when: -1 * DAY_MS - 3 * HOUR_MS },
     { amount: 1420, text: 'Taxi, Clerkenwell', when: -1 * DAY_MS },
     { amount: 845, text: 'Coffee, Clerkenwell', when: -1 * DAY_MS + HOUR_MS },
   ];
