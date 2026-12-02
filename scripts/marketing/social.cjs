@@ -179,6 +179,29 @@ function letterPage(html) {
     <div class="letter" id="text" style="position:absolute;left:92px;right:92px;top:150px;bottom:44px;display:flex;flex-direction:column;justify-content:flex-start">${html}</div>`);
 }
 
+// After the letter: the app, then the screen talent sign in on.
+function firstOptionSlide(num = '') {
+  return frame(1080, 1350, INK, `
+    <img src="${LOGO}" class="logo-light" style="position:absolute;left:96px;top:80px;width:150px"/>
+    <div style="position:absolute;left:96px;right:96px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">
+      ${num ? `<p class="label" style="color:rgba(244,243,240,.45)">${num}</p>` : `<p class="label" style="color:rgba(244,243,240,.45)">The new app for Genesis models</p>`}
+      <img src="${FO_MARK_WHITE}" style="width:560px;margin-top:44px"/>
+      <p style="font-size:30px;line-height:1.5;color:rgba(244,243,240,.72);margin-top:56px;max-width:840px">The app. From ${LIVE_DATE}, every Genesis model has their bookings, balance, documents and statements, live, in one place.</p>
+    </div>`);
+}
+
+const letterExtras = () => [
+  firstOptionSlide(),
+  frame(1080, 1350, BONE, `
+    <img src="${LOGO}" style="position:absolute;left:96px;top:80px;width:150px"/>
+    <div style="position:absolute;right:96px;top:94px">${poweredBy(false, 22)}</div>
+    <div style="position:absolute;left:96px;right:96px;top:190px">
+      <p class="serif" style="font-size:68px;line-height:1.04;color:${INK}">Sign in from ${LIVE_DATE}.</p>
+      <p style="font-size:26px;line-height:1.5;color:#4a4a47;margin-top:20px;max-width:860px">This is where every Genesis model will log in to First Option. Your invitation will come to you directly.</p>
+    </div>
+    <div style="position:absolute;left:50%;top:420px;transform:translateX(-50%) scale(1.0);transform-origin:top center">${phone('01-sign-in.png', { light: true })}</div>`),
+];
+
 // "What changes" carousel
 function textSlide(n, total, num, title, body, { dark = false } = {}) {
   const fg = dark ? '#f4f3f0' : INK, sub = dark ? 'rgba(244,243,240,.7)' : '#4a4a47';
@@ -221,13 +244,7 @@ const buildChanges = () => [
   textSlide(4, T, '03', 'An answer,<br/>every time.',
     `Think something is still owed, or something is wrong? Email ${CONTACT} with &ldquo;${SUBJECT}&rdquo; in the subject line. Every message answered within ${REPLY_TIME}.`),
   cardSlide('04', `${CARD_AMOUNT} on your card.<br/>From ${LIVE_DATE}.`, 'A Genesis expenses card for every model, ready for Apple Pay, with a weekly allowance on top.'),
-  frame(1080, 1350, INK, `
-    <img src="${LOGO}" class="logo-light" style="position:absolute;left:96px;top:80px;width:150px"/>
-    <div style="position:absolute;left:96px;right:96px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">
-      <p class="label" style="color:rgba(244,243,240,.45)">05</p>
-      <img src="${FO_MARK_WHITE}" style="width:560px;margin-top:44px"/>
-      <p style="font-size:30px;line-height:1.5;color:rgba(244,243,240,.72);margin-top:56px;max-width:840px">The app. From ${LIVE_DATE}, every Genesis model has their bookings, balance, documents and statements, live, in one place.</p>
-    </div>`),
+  firstOptionSlide('05'),
   phoneSlide(7, T, '06', `Every booking.<br/>One app.`, `Bookings, options and call times, and your balance within 24 hours of a job. First Option, from ${LIVE_DATE}.`, '02-home.png'),
   phoneSlide(8, T, '07', 'No more chasing<br/>statements.', 'No one should ever again have to email Genesis to ask what they are owed.', '09-statement.png'),
   frame(1080, 1350, INK, `
@@ -301,6 +318,10 @@ const landscape = frame(1600, 900, BONE, `
   for (let i = 0; i < letterPages.length; i++) {
     await render(letterPage(letterPages[i]), `letter-0${i + 2}.png`, { width: 1080, height: 1350 });
   }
+  const extras = letterExtras();
+  for (let i = 0; i < extras.length; i++) {
+    await render(extras[i], `letter-0${letterPages.length + 2 + i}.png`, { width: 1080, height: 1350 });
+  }
   FOOT_LABEL = 'What changes';
   const changes = buildChanges();
   for (let i = 0; i < changes.length; i++) {
@@ -314,14 +335,14 @@ const landscape = frame(1600, 900, BONE, `
   // The letter as a PDF with real, selectable text, for LinkedIn and the website.
   {
     await p.setViewportSize({ width: 1080, height: 1350 });
-    const pages = [letterCover(), ...letterPages.map((h) => letterPage(h))]
+    const pages = [letterCover(), ...letterPages.map((h) => letterPage(h)), ...letterExtras()]
       .map((html) => `<div style="width:1080px;height:1350px;page-break-after:always;break-after:page">${html}</div>`)
       .join('');
     const f = path.join(OUT, '_tmp.html');
     fs.writeFileSync(f, `<!doctype html><html><head><meta charset="utf-8"><style>@page{size:1080px 1350px;margin:0}${css}${social}</style></head><body>${pages}</body></html>`);
     await p.goto('file://' + f);
     await p.evaluate(() => document.fonts.ready);
-    await p.pdf({ path: path.join(OUT, 'open-letter.pdf'), width: '1080px', height: '1350px', printBackground: true, pageRanges: `1-${letterPages.length + 1}` });
+    await p.pdf({ path: path.join(OUT, 'open-letter.pdf'), width: '1080px', height: '1350px', printBackground: true, pageRanges: `1-${letterPages.length + 3}` });
   }
   fs.unlinkSync(path.join(OUT, '_tmp.html'));
   await b.close();

@@ -404,7 +404,7 @@ re-rendering the images.
 
 | File | Size | Use |
 | --- | --- | --- |
-| `letter-01.png`, `letter-02.png` | 1080 x 1350 | The open letter (cover and one page), as an Instagram carousel |
+| `letter-01.png` to `letter-04.png` | 1080 x 1350 | Instagram post 1: the cover, the letter, First Option, and the login screen talent will use |
 | `changes-01.png` to `changes-09.png` | 1080 x 1350 | "Putting it right": apology, payments, contact, the card (shown on its own), First Option, the app, statements, close |
 | `story-01.png` to `story-04.png` | 1080 x 1920 | Instagram and TikTok stories |
 | `landscape-1600x900.png` | 1600 x 900 | X, LinkedIn and the website |

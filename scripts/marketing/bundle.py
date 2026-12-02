@@ -26,8 +26,8 @@ def pdf_from_images(files, dst, width=1620):
 
 # ---------------------------------------------------------------- images
 ig = f'{OUT}/1-instagram'
-cp(f'{SRC}/letter-01.png', f'{ig}/post-1-open-letter/slide-1.png')
-cp(f'{SRC}/letter-02.png', f'{ig}/post-1-open-letter/slide-2.png')
+for i in range(1, 5):
+    cp(f'{SRC}/letter-0{i}.png', f'{ig}/post-1-open-letter/slide-{i}.png')
 for i in range(1, 10):
     cp(f'{SRC}/changes-0{i}.png', f'{ig}/post-2-putting-it-right/slide-{i}.png')
 for i in range(1, 5):
@@ -265,7 +265,8 @@ Day 0 (the day before)
 
 Day 1 (letter day), all within the same hour
   3. Morning: email clients (folder 5 / 3-clients.txt).
-  4. Instagram: post 1 (the open letter, 2 slides) with its caption.
+  4. Instagram: post 1 (the open letter, then First Option and the login
+     screen: 4 slides) with its caption.
      Stories 1 and 2.
   5. LinkedIn: open-letter.pdf as a document post from Steven's profile,
      then share from the company page.
@@ -283,10 +284,12 @@ Day 3 or 4
 
 FOLDERS
 
-1-instagram           Post 1 (letter), post 2 (putting it right), 4 stories,
+1-instagram           Post 1 (letter, First Option, login screen),
+                      post 2 (putting it right), 4 stories,
                       each with a caption file. Images are 3240 x 4050
                       (stories 3240 x 5760), Instagram resizes them itself.
-2-linkedin            The letter as a PDF document post, the carousel as a
+2-linkedin            The letter (with First Option and the login screen)
+                      as a PDF document post, the carousel as a
                       PDF, a link image, and both post texts.
 3-x-and-threads       Two images and the thread text.
 4-website             The letter as text, HTML and PDF, and a share image.
