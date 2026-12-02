@@ -72,7 +72,7 @@ const FO_MARK_DARK = 'file://' + path.join(ASSETS, 'firstoption-wordmark.png');
 const SIGNATURE_IMG = 'file://' + path.join(ASSETS, 'signature-steven.png');
 const LETTER_DATE = '1 December 2026';
 
-const CARD_ISSUER = 'Lloyds Bank';
+const CARD_ISSUER = process.env.CARD_ISSUER ?? 'Lloyds Bank';
 const GENESIS_WHITE = 'file://' + path.join(ASSETS, 'genesis-logo-white.png');
 
 /** The Genesis expenses card, drawn on its own (not inside a phone). */
@@ -85,7 +85,7 @@ function cardVisual(width = 820, tilt = -7) {
     <div style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.08) 46%,transparent 62%)"></div>
     <img src="${GENESIS_WHITE}" style="position:absolute;left:${56 * u}px;top:${54 * u}px;width:${250 * u}px"/>
     <div class="cardsans" style="position:absolute;right:${56 * u}px;top:${58 * u}px;text-align:right">
-      <div class="cardsans" style="font-size:${30 * u}px;font-weight:600;color:#fff;letter-spacing:.2px">${CARD_ISSUER}</div>
+      ${CARD_ISSUER ? `<div class="cardsans" style="font-size:${30 * u}px;font-weight:600;color:#fff;letter-spacing:.2px">${CARD_ISSUER}</div>` : ''}
       <div class="cardsans" style="font-size:${13 * u}px;letter-spacing:${5 * u}px;color:rgba(255,255,255,.5);margin-top:${8 * u}px">EXPENSES</div>
     </div>
     <div style="position:absolute;left:${56 * u}px;top:${222 * u}px;width:${86 * u}px;height:${64 * u}px;border-radius:${12 * u}px;background:linear-gradient(135deg,#ececec 0%,#a7a7a7 45%,#d8d8d8 100%)"></div>
@@ -310,6 +310,19 @@ const landscape = frame(1600, 900, BONE, `
     await render(stories[i], `story-0${i + 1}.png`, { width: 1080, height: 1920 });
   }
   await render(landscape, 'landscape-1600x900.png', { width: 1600, height: 900 });
+
+  // The letter as a PDF with real, selectable text, for LinkedIn and the website.
+  {
+    await p.setViewportSize({ width: 1080, height: 1350 });
+    const pages = [letterCover(), ...letterPages.map((h) => letterPage(h))]
+      .map((html) => `<div style="width:1080px;height:1350px;page-break-after:always;break-after:page">${html}</div>`)
+      .join('');
+    const f = path.join(OUT, '_tmp.html');
+    fs.writeFileSync(f, `<!doctype html><html><head><meta charset="utf-8"><style>@page{size:1080px 1350px;margin:0}${css}${social}</style></head><body>${pages}</body></html>`);
+    await p.goto('file://' + f);
+    await p.evaluate(() => document.fonts.ready);
+    await p.pdf({ path: path.join(OUT, 'open-letter.pdf'), width: '1080px', height: '1350px', printBackground: true, pageRanges: `1-${letterPages.length + 1}` });
+  }
   fs.unlinkSync(path.join(OUT, '_tmp.html'));
   await b.close();
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -371,7 +371,7 @@ For the first 48 hours, Steven replies himself. Short, calm, never defensive.
 | --- | --- |
 | "You still owe me money" | "I'm sorry. Email contact@genesismodelmgmt.co.uk with Payments in the subject, or DM us your details. I'll look at it myself today." Then do. |
 | "This is just PR" | "Fair to say. Judge it on whether the payments land." |
-| "An app doesn't fix anything" | "You're right that it doesn't on its own. Paying what's owed comes first, and that's happening now. The portal is so nobody has to chase us again." |
+| "An app doesn't fix anything" | "You're right that it doesn't on its own. Paying what's owed comes first, and that's happening now. The app is so nobody has to chase us again." |
 | Abuse, threats, or attacks on staff | Do not reply. Hide or report. |
 | Anything about the robbery, the fraud or your private life | "I'd rather not go into it. What matters is putting things right." |
 | Anything about a specific person or dispute | "I'd rather talk to you directly. Email contact@genesismodelmgmt.co.uk, Payments in the subject." |
@@ -392,7 +392,15 @@ where they are from. Post separately, a day after the letter.
 
 ---
 
-## 10. Files
+## 10. Ready to post
+
+Everything, organised by platform with paste-ready copy, is in
+`ready-to-post/` and zipped as `genesis-open-letter-ready-to-post.zip`. Start
+with `ready-to-post/00-READ-FIRST.txt`: the pre-posting checks and the order
+of release. Rebuild it with `python3 scripts/marketing/bundle.py` after
+re-rendering the images.
+
+## 11. Files
 
 | File | Size | Use |
 | --- | --- | --- |
