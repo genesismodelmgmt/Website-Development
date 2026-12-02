@@ -35,14 +35,14 @@ the day it posts.
    bank or issuer). The letter dates both the app and the card for 4
    January 2027. It does not promise withdrawals on that day; announce them
    separately when the payment provider is live.
-4. **The £1,000 card and Apple Pay, from Monday 4 January 2027.** The card
+4. **The £500 card and Apple Pay, from Monday 4 January 2027.** The card
    now has a fixed date, so a card programme with a card for every model has
    to be live that day. If it might not be, change the letter to "from
    January". A card from an issuer that supports
    Apple Pay can be added to Apple Wallet by the model straight away. Adding it
    from the portal with one tap needs a native iPhone app and approval from
    Apple and the issuer, so the letter says "which you can add to Apple Pay".
-   Agree with your accountant what the £1,000 and the weekly allowance are
+   Agree with your accountant what the £500 and the weekly allowance are
    (expenses, payment, or advance) and how they are funded.
 5. **Who gets the card.** The letter says every model on the board and every
    model who joins. Changing it to new joiners only would read as recruitment
@@ -146,9 +146,9 @@ website.
 > "Payments" in the subject line, and you will have a reply within two working
 > days.
 >
-> **£1,000, from Monday 4 January 2027.** Every Genesis model, and every model
-> who joins, will have an expenses card loaded with £1,000, which you can add
-> to Apple Pay, with a weekly allowance on top.
+> **£500, from Monday 4 January 2027.** Every Genesis model, and every model
+> who joins, will have a separate expenses card loaded with £500, which you
+> can add to Apple Pay, with a weekly allowance on top.
 >
 > **No more chasing.** From the same day, every Genesis model will have First
 > Option, a new app that shows your bookings, balance, documents and
@@ -218,7 +218,7 @@ Comments: leave on.
 >
 > Every outstanding payment paid in full, plus 25 per cent. A reply to every
 > message within two working days. From Monday 4 January, every Genesis model
-> gets a £1,000 expenses card, and First Option, the new app with every
+> gets a £500 expenses card, and First Option, the new app with every
 > booking, your balance within 24 hours of a job, and your statements and
 > documents, live.
 
@@ -235,7 +235,7 @@ Comments: leave on.
 > owed.
 >
 > Every outstanding payment has now been paid in full with 25 per cent on top,
-> and from 4 January every Genesis model will have a £1,000 expenses card.
+> and from 4 January every Genesis model will have a £500 expenses card.
 >
 > Six years of work should not be measured by a few months. Judge us on
 > whether these promises are kept.
@@ -254,7 +254,7 @@ Comments: leave on.
 1. "An open letter from our founder." (link sticker to the post)
 2. "Every outstanding payment, paid. Plus 25 per cent."
 3. "First Option. The new app for Genesis models. From Monday 4 January."
-4. "£1,000 on your card." (the Genesis card, shown on its own)
+4. "£500 on your expenses card." (the separate expenses card, shown on its own)
 
 ---
 
@@ -277,7 +277,7 @@ time where you can.
 >
 > From Monday 4 January you will have First Option, a new app with your
 > bookings, balance, documents and statements, live, and an expenses card
-> loaded with £1,000. You will get your
+> loaded with £500. You will get your
 > invitation directly.
 >
 > Tomorrow I am posting an open letter about all of this.
@@ -355,8 +355,8 @@ square for LinkedIn.
 > with "Payments" in the subject, and you'll get an answer within two working
 > days.
 >
-> From the fourth of January, every Genesis model gets an expenses card with a
-> thousand pounds on it, and First Option, a new app with your bookings,
+> From the fourth of January, every Genesis model gets a separate expenses
+> card with five hundred pounds on it, and First Option, a new app with your bookings,
 > balance, documents and statements, live, so nobody has to chase us again.
 >
 > A video doesn't rebuild trust. Keeping promises does. Hold us to it.
@@ -404,8 +404,8 @@ re-rendering the images.
 
 | File | Size | Use |
 | --- | --- | --- |
-| `letter-01.png` to `letter-04.png` | 1080 x 1350 | Instagram post 1: the cover, the letter, First Option, and the login screen talent will use |
-| `changes-01.png` to `changes-09.png` | 1080 x 1350 | "Putting it right": apology, payments, contact, the card (shown on its own), First Option, the app, statements, close |
+| `letter-01.png`, `letter-02.png` | 1080 x 1350 | Instagram post 1: the cover and the letter |
+| `changes-01.png` to `changes-09.png` | 1080 x 1350 | "Putting it right": cover, First Option, the login screen, the app, statements, payments, contact, the separate expenses card, close |
 | `story-01.png` to `story-04.png` | 1080 x 1920 | Instagram and TikTok stories |
 | `landscape-1600x900.png` | 1600 x 900 | X, LinkedIn and the website |
 

@@ -26,7 +26,7 @@ def pdf_from_images(files, dst, width=1620):
 
 # ---------------------------------------------------------------- images
 ig = f'{OUT}/1-instagram'
-for i in range(1, 5):
+for i in range(1, 3):
     cp(f'{SRC}/letter-0{i}.png', f'{ig}/post-1-open-letter/slide-{i}.png')
 for i in range(1, 10):
     cp(f'{SRC}/changes-0{i}.png', f'{ig}/post-2-putting-it-right/slide-{i}.png')
@@ -47,7 +47,7 @@ cp(f'{SRC}/open-letter.pdf', f'{web}/open-letter.pdf')
 cp(f'{SRC}/landscape-1600x900.png', f'{web}/share-image-1600x900.png')
 
 fb = f'{OUT}/6-if-lloyds-has-not-approved'
-cp(f'{NOBANK}/changes-05.png', f'{fb}/instagram-post-2-slide-5.png')
+cp(f'{NOBANK}/changes-08.png', f'{fb}/instagram-post-2-slide-8.png')
 cp(f'{NOBANK}/story-04.png', f'{fb}/instagram-story-4.png')
 pdf_from_images([f'{NOBANK}/changes-0{i}.png' for i in range(1, 10)], f'{fb}/linkedin-putting-it-right.pdf')
 
@@ -67,7 +67,7 @@ Every outstanding payment, paid. All outstanding payments have now been paid in 
 
 An answer, every time. If you believe anything is still owed to you, or anything else is wrong, email contact@genesismodelmgmt.co.uk with "Payments" in the subject line, and you will have a reply within two working days.
 
-£1,000, from Monday 4 January 2027. Every Genesis model, and every model who joins, will have an expenses card loaded with £1,000, which you can add to Apple Pay, with a weekly allowance on top.
+£500, from Monday 4 January 2027. Every Genesis model, and every model who joins, will have a separate expenses card loaded with £500, which you can add to Apple Pay, with a weekly allowance on top.
 
 No more chasing. From the same day, every Genesis model will have First Option, a new app that shows your bookings, balance, documents and statements, live, in one place.
 
@@ -85,7 +85,7 @@ write(f'{web}/open-letter.txt', LETTER)
 write(f'{web}/open-letter.html', '<!doctype html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<title>An open letter from Steven Michael-O\'Hara</title>\n</head>\n<body>\n<article>\n<h1>An open letter</h1>\n' +
       '\n'.join(
           ('<p><strong>' + para.split('. ', 1)[0] + '.</strong> ' + para.split('. ', 1)[1] + '</p>')
-          if para.startswith(('Every outstanding payment, paid.', 'An answer, every time.', '£1,000, from Monday', 'No more chasing.'))
+          if para.startswith(('Every outstanding payment, paid.', 'An answer, every time.', '£500, from Monday', 'No more chasing.'))
           else '<p>' + para.replace('\n', '<br>') + '</p>'
           for para in LETTER.strip().split('\n\n')
       ) + '\n</article>\n</body>\n</html>\n')
@@ -100,7 +100,7 @@ If you think anything is still owed, email contact@genesismodelmgmt.co.uk with "
 write(f'{ig}/post-2-putting-it-right/caption.txt', """
 What happens next at Genesis.
 
-Every outstanding payment paid in full, plus 25 per cent. A reply to every message within two working days. From Monday 4 January, every Genesis model gets a £1,000 expenses card, and First Option, the new app with every booking, your balance within 24 hours of a job, and your statements and documents, live.
+Every outstanding payment paid in full, plus 25 per cent. A reply to every message within two working days. From Monday 4 January, every Genesis model gets a £500 expenses card, and First Option, the new app with every booking, your balance within 24 hours of a job, and your statements and documents, live.
 """)
 write(f'{ig}/stories/what-to-add.txt', """
 Story 1: add a link sticker to the open letter post.
@@ -121,13 +121,13 @@ I started Genesis Model Management in 2020, at 23, in the middle of a pandemic. 
 
 We did not want to answer that with words alone. On Monday 4 January every Genesis model gets First Option, a new app with every booking, fee, payment, document and statement, live. No more emailing to ask what you are owed.
 
-Every outstanding payment has now been paid in full with 25 per cent on top, and from 4 January every Genesis model will have a £1,000 expenses card.
+Every outstanding payment has now been paid in full with 25 per cent on top, and from 4 January every Genesis model will have a £500 expenses card.
 
 Six years of work should not be measured by a few months. Judge us on whether these promises are kept.
 
 ---- Post 2 (with putting-it-right.pdf, two or three days later) ----
 
-What happens next at Genesis: every outstanding payment paid in full, plus 25 per cent; a reply to every message within two working days; and from Monday 4 January, a £1,000 expenses card and First Option, the new app, for every Genesis model.
+What happens next at Genesis: every outstanding payment paid in full, plus 25 per cent; a reply to every message within two working days; and from Monday 4 January, a £500 expenses card and First Option, the new app, for every Genesis model.
 """)
 write(f'{x}/post.txt', """
 Post as a thread from the Genesis account, the same hour as Instagram.
@@ -144,8 +144,9 @@ write(f'{web}/how-to-publish.txt', """
 Add the letter as a page on genesismodelmgmt.co.uk, for example /open-letter, using the text in open-letter.txt (or open-letter.html), with open-letter.pdf as a download and share-image-1600x900.png as the social sharing image. Link to that page from the Instagram bio and from the LinkedIn and X posts.
 """)
 
+cp('/tmp/claude-0/raw2/01-sign-in.png', f'{OUT}/5-messages-and-video/1-models-login-screen.png')
 write(f'{OUT}/5-messages-and-video/1-models-and-bookers.txt', """
-Send BEFORE anything is public, from Steven, by email and WhatsApp, one at a time where you can. Fill in the parts in square brackets for each person.
+Send BEFORE anything is public, from Steven, by email and WhatsApp, one at a time where you can. Fill in the parts in square brackets for each person. Attach 1-models-login-screen.png: models see the app privately before anyone else does.
 
 Hi [first name],
 
@@ -155,7 +156,7 @@ I have not been there over the last few months, and you have felt it: slow repli
 
 [If they were owed money:] Genesis owed you [amount] for [jobs]. With 25 per cent on top for the delay, we have paid you [total], which reached your account on [date]. If anything about that figure looks wrong, reply to this and I will look at it myself.
 
-From Monday 4 January you will have First Option, a new app with your bookings, balance, documents and statements, live, and an expenses card loaded with £1,000. You will get your invitation directly.
+From Monday 4 January you will have First Option, a new app with your bookings, balance, documents and statements, live (the login screen is attached), and a separate expenses card loaded with £500. You will get your invitation directly.
 
 Tomorrow I am posting an open letter about all of this.
 
@@ -205,7 +206,7 @@ Some of what's been said has hurt, especially from people I gave a platform to. 
 
 So, first: every outstanding payment has now been paid in full, with twenty-five per cent on top. If you think anything's still owed, email us with "Payments" in the subject, and you'll get an answer within two working days.
 
-From the fourth of January, every Genesis model gets an expenses card with a thousand pounds on it, and First Option, a new app with your bookings, balance, documents and statements, live, so nobody has to chase us again.
+From the fourth of January, every Genesis model gets a separate expenses card with five hundred pounds on it, and First Option, a new app with your bookings, balance, documents and statements, live, so nobody has to chase us again.
 
 A video doesn't rebuild trust. Keeping promises does. Hold us to it.
 """)
@@ -243,17 +244,17 @@ BEFORE YOU POST: every line below must be true on the day.
     Keep a record of each payment and its date.
 [ ] Someone named owns contact@genesismodelmgmt.co.uk and replies to every
     "Payments" email within two working days.
-[ ] First Option and the £1,000 cards will genuinely be live on Monday
+[ ] First Option and the £500 cards will genuinely be live on Monday
     4 January 2027 (card programme, a card for every model, Apple Pay).
     If not, change the date before posting.
 [ ] Lloyds Bank has agreed IN WRITING to the card programme and to its name in
     Genesis marketing. If not, use the images in folder 6 instead of
-    Instagram post 2 slide 5, story 4 and the LinkedIn putting-it-right.pdf.
+    Instagram post 2 slide 8, story 4 and the LinkedIn putting-it-right.pdf.
 [ ] The fraud has been reported (Action Fraud or police, and the bank), with
     the crime reference to hand. Ready answer: "It has been reported and is
     being dealt with. It does not change what anyone is owed, and everyone has
     been paid." If personal data was exposed, the ICO has been told.
-[ ] The accountant has agreed what the £1,000 and the weekly allowance are
+[ ] The accountant has agreed what the £500 and the weekly allowance are
     (expenses, payment or advance) and how they are funded.
 
 ORDER OF RELEASE
@@ -265,8 +266,8 @@ Day 0 (the day before)
 
 Day 1 (letter day), all within the same hour
   3. Morning: email clients (folder 5 / 3-clients.txt).
-  4. Instagram: post 1 (the open letter, then First Option and the login
-     screen: 4 slides) with its caption.
+  4. Instagram: post 1 (the open letter: cover and letter, 2 slides) with its
+     caption.
      Stories 1 and 2.
   5. LinkedIn: open-letter.pdf as a document post from Steven's profile,
      then share from the company page.
@@ -278,18 +279,17 @@ Day 1 and 2
   9. Steven replies to comments himself (folder 5 / 5-replying-to-comments.txt).
 
 Day 3 or 4
-  10. Instagram: post 2 (Putting it right, 9 slides) with its caption.
-      Stories 3 and 4.
+  10. Instagram: post 2 (Putting it right, 9 slides: First Option and the
+      login screen first) with its caption. Stories 3 and 4.
   11. LinkedIn: putting-it-right.pdf with post 2 text.
 
 FOLDERS
 
-1-instagram           Post 1 (letter, First Option, login screen),
-                      post 2 (putting it right), 4 stories,
+1-instagram           Post 1 (the letter), post 2 (First Option, the login
+                      screen, the app, payments, contact, the card), 4 stories,
                       each with a caption file. Images are 3240 x 4050
                       (stories 3240 x 5760), Instagram resizes them itself.
-2-linkedin            The letter (with First Option and the login screen)
-                      as a PDF document post, the carousel as a
+2-linkedin            The letter as a PDF document post, the carousel as a
                       PDF, a link image, and both post texts.
 3-x-and-threads       Two images and the thread text.
 4-website             The letter as text, HTML and PDF, and a share image.

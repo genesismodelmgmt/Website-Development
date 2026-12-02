@@ -61,7 +61,7 @@ const ROLE = 'Founder and CEO, Genesis Model Management';
 const COMPENSATION = '25&nbsp;per&nbsp;cent';
 const LIVE_DATE = 'Monday&nbsp;4&nbsp;January';
 const LIVE_DATE_FULL = 'Monday 4&nbsp;January&nbsp;2027';
-const CARD_AMOUNT = '&pound;1,000';
+const CARD_AMOUNT = '&pound;500';
 
 const LOGO = 'file://' + path.resolve(RAW, 'logo.png');
 const ASSETS = path.resolve(__dirname, '..', '..', 'client', 'src', 'assets');
@@ -75,23 +75,27 @@ const LETTER_DATE = '1 December 2026';
 const CARD_ISSUER = process.env.CARD_ISSUER ?? 'Lloyds Bank';
 const GENESIS_WHITE = 'file://' + path.join(ASSETS, 'genesis-logo-white.png');
 
-/** The Genesis expenses card, drawn on its own (not inside a phone). */
+/**
+ * The expenses card, drawn on its own: a separate business expenses card in
+ * graphite, with the issuer, the company name printed as a business card
+ * carries it, and no Genesis logo.
+ */
 function cardVisual(width = 820, tilt = -7) {
   const h = Math.round(width / 1.586);
   const u = width / 820; // scale unit
   return `<div style="position:relative;width:${width}px;height:${h}px;transform:rotate(${tilt}deg);border-radius:${36 * u}px;overflow:hidden;
-      background:linear-gradient(145deg,#2b2b2b 0%,#0c0c0c 52%,#000 100%);
-      box-shadow:0 ${60 * u}px ${90 * u}px -${40 * u}px rgba(0,0,0,.55),0 ${18 * u}px ${30 * u}px -${18 * u}px rgba(0,0,0,.4),inset 0 0 0 ${1.5 * u}px rgba(255,255,255,.08)">
-    <div style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.08) 46%,transparent 62%)"></div>
-    <img src="${GENESIS_WHITE}" style="position:absolute;left:${56 * u}px;top:${54 * u}px;width:${250 * u}px"/>
-    <div class="cardsans" style="position:absolute;right:${56 * u}px;top:${58 * u}px;text-align:right">
-      ${CARD_ISSUER ? `<div class="cardsans" style="font-size:${30 * u}px;font-weight:600;color:#fff;letter-spacing:.2px">${CARD_ISSUER}</div>` : ''}
-      <div class="cardsans" style="font-size:${13 * u}px;letter-spacing:${5 * u}px;color:rgba(255,255,255,.5);margin-top:${8 * u}px">EXPENSES</div>
+      background:linear-gradient(150deg,#4a4e55 0%,#2a2d32 48%,#17191c 100%);
+      box-shadow:0 ${60 * u}px ${90 * u}px -${40 * u}px rgba(0,0,0,.5),0 ${18 * u}px ${30 * u}px -${18 * u}px rgba(0,0,0,.35),inset 0 0 0 ${1.5 * u}px rgba(255,255,255,.1)">
+    <div style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.10) 45%,transparent 62%)"></div>
+    <div class="cardsans" style="position:absolute;left:${56 * u}px;top:${54 * u}px">
+      ${CARD_ISSUER ? `<div class="cardsans" style="font-size:${36 * u}px;font-weight:600;color:#fff;letter-spacing:.2px">${CARD_ISSUER}</div>` : ''}
     </div>
-    <div style="position:absolute;left:${56 * u}px;top:${222 * u}px;width:${86 * u}px;height:${64 * u}px;border-radius:${12 * u}px;background:linear-gradient(135deg,#ececec 0%,#a7a7a7 45%,#d8d8d8 100%)"></div>
-    <svg viewBox="0 0 24 24" style="position:absolute;left:${158 * u}px;top:${232 * u}px;width:${44 * u}px;height:${44 * u}px" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.4" stroke-linecap="round"><path d="M8 8.5a5 5 0 0 1 0 7M11.25 6.25a8.25 8.25 0 0 1 0 11.5M14.5 4a11.5 11.5 0 0 1 0 16"/></svg>
-    <div class="cardsans" style="position:absolute;left:${56 * u}px;bottom:${58 * u}px;font-size:${34 * u}px;letter-spacing:${6 * u}px;color:rgba(255,255,255,.92)">&bull;&bull;&bull;&bull;&nbsp;&nbsp;&bull;&bull;&bull;&bull;&nbsp;&nbsp;&bull;&bull;&bull;&bull;&nbsp;&nbsp;2027</div>
-    <div class="cardsans" style="position:absolute;right:${56 * u}px;bottom:${50 * u}px;font-size:${58 * u}px;font-weight:800;font-style:italic;color:#fff;letter-spacing:-1px">VISA</div>
+    <div class="cardsans" style="position:absolute;right:${56 * u}px;top:${64 * u}px;font-size:${14 * u}px;letter-spacing:${5 * u}px;color:rgba(255,255,255,.6)">BUSINESS EXPENSES</div>
+    <div style="position:absolute;left:${56 * u}px;top:${190 * u}px;width:${86 * u}px;height:${64 * u}px;border-radius:${12 * u}px;background:linear-gradient(135deg,#f0e2b6 0%,#c9ae6a 45%,#e8d39a 100%)"></div>
+    <svg viewBox="0 0 24 24" style="position:absolute;left:${158 * u}px;top:${200 * u}px;width:${44 * u}px;height:${44 * u}px" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.4" stroke-linecap="round"><path d="M8 8.5a5 5 0 0 1 0 7M11.25 6.25a8.25 8.25 0 0 1 0 11.5M14.5 4a11.5 11.5 0 0 1 0 16"/></svg>
+    <div class="cardsans" style="position:absolute;left:${56 * u}px;top:${300 * u}px;font-size:${34 * u}px;letter-spacing:${6 * u}px;color:rgba(255,255,255,.92)">&bull;&bull;&bull;&bull;&nbsp;&nbsp;&bull;&bull;&bull;&bull;&nbsp;&nbsp;&bull;&bull;&bull;&bull;&nbsp;&nbsp;2027</div>
+    <div class="cardsans" style="position:absolute;left:${56 * u}px;bottom:${54 * u}px;font-size:${16 * u}px;letter-spacing:${3.5 * u}px;color:rgba(255,255,255,.78)">GENESIS MODEL MANAGEMENT LTD</div>
+    <div class="cardsans" style="position:absolute;right:${56 * u}px;bottom:${44 * u}px;font-size:${58 * u}px;font-weight:800;font-style:italic;color:#fff;letter-spacing:-1px">VISA</div>
   </div>`;
 }
 
@@ -121,7 +125,7 @@ const social = `
 .serif{font-family:Cormorant;font-weight:500;letter-spacing:-0.012em;font-variant-numeric:lining-nums}
 .label{font-size:17px;letter-spacing:5px;text-transform:uppercase;font-weight:500}
 .logo-dark{filter:none}.logo-light{filter:invert(1)}
-.letter p{font-size:21.5px;line-height:1.42;color:#111;margin:0 0 11px;text-align:center;hyphens:none}
+.letter p{font-size:21.5px;line-height:1.42;color:#111;margin:0 0 10px;text-align:center;hyphens:none}
 .letter b{font-weight:700}
 .letter .date{text-align:center;margin-bottom:18px;color:#333}
 .letter .salute{text-align:center;margin-bottom:14px}
@@ -151,7 +155,7 @@ const letterPages = [
    <p>I will also be honest about how the past few weeks have felt. Some of the hardest words have come from people I gave a platform and opportunities to when few others would. That has hurt. But a failure of absence is not a failure of character, and it can be put right. It will be.</p>
    <p><b>Every outstanding payment, paid.</b> All outstanding payments have now been paid in full, with an additional ${COMPENSATION} on top as compensation for the delay.</p>
    <p><b>An answer, every time.</b> If you believe anything is still owed to you, or anything else is wrong, email ${CONTACT} with &ldquo;${SUBJECT}&rdquo; in the subject line, and you will have a reply within ${REPLY_TIME}.</p>
-   <p><b>${CARD_AMOUNT}, from ${LIVE_DATE_FULL}.</b> Every Genesis model, and every model who joins, will have an expenses card loaded with ${CARD_AMOUNT}, which you can add to Apple Pay, with a weekly allowance on top.</p>
+   <p><b>${CARD_AMOUNT}, from ${LIVE_DATE_FULL}.</b> Every Genesis model, and every model who joins, will have a separate expenses card loaded with ${CARD_AMOUNT}, which you can add to Apple Pay, with a weekly allowance&nbsp;on&nbsp;top.</p>
    <p><b>No more chasing.</b> From the same day, every Genesis model will have First Option, a new app that shows your bookings, balance, documents and statements, live, in one place.</p>
    <p>Six years of work should not be measured by a few months, and nor should the promises in this letter. Judge us on whether they are kept.</p>
    <p>To everyone who has stood with Genesis, and to everyone who spoke up when we fell short: thank you.</p>
@@ -190,17 +194,17 @@ function firstOptionSlide(num = '') {
     </div>`);
 }
 
-const letterExtras = () => [
-  firstOptionSlide(),
-  frame(1080, 1350, BONE, `
+function loginSlide(num) {
+  return frame(1080, 1350, BONE, `
     <img src="${LOGO}" style="position:absolute;left:96px;top:80px;width:150px"/>
     <div style="position:absolute;right:96px;top:94px">${poweredBy(false, 22)}</div>
     <div style="position:absolute;left:96px;right:96px;top:190px">
-      <p class="serif" style="font-size:68px;line-height:1.04;color:${INK}">Sign in from ${LIVE_DATE}.</p>
+      <p class="label" style="color:#9a9a96">${num}</p>
+      <p class="serif" style="font-size:68px;line-height:1.04;color:${INK};margin-top:22px">Sign in from ${LIVE_DATE}.</p>
       <p style="font-size:26px;line-height:1.5;color:#4a4a47;margin-top:20px;max-width:860px">This is where every Genesis model will log in to First Option. Your invitation will come to you directly.</p>
     </div>
-    <div style="position:absolute;left:50%;top:420px;transform:translateX(-50%) scale(1.0);transform-origin:top center">${phone('01-sign-in.png', { light: true })}</div>`),
-];
+    <div style="position:absolute;left:50%;top:470px;transform:translateX(-50%) scale(0.95);transform-origin:top center">${phone('01-sign-in.png', { light: true })}</div>`);
+}
 
 // "What changes" carousel
 function textSlide(n, total, num, title, body, { dark = false } = {}) {
@@ -237,16 +241,15 @@ const buildChanges = () => [
       <p class="serif" style="font-size:118px;line-height:1;margin-top:130px">Putting it right.</p>
       <p class="serif" style="font-size:40px;line-height:1.3;color:rgba(244,243,240,.75);margin-top:40px">What happens next at Genesis.</p>
     </div>`),
-  textSlide(2, T, '01', 'We let you down.',
-    'Messages and emails went unanswered. Payments arrived late. Changes that affected you were not explained to you. That is on me, and I am sorry.<br/><br/><span style="font-size:34px;color:#161616">Steven Michael-O&rsquo;Hara</span>'),
-  textSlide(3, T, '02', `Every payment, paid.<br/>Plus ${COMPENSATION}.`,
+  firstOptionSlide('01'),
+  loginSlide('02'),
+  phoneSlide(4, T, '03', `Every booking.<br/>One app.`, `Bookings, options and call times, and your balance within 24 hours of a job.`, '02-home.png'),
+  phoneSlide(5, T, '04', 'No more chasing<br/>statements.', 'No one should ever again have to email Genesis to ask what they are owed.', '09-statement.png'),
+  textSlide(6, T, '05', `Every payment, paid.<br/>Plus ${COMPENSATION}.`,
     `All outstanding payments have now been paid in full, with ${COMPENSATION} on top as compensation for the delay.`),
-  textSlide(4, T, '03', 'An answer,<br/>every time.',
+  textSlide(7, T, '06', 'An answer,<br/>every time.',
     `Think something is still owed, or something is wrong? Email ${CONTACT} with &ldquo;${SUBJECT}&rdquo; in the subject line. Every message answered within ${REPLY_TIME}.`),
-  cardSlide('04', `${CARD_AMOUNT} on your card.<br/>From ${LIVE_DATE}.`, 'A Genesis expenses card for every model, ready for Apple Pay, with a weekly allowance on top.'),
-  firstOptionSlide('05'),
-  phoneSlide(7, T, '06', `Every booking.<br/>One app.`, `Bookings, options and call times, and your balance within 24 hours of a job. First Option, from ${LIVE_DATE}.`, '02-home.png'),
-  phoneSlide(8, T, '07', 'No more chasing<br/>statements.', 'No one should ever again have to email Genesis to ask what they are owed.', '09-statement.png'),
+  cardSlide('07', `${CARD_AMOUNT} on your<br/>expenses card.`, `A separate business expenses card for every Genesis model, from ${LIVE_DATE}. Ready for Apple Pay, with a weekly allowance on top.`),
   frame(1080, 1350, INK, `
     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f4f3f0;padding:0 110px">
       <p class="serif" style="font-size:88px;line-height:1.06">Trust is rebuilt<br/>when promises are kept.</p>
@@ -275,13 +278,13 @@ const stories = [
   story(BONE, `<div style="position:absolute;left:110px;right:110px;top:230px">
       <p class="label" style="color:#9a9a96">The new app for Genesis models</p>
       <img src="${FO_MARK_DARK}" style="width:600px;margin-top:40px"/>
-      <p style="font-size:32px;line-height:1.5;color:#4a4a47;margin-top:38px">Your bookings, balance and documents, live, in one place. From ${LIVE_DATE}.</p></div>
-    <div style="position:absolute;left:50%;top:820px;transform:translateX(-50%)">${phone('02-home.png', { scale: 1.22 })}</div>`),
+      <p style="font-size:32px;line-height:1.5;color:#4a4a47;margin-top:38px">Your bookings, balance and documents, live, in one place. Sign in from ${LIVE_DATE}.</p></div>
+    <div style="position:absolute;left:50%;top:760px;transform:translateX(-50%) scale(1.22);transform-origin:top center">${phone('01-sign-in.png', { light: true })}</div>`),
   story(BONE, `<div style="position:absolute;left:110px;right:110px;top:230px">
       <p class="label" style="color:#9a9a96">For every Genesis model</p>
-      <p class="serif" style="font-size:104px;line-height:1.02;color:${INK};margin-top:26px">${CARD_AMOUNT} on your card.</p>
-      <p style="font-size:32px;line-height:1.5;color:#4a4a47;margin-top:30px">From ${LIVE_DATE}. Ready for Apple Pay, with a weekly allowance on top.</p></div>
-    <div style="position:absolute;left:0;right:0;top:820px;display:flex;justify-content:center">${cardVisual(860, -8)}</div>`),
+      <p class="serif" style="font-size:104px;line-height:1.02;color:${INK};margin-top:26px">${CARD_AMOUNT} on your expenses card.</p>
+      <p style="font-size:32px;line-height:1.5;color:#4a4a47;margin-top:30px">A separate business expenses card, from ${LIVE_DATE}. Ready for Apple Pay, with a weekly allowance on top.</p></div>
+    <div style="position:absolute;left:0;right:0;top:900px;display:flex;justify-content:center">${cardVisual(860, -8)}</div>`),
 ];
 
 const landscape = frame(1600, 900, BONE, `
@@ -318,10 +321,6 @@ const landscape = frame(1600, 900, BONE, `
   for (let i = 0; i < letterPages.length; i++) {
     await render(letterPage(letterPages[i]), `letter-0${i + 2}.png`, { width: 1080, height: 1350 });
   }
-  const extras = letterExtras();
-  for (let i = 0; i < extras.length; i++) {
-    await render(extras[i], `letter-0${letterPages.length + 2 + i}.png`, { width: 1080, height: 1350 });
-  }
   FOOT_LABEL = 'What changes';
   const changes = buildChanges();
   for (let i = 0; i < changes.length; i++) {
@@ -335,14 +334,14 @@ const landscape = frame(1600, 900, BONE, `
   // The letter as a PDF with real, selectable text, for LinkedIn and the website.
   {
     await p.setViewportSize({ width: 1080, height: 1350 });
-    const pages = [letterCover(), ...letterPages.map((h) => letterPage(h)), ...letterExtras()]
+    const pages = [letterCover(), ...letterPages.map((h) => letterPage(h))]
       .map((html) => `<div style="width:1080px;height:1350px;page-break-after:always;break-after:page">${html}</div>`)
       .join('');
     const f = path.join(OUT, '_tmp.html');
     fs.writeFileSync(f, `<!doctype html><html><head><meta charset="utf-8"><style>@page{size:1080px 1350px;margin:0}${css}${social}</style></head><body>${pages}</body></html>`);
     await p.goto('file://' + f);
     await p.evaluate(() => document.fonts.ready);
-    await p.pdf({ path: path.join(OUT, 'open-letter.pdf'), width: '1080px', height: '1350px', printBackground: true, pageRanges: `1-${letterPages.length + 3}` });
+    await p.pdf({ path: path.join(OUT, 'open-letter.pdf'), width: '1080px', height: '1350px', printBackground: true, pageRanges: `1-${letterPages.length + 1}` });
   }
   fs.unlinkSync(path.join(OUT, '_tmp.html'));
   await b.close();
