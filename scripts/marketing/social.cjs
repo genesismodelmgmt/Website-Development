@@ -72,6 +72,40 @@ const FO_MARK_DARK = 'file://' + path.join(ASSETS, 'firstoption-wordmark.png');
 const SIGNATURE_IMG = 'file://' + path.join(ASSETS, 'signature-steven.png');
 const LETTER_DATE = '1 December 2026';
 
+const CARD_ISSUER = 'Lloyds Bank';
+const GENESIS_WHITE = 'file://' + path.join(ASSETS, 'genesis-logo-white.png');
+
+/** The Genesis expenses card, drawn on its own (not inside a phone). */
+function cardVisual(width = 820, tilt = -7) {
+  const h = Math.round(width / 1.586);
+  const u = width / 820; // scale unit
+  return `<div style="position:relative;width:${width}px;height:${h}px;transform:rotate(${tilt}deg);border-radius:${36 * u}px;overflow:hidden;
+      background:linear-gradient(145deg,#2b2b2b 0%,#0c0c0c 52%,#000 100%);
+      box-shadow:0 ${60 * u}px ${90 * u}px -${40 * u}px rgba(0,0,0,.55),0 ${18 * u}px ${30 * u}px -${18 * u}px rgba(0,0,0,.4),inset 0 0 0 ${1.5 * u}px rgba(255,255,255,.08)">
+    <div style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.08) 46%,transparent 62%)"></div>
+    <img src="${GENESIS_WHITE}" style="position:absolute;left:${56 * u}px;top:${54 * u}px;width:${250 * u}px"/>
+    <div class="cardsans" style="position:absolute;right:${56 * u}px;top:${58 * u}px;text-align:right">
+      <div class="cardsans" style="font-size:${30 * u}px;font-weight:600;color:#fff;letter-spacing:.2px">${CARD_ISSUER}</div>
+      <div class="cardsans" style="font-size:${13 * u}px;letter-spacing:${5 * u}px;color:rgba(255,255,255,.5);margin-top:${8 * u}px">EXPENSES</div>
+    </div>
+    <div style="position:absolute;left:${56 * u}px;top:${222 * u}px;width:${86 * u}px;height:${64 * u}px;border-radius:${12 * u}px;background:linear-gradient(135deg,#ececec 0%,#a7a7a7 45%,#d8d8d8 100%)"></div>
+    <svg viewBox="0 0 24 24" style="position:absolute;left:${158 * u}px;top:${232 * u}px;width:${44 * u}px;height:${44 * u}px" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.4" stroke-linecap="round"><path d="M8 8.5a5 5 0 0 1 0 7M11.25 6.25a8.25 8.25 0 0 1 0 11.5M14.5 4a11.5 11.5 0 0 1 0 16"/></svg>
+    <div class="cardsans" style="position:absolute;left:${56 * u}px;bottom:${58 * u}px;font-size:${34 * u}px;letter-spacing:${6 * u}px;color:rgba(255,255,255,.92)">&bull;&bull;&bull;&bull;&nbsp;&nbsp;&bull;&bull;&bull;&bull;&nbsp;&nbsp;&bull;&bull;&bull;&bull;&nbsp;&nbsp;2027</div>
+    <div class="cardsans" style="position:absolute;right:${56 * u}px;bottom:${50 * u}px;font-size:${58 * u}px;font-weight:800;font-style:italic;color:#fff;letter-spacing:-1px">VISA</div>
+  </div>`;
+}
+
+function cardSlide(num, title, body) {
+  return frame(1080, 1350, BONE, `
+    <img src="${LOGO}" style="position:absolute;left:96px;top:80px;width:150px"/>
+    <div style="position:absolute;left:96px;right:96px;top:190px">
+      <p class="label" style="color:#9a9a96">${num}</p>
+      <p class="serif" style="font-size:72px;line-height:1.04;color:${INK};margin-top:22px">${title}</p>
+      <p style="font-size:26px;line-height:1.5;color:#4a4a47;margin-top:24px;max-width:860px">${body}</p>
+    </div>
+    <div style="position:absolute;left:0;right:0;top:660px;display:flex;justify-content:center">${cardVisual(800, -7)}</div>`);
+}
+
 function poweredBy(dark, height = 26) {
   const c = dark ? 'rgba(244,243,240,.5)' : '#9a9a96';
   return `<span style="display:inline-flex;align-items:center;gap:14px"><span style="font-size:15px;letter-spacing:4px;text-transform:uppercase;color:${c}">Powered by</span><img src="${dark ? FO_MARK_WHITE : FO_MARK_DARK}" style="height:${height}px"/></span>`;
@@ -80,6 +114,7 @@ const BONE = '#f4f3f0', INK = '#0d0d0d';
 
 const social = `
 .slide, .slide p, .slide span, .slide div, .slide b{font-family:'Times New Roman','Liberation Serif',Times,serif !important}
+.slide .cardsans{font-family:'InterV','Inter',Helvetica,Arial,sans-serif !important}
 .serif{font-weight:400 !important;letter-spacing:-0.01em !important}
 .label{letter-spacing:4px !important}
 .slide{position:relative;overflow:hidden}
@@ -117,7 +152,7 @@ const letterPages = [
    <p><b>Every outstanding payment, paid.</b> All outstanding payments have now been paid in full, with an additional ${COMPENSATION} on top as compensation for the delay.</p>
    <p><b>An answer, every time.</b> If you believe anything is still owed to you, or anything else is wrong, email ${CONTACT} with &ldquo;${SUBJECT}&rdquo; in the subject line, and you will have a reply within ${REPLY_TIME}.</p>
    <p><b>${CARD_AMOUNT}, from ${LIVE_DATE_FULL}.</b> Every Genesis model, and every model who joins, will have an expenses card loaded with ${CARD_AMOUNT}, which you can add to Apple Pay, with a weekly allowance on top.</p>
-   <p><b>No more chasing.</b> From the same day, the Genesis bookings portal, powered by First Option, our own agency system, will show every model their bookings, balance, documents and statements, live.</p>
+   <p><b>No more chasing.</b> From the same day, every Genesis model will have First Option, a new app that shows your bookings, balance, documents and statements, live, in one place.</p>
    <p>Six years of work should not be measured by a few months, and nor should the promises in this letter. Judge us on whether they are kept.</p>
    <p>To everyone who has stood with Genesis, and to everyone who spoke up when we fell short: thank you.</p>
    <p class="close">With gratitude,</p>
@@ -185,15 +220,15 @@ const buildChanges = () => [
     `All outstanding payments have now been paid in full, with ${COMPENSATION} on top as compensation for the delay.`),
   textSlide(4, T, '03', 'An answer,<br/>every time.',
     `Think something is still owed, or something is wrong? Email ${CONTACT} with &ldquo;${SUBJECT}&rdquo; in the subject line. Every message answered within ${REPLY_TIME}.`),
-  phoneSlide(5, T, '04', `${CARD_AMOUNT} on your card.<br/>From ${LIVE_DATE}.`, 'An expenses card for every Genesis model, ready for Apple Pay, with a weekly allowance on top.', '08-card.png'),
+  cardSlide('04', `${CARD_AMOUNT} on your card.<br/>From ${LIVE_DATE}.`, 'A Genesis expenses card for every model, ready for Apple Pay, with a weekly allowance on top.'),
   frame(1080, 1350, INK, `
     <img src="${LOGO}" class="logo-light" style="position:absolute;left:96px;top:80px;width:150px"/>
     <div style="position:absolute;left:96px;right:96px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">
       <p class="label" style="color:rgba(244,243,240,.45)">05</p>
-      <img src="${FO_WHITE}" style="width:560px;margin-top:40px"/>
-      <p style="font-size:30px;line-height:1.5;color:rgba(244,243,240,.72);margin-top:56px;max-width:840px">The agency system we have built ourselves. Every booking, fee and payment at Genesis now lives in First Option, live.</p>
+      <img src="${FO_MARK_WHITE}" style="width:560px;margin-top:44px"/>
+      <p style="font-size:30px;line-height:1.5;color:rgba(244,243,240,.72);margin-top:56px;max-width:840px">The app. From ${LIVE_DATE}, every Genesis model has their bookings, balance, documents and statements, live, in one place.</p>
     </div>`),
-  phoneSlide(7, T, '06', `The bookings portal.<br/>From ${LIVE_DATE}.`, 'Every booking, your balance within 24 hours of a job, documents and statements, live. Powered by First Option.', '02-home.png'),
+  phoneSlide(7, T, '06', `Every booking.<br/>One app.`, `Bookings, options and call times, and your balance within 24 hours of a job. First Option, from ${LIVE_DATE}.`, '02-home.png'),
   phoneSlide(8, T, '07', 'No more chasing<br/>statements.', 'No one should ever again have to email Genesis to ask what they are owed.', '09-statement.png'),
   frame(1080, 1350, INK, `
     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f4f3f0;padding:0 110px">
@@ -221,16 +256,15 @@ const stories = [
       <p class="serif" style="font-size:104px;line-height:1.02;color:${INK};margin-top:30px">Every outstanding payment, paid. Plus ${COMPENSATION}.</p>
       <p style="font-size:32px;line-height:1.5;color:#4a4a47;margin-top:48px">Think something is still owed? Email ${CONTACT}, &ldquo;${SUBJECT}&rdquo; in the subject line.</p></div>`),
   story(BONE, `<div style="position:absolute;left:110px;right:110px;top:230px">
-      <p class="label" style="color:#9a9a96">The Genesis bookings portal</p>
-      <p class="serif" style="font-size:96px;line-height:1.02;color:${INK};margin-top:26px">From ${LIVE_DATE}.</p>
-      <p style="font-size:30px;line-height:1.5;color:#4a4a47;margin-top:30px">Your bookings, balance and documents, in one place.</p>
-      <div style="margin-top:34px">${poweredBy(false, 30)}</div></div>
+      <p class="label" style="color:#9a9a96">The new app for Genesis models</p>
+      <img src="${FO_MARK_DARK}" style="width:600px;margin-top:40px"/>
+      <p style="font-size:32px;line-height:1.5;color:#4a4a47;margin-top:38px">Your bookings, balance and documents, live, in one place. From ${LIVE_DATE}.</p></div>
     <div style="position:absolute;left:50%;top:820px;transform:translateX(-50%)">${phone('02-home.png', { scale: 1.22 })}</div>`),
   story(BONE, `<div style="position:absolute;left:110px;right:110px;top:230px">
       <p class="label" style="color:#9a9a96">For every Genesis model</p>
-      <p class="serif" style="font-size:96px;line-height:1.02;color:${INK};margin-top:26px">${CARD_AMOUNT} on your card from ${LIVE_DATE}.</p>
-      <p style="font-size:30px;line-height:1.5;color:#4a4a47;margin-top:30px">Ready for Apple Pay, with a weekly allowance on top.</p></div>
-    <div style="position:absolute;left:50%;top:920px;transform:translateX(-50%)">${phone('08-card.png', { scale: 1.22 })}</div>`),
+      <p class="serif" style="font-size:104px;line-height:1.02;color:${INK};margin-top:26px">${CARD_AMOUNT} on your card.</p>
+      <p style="font-size:32px;line-height:1.5;color:#4a4a47;margin-top:30px">From ${LIVE_DATE}. Ready for Apple Pay, with a weekly allowance on top.</p></div>
+    <div style="position:absolute;left:0;right:0;top:820px;display:flex;justify-content:center">${cardVisual(860, -8)}</div>`),
 ];
 
 const landscape = frame(1600, 900, BONE, `

@@ -22,18 +22,17 @@ the day it posts.
    (for example, any payment made after its due date in 2026), apply it to
    everyone the same way, and keep a record of each payment and its date in
    case anyone disputes it.
-2. **First Option.** The letter says Genesis runs on First Option, the agency
-   operating system Genesis built itself, and that the bookings portal is
-   powered by it. That matches the First Option product (firstoption.app and
-   the "Powered by First Option" lockup already in it). Before it goes public,
-   check that nobody else trades as "First Option" in this market in a way
-   that could cause a naming dispute.
-3. **The bookings portal, live Monday 4 January 2027.** What can genuinely be
-   live that day: the portal itself, bookings, documents, balances and
-   statements, deployed on genesismodelmgmt.co.uk and fed from First Option.
+2. **First Option is the app.** The pack presents First Option as the new
+   app every Genesis model uses from 4 January, not as an internal system.
+   It does not describe it as a CRM or as something Genesis built. Before it
+   goes public, check that nobody else trades as "First Option" in this
+   market in a way that could cause a naming dispute.
+3. **The First Option app, live Monday 4 January 2027.** What can genuinely be
+   live that day: the app itself, bookings, documents, balances and
+   statements, deployed and fed from the agency's live booking data.
    What needs third parties first: **withdrawals** (Stripe Connect, with every
    model's identity checks done) and **the card** (a card programme with a
-   bank or issuer). The letter dates both the portal and the card for 4
+   bank or issuer). The letter dates both the app and the card for 4
    January 2027. It does not promise withdrawals on that day; announce them
    separately when the payment provider is live.
 4. **The £1,000 card and Apple Pay, from Monday 4 January 2027.** The card
@@ -62,8 +61,14 @@ the day it posts.
    data was exposed in the fraud, UK GDPR may also require a report to the
    ICO within 72 hours and telling the people affected.
 
-**Do not name Lloyds Bank**, or any bank, until it has approved it in writing.
-No image in this pack names one.
+**Lloyds Bank on the card.** The card slide and the card story show a Genesis
+card with "Lloyds Bank" on it (as text, not the Lloyds logo). Do not post them
+until Lloyds has agreed in writing to a Genesis expenses card programme and to
+its name appearing in Genesis marketing. Banks are strict about co-branding,
+and using the name without approval can lead to a takedown request or worse.
+If approval is not in place by posting day, set `CARD_ISSUER` in
+`scripts/marketing/social.cjs` to an empty string and re-render: the card
+then shows Genesis and Expenses only.
 
 ### Order of release
 
@@ -145,9 +150,9 @@ website.
 > who joins, will have an expenses card loaded with £1,000, which you can add
 > to Apple Pay, with a weekly allowance on top.
 >
-> **No more chasing.** From the same day, the Genesis bookings portal, powered
-> by First Option, our own agency system, will show every model their
-> bookings, balance, documents and statements, live.
+> **No more chasing.** From the same day, every Genesis model will have First
+> Option, a new app that shows your bookings, balance, documents and
+> statements, live, in one place.
 >
 > Six years of work should not be measured by a few months, and nor should
 > the promises in this letter. Judge us on whether they are kept.
@@ -198,9 +203,9 @@ apology, and with it, it reads as written by a person.
 >
 > In recent months we let people down: messages unanswered, payments late. We
 > did not want to answer that with words alone. Every outstanding payment has
-> now been paid in full, with 25 per cent on top, and on Monday 4 January we
-> launch the Genesis bookings portal, powered by First Option, our own agency
-> operating system.
+> now been paid in full, with 25 per cent on top, and on Monday 4 January
+> every Genesis model gets First Option, a new app with their bookings,
+> balance, documents and statements, live.
 >
 > If you think anything is still owed, email contact@genesismodelmgmt.co.uk
 > with "Payments" in the subject line.
@@ -209,15 +214,13 @@ Comments: leave on.
 
 ### Instagram: putting it right (carousel, two or three days later)
 
-> What we built from what you told us.
+> What happens next at Genesis.
 >
-> Genesis now runs on First Option, the agency operating system we built
-> ourselves. From Monday 4 January, every Genesis model gets the bookings
-> portal: every booking, your balance within 24 hours of a job, statements and
-> documents, live. Every outstanding payment paid in full, plus 25 per cent.
-> And an expenses card loaded with £1,000, from the same day.
->
-> Powered by First Option.
+> Every outstanding payment paid in full, plus 25 per cent. A reply to every
+> message within two working days. From Monday 4 January, every Genesis model
+> gets a £1,000 expenses card, and First Option, the new app with every
+> booking, your balance within 24 hours of a job, and your statements and
+> documents, live.
 
 ### LinkedIn (from Steven's own profile, then shared by the company page)
 
@@ -226,34 +229,32 @@ Comments: leave on.
 > Genesis needed me: messages went unanswered and payments were late. I
 > apologise to everyone I let down.
 >
-> We did not want to answer that with words alone. Genesis now runs on First
-> Option, the agency operating system we have built ourselves, and on Monday
-> 4 January we launch the Genesis bookings portal on top of it: every booking,
-> fee, payment, document and statement, live, for every model. No more
-> emailing to ask what you are owed.
+> We did not want to answer that with words alone. On Monday 4 January every
+> Genesis model gets First Option, a new app with every booking, fee,
+> payment, document and statement, live. No more emailing to ask what you are
+> owed.
 >
 > Every outstanding payment has now been paid in full with 25 per cent on top,
 > and from 4 January every Genesis model will have a £1,000 expenses card.
 >
-> The hardest year we have had is also the one that made us build the thing
-> the industry has needed for a long time.
+> Six years of work should not be measured by a few months. Judge us on
+> whether these promises are kept.
 >
 > [Full letter below, or a link to it on the website.]
 
 ### X and Threads
 
 > An open letter. In recent months we let people down, and I apologise. Every
-> outstanding payment has been paid in full with 25 per cent on top, and on 4 January
-> we launch a bookings portal, powered by First Option, our own agency
-> operating system. Full letter below.
+> outstanding payment has been paid in full with 25 per cent on top, and from 4
+> January every Genesis model gets First Option, a new app with their
+> bookings, balance and statements, live. Full letter below.
 
 ### Stories
 
 1. "An open letter from our founder." (link sticker to the post)
 2. "Every outstanding payment, paid. Plus 25 per cent."
-3. "The Genesis bookings portal. Live Monday 4 January. Powered by First
-   Option."
-4. "£1,000 on your card from Monday 4 January."
+3. "First Option. The new app for Genesis models. From Monday 4 January."
+4. "£1,000 on your card." (the Genesis card, shown on its own)
 
 ---
 
@@ -274,9 +275,9 @@ time where you can.
 > account on [date]. If anything about that figure looks wrong, reply to this
 > and I will look at it myself.
 >
-> On Monday 4 January we launch the Genesis bookings portal, powered by First
-> Option, our own agency system. Your bookings, balance, documents and
-> statements, live, and an expenses card loaded with £1,000. You will get your
+> From Monday 4 January you will have First Option, a new app with your
+> bookings, balance, documents and statements, live, and an expenses card
+> loaded with £1,000. You will get your
 > invitation directly.
 >
 > Tomorrow I am posting an open letter about all of this.
@@ -296,8 +297,8 @@ not ask him to take it down.
 > was said needed saying, and I should have been there to hear it directly.
 >
 > Tomorrow I am posting an open letter. Every outstanding payment has been
-> paid in full, with 25 per cent on top, and we are launching a bookings portal so no
-> model has to chase us again. I wanted you to see it from me first.
+> paid in full, with 25 per cent on top, and from 4 January every model gets a
+> new app, First Option, so no one has to chase us again. I wanted you to see it from me first.
 >
 > If you are open to it, I would be glad to sit down with you, privately or
 > on the record, whichever you prefer.
@@ -317,9 +318,9 @@ not ask him to take it down.
 > few months, and that our models and bookers felt it.
 >
 > I have published an open letter setting out what we are putting right:
-> every late payment settled in full with compensation, and from 4 January a
-> bookings portal, powered by First Option, our own agency operating system,
-> that gives our models their bookings, earnings and documents live.
+> every outstanding payment settled in full with compensation, and from 4
+> January First Option, a new app that gives our models their bookings,
+> earnings and documents live.
 >
 > Your bookings and your contacts at Genesis are unchanged.
 >
@@ -355,9 +356,8 @@ square for LinkedIn.
 > days.
 >
 > From the fourth of January, every Genesis model gets an expenses card with a
-> thousand pounds on it, and a bookings portal with your
-> bookings, balance, documents and statements, live, so nobody has to chase
-> us again.
+> thousand pounds on it, and First Option, a new app with your bookings,
+> balance, documents and statements, live, so nobody has to chase us again.
 >
 > A video doesn't rebuild trust. Keeping promises does. Hold us to it.
 
@@ -397,7 +397,7 @@ where they are from. Post separately, a day after the letter.
 | File | Size | Use |
 | --- | --- | --- |
 | `letter-01.png`, `letter-02.png` | 1080 x 1350 | The open letter (cover and one page), as an Instagram carousel |
-| `changes-01.png` to `changes-09.png` | 1080 x 1350 | "Putting it right": apology, payments, contact, card, First Option, portal, statements, close |
+| `changes-01.png` to `changes-09.png` | 1080 x 1350 | "Putting it right": apology, payments, contact, the card (shown on its own), First Option, the app, statements, close |
 | `story-01.png` to `story-04.png` | 1080 x 1920 | Instagram and TikTok stories |
 | `landscape-1600x900.png` | 1600 x 900 | X, LinkedIn and the website |
 
